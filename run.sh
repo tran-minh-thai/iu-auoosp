@@ -53,6 +53,10 @@ usage () {
   echo "If the list is empty, fetch the data first:  bash datasets/pull.sh"
 }
 
+if command -v shasum >/dev/null; then SHA="shasum -a 256"
+elif command -v sha256sum >/dev/null; then SHA="sha256sum"
+else echo "neither shasum nor sha256sum found on PATH" >&2; exit 1; fi
+
 [ $# -ge 1 ] || { usage; exit 2; }
 
 EXPERIMENT="$1"; shift
@@ -74,6 +78,35 @@ for candidate in "${DATA}/${DATASET}.seq" "${DATA}"/*/"${DATASET}.seq"; do
 done
 [ -n "${SEQ}" ] || { echo "dataset not found: ${DATASET}" >&2; echo >&2; usage >&2; exit 1; }
 
-exec java -Xmx8g -cp "${CLASSES}" "iuaunosp.cli.${CLASS}" \
+# Identity of the run, recorded in run_meta.json so that a number found later can
+# be traced back. The dataset hash matters because a rebuilt file under the same
+# name is different data and the name hides that; the code hash is what separates
+# "this number is stale" from "the code has changed since".
+DATA_SHA="$( { $SHA "${SEQ}"; $SHA "${SEQ%.seq}.util"; } | $SHA | cut -c1-16 )"
+CODE_SHA="$(find "${CLASSES}" -name '*.class' -type f -exec $SHA {} \; 2>/dev/null \
+            | awk '{print $1}' | sort | $SHA | cut -c1-16)"
+CMDLINE="${EXPERIMENT} ${DATASET}${*:+ $*}"
+RUN_KEY="$(printf '%s|%s|%s' "${CMDLINE}" "${DATA_SHA}" "${CODE_SHA}" | $SHA | cut -c1-16)"
+
+# Refuse a run that has already been done: same experiment, same flags, same data,
+# same code. Repeating it only produces a second number for a question already
+# answered. Pass --force when the repetition is the point, as in a stability check.
+if [ "${IUNO_FORCE:-}" != "1" ]; then
+  prior="$(grep -ls "\"run_key\": \"${RUN_KEY}\"" "${OUT}"/*/run_meta.json 2>/dev/null | head -1 || true)"
+  if [ -n "${prior}" ]; then
+    echo "This run already exists: $(dirname "${prior}")" >&2
+    echo "  run_key: ${RUN_KEY}" >&2
+    echo "  command: ${CMDLINE}" >&2
+    echo "Set IUNO_FORCE=1 to run it again." >&2
+    exit 6
+  fi
+fi
+
+exec java -Xmx8g \
+  -Diuno.run_key="${RUN_KEY}" \
+  -Diuno.dataset_sha256="${DATA_SHA}" \
+  -Diuno.code_sha256="${CODE_SHA}" \
+  -Diuno.cmdline="${CMDLINE// /_}" \
+  -cp "${CLASSES}" "iuaunosp.cli.${CLASS}" \
   --sequences "${SEQ}" --utilities "${SEQ%.seq}.util" \
   --dataset "${DATASET}" --out "${OUT}" "$@"

@@ -15,7 +15,7 @@ maximum-cardinality one.
 |---|---|
 | `core/` | the miner: model, occurrence enumeration, selectors, upper bounds, top-k search, and the experiment runners |
 | `tools/` | Python helpers for building datasets and for the independent ILP cross-check |
-| `datasets/` | empty; `pull.sh` fetches the shared data |
+| `datasets/` | empty; `pull.sh` fetches the shared data, `fetch_upstream.sh` the baseline authors' own |
 | `third_party/` | notice and terms for the baseline port |
 
 ## Requirements
@@ -32,25 +32,38 @@ cd core && mvn -q package && cd ..
 ## Get the data
 
 ```
-bash datasets/pull.sh
+bash datasets/pull.sh                       # nine databases from the shared release
+bash datasets/fetch_upstream.sh             # the baseline authors' own, from their repository
 ```
 
-Datasets live in a repository shared across HUSPM projects:
-<https://github.com/tran-minh-thai/huspm-datasets>. The format is described in
+`pull.sh` downloads a release of
+<https://github.com/tran-minh-thai/huspm-datasets>, verifies it against the
+manifest published with that same release, and converts it to the two-file format
+this loader reads. Pass a tag to pin a version:
+`bash datasets/pull.sh v1.1.1-seed42-lognormal`.
+
+Two of the nine carry itemsets holding several items, and the data supplies no
+order inside an itemset. The converter applies one and says so, and results on
+those two are comparable only to results that state the same rule. See
 [`datasets/README.md`](datasets/README.md).
 
 ## Run an experiment
 
 ```
 bash run.sh                       # list experiments and available datasets
-bash run.sh internal-utility-gate OnlineRetail
-bash run.sh ranking-invariance COV_ivtcov --k 40
+bash run.sh internal-utility-gate ONLINE_RETAIL_II_QTY
+bash run.sh ranking-invariance SIGN --k 40
 ```
 
 Each run writes `results/<run_id>/` containing `raw_results.csv` and a
 `run_meta.json` that records the command line, the JVM, the machine, and SHA-256
 hashes of both the input data and the compiled classes. The hashes are what let you
 tell "this number is stale" apart from "the code has changed since".
+
+Repeating a run that has already been done -- same experiment, same flags, same
+data, same code -- is refused with exit code 6, because it only produces a second
+number for a question already answered. Set `IUNO_FORCE=1` when the repetition is
+the point, as in a stability check.
 
 Common flags, accepted by most experiments:
 
@@ -93,9 +106,10 @@ bash run.sh bound-criterion      <dataset>    # whether the a priori bound is us
 Comparison against MAUE-Miner needs its data and its shipped configuration:
 
 ```
+bash datasets/fetch_upstream.sh
 bash run.sh external-baseline SDB6 \
-  --maue-sequences datasets/maue/SDB6.txt \
-  --maue-utilities datasets/maue/SDB6_NoExt.txt \
+  --maue-sequences datasets/upstream/maue/SDB6.txt \
+  --maue-utilities datasets/upstream/maue/SDB6_NoExt.txt \
   --min-eau 1500 --max-time-seconds 10800 --repetitions 5
 ```
 
