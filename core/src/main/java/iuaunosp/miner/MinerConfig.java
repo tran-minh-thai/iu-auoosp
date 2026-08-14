@@ -229,7 +229,7 @@ public final class MinerConfig {
     /**
      * Receives the tracked-position count of every window the exact selector
      * builds. Off by default; it exists so the paper can report the b that
-     * Theorem 3's cost actually depends on, measured on the candidates this
+     * the exactness theorem's cost actually depends on, measured on the candidates this
      * search visits rather than on a separately enumerated population.
      */
     public iuaunosp.select.WmnosWindowDP.WindowObserver windowObserver = null;

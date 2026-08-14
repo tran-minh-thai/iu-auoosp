@@ -31,7 +31,7 @@ import java.util.Set;
  *   <li>{@code ENDPOINT_GAP_ZERO} — with {@code gapMax = 0} occurrences are
  *       contiguous, so two of them are position-disjoint exactly when their
  *       position intervals are disjoint, and weighted interval scheduling over
- *       endpoints is optimal (Theorem 1). A configuration-level condition, tested
+ *       endpoints is optimal. A configuration-level condition, tested
  *       once.</li>
  *   <li>{@code WINDOW_DP} — everything else.</li>
  * </ul>
@@ -56,7 +56,7 @@ public final class AdaptiveExactSelector implements OccurrenceSelector {
     public enum Route {
         /** Fewer than two occurrences, or no two share a position. */
         NO_CONFLICT,
-        /** gapMax == 0, where the endpoint recurrence is exact (Theorem 1). */
+        /** gapMax == 0, where the endpoint recurrence is exact. */
         ENDPOINT_GAP_ZERO,
         /** Everything else. */
         WINDOW_DP
@@ -70,7 +70,7 @@ public final class AdaptiveExactSelector implements OccurrenceSelector {
     public AdaptiveExactSelector(Constraints constraints, OccurrenceSelector windowDp) {
         this.windowDp = windowDp;
         this.endpointDp = new WmnosDP();
-        // Theorem 1: contiguous occurrences make position-disjointness equivalent
+        // Contiguous occurrences make position-disjointness equivalent
         // to interval-disjointness, and only then. The condition is asked of
         // WmnosDP rather than restated here — a second copy of it is a second
         // thing to keep in step, and this one decides whether a route is sound.
@@ -106,7 +106,7 @@ public final class AdaptiveExactSelector implements OccurrenceSelector {
             // WmnosDP reports exact = false unconditionally, because on its own it
             // does not see the constraints and is a heuristic under most of them.
             // Here the route condition has already established gapMax = 0, which is
-            // precisely when Theorem 1 makes it optimal, so the flag is corrected.
+            // precisely when the contiguous case makes it optimal, so the flag is corrected.
             // Passing its false through would mark an optimal value as approximate
             // and make every downstream exactness assertion fail for the wrong reason.
             SelectionResult result = endpointDp.select(occurrences, countCrossingPairs);

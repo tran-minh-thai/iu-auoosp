@@ -36,7 +36,7 @@ import java.util.Set;
  *
  * <h2>Why this needs to be a scenario and not only a unit test</h2>
  *
- * <p>The strongest correctness claim behind Theorem 3 — tens of thousands of
+ * <p>The strongest correctness claim behind the exactness theorem — tens of thousands of
  * instances agreeing with an exhaustive oracle — lived only inside the test
  * suite. A test has no {@code run_id}, writes no {@code raw_results.csv}, and
  * cannot be re-read by {@code verify_numbers}, so the paper had a headline
@@ -288,7 +288,7 @@ public final class RunCorrectness {
     }
 
     /**
-     * Theorem 2 on data: for length-two patterns the matching fast path must
+     * The matching fast path on data: for length-two patterns the matching fast path must
      * agree with both the exhaustive oracle and the window dynamic program.
      */
     private static void writeMatchingExactness(ResultWriter out, int oracleLimit, long seed) {
@@ -339,7 +339,7 @@ public final class RunCorrectness {
     }
 
     /**
-     * Theorem 4 and the bound-safety claim on data: the bound evaluated at P must
+     * The cardinality bound and the bound-safety claim on data: the bound evaluated at P must
      * never fall below the exact average utility of any extension of P.
      */
     private static void writeBoundSafety(ResultWriter out, long seed) {

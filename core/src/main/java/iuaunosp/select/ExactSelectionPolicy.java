@@ -240,7 +240,7 @@ public final class ExactSelectionPolicy {
 
 
     // ---------------------------------------------------------------------
-    // Theorem 14 f) — a bound on how often greedy can block more
+    // A bound on how often greedy can block more
     // than one optimal occurrence, computable from the sequence and the pattern
     // alone: no mining, no occurrence enumeration.
     //
@@ -250,9 +250,9 @@ public final class ExactSelectionPolicy {
     // policy decides on something else.
     //
     // WHAT IT DOES NOT YET DO, and the reason is precise: the chain that turns a
-    // bound on blocking into a bound on the utility loss is Corollary 2,
+    // bound on blocking into a bound on the utility loss is a separate corollary,
     // Λ ≤ |G\X| + (c_max − 1)·|B|, and that |G\X| needs the optimal selection X.
-    // So Theorem 14 cannot replace the calibrated table above — it bounds the
+    // So that bound cannot replace the calibrated table above — it bounds the
     // FREQUENCY of blocking, not the loss. Wiring it in as if it decided the
     // greedy-versus-exact question would be exactly the overclaim this file
     // keeps warning about.
@@ -264,11 +264,11 @@ public final class ExactSelectionPolicy {
         A1_ONLY,
         /** A0 ∧ A3 only — measured to be the most selective of the three. */
         A3_ONLY,
-        /** A0 ∧ A1 ∧ A2 ∧ A3 — the bound of Theorem 14. */
+        /** A0 ∧ A1 ∧ A2 ∧ A3 — the blocking bound. */
         ALL
     }
     /**
-     * Ẑ of Theorem 14: positions passing the a priori predicates. {@code which}
+     * Z-hat of the blocking bound: positions passing the a priori predicates. {@code which}
      * selects A1 only (1), A3 only (3), or all three (0) — measured separately
      * because .2 asserted A3 alone is vacuous without measuring it.
      *
@@ -324,7 +324,7 @@ public final class ExactSelectionPolicy {
      *
      * <p>Still a relaxation: the sweeps do not carry the global span ≤ W budget,
      * so a witness reachable at both ends might only extend to an occurrence that
-     * overruns the span. Ẑ therefore remains an upper bound, as Theorem 14 needs.
+     * overruns the span. Z-hat therefore remains an upper bound, as the blocking bound needs.
      */
     private static final int IMPOSSIBLE_START = Integer.MIN_VALUE;
     private static final int IMPOSSIBLE_END = Integer.MAX_VALUE;

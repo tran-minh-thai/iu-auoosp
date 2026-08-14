@@ -33,9 +33,9 @@ import java.util.Map;
  *       object. Recomputed here from the definition and compared against the
  *       miner's own flat evaluation.</li>
  *   <li><b>Sandwich (7):</b> {@code ω_min(P)·AU_flat(P) ≤ AU(P) ≤ ω_max(P)·AU_flat(P)}.
- *       This is Lemma 15 stated per pattern. A violation refutes the lemma
+ *       This is the sandwich stated per pattern. A violation refutes it
  *       outright.</li>
- *   <li><b>Theorem 15, pairwise:</b> whenever
+ *   <li><b>Pairwise invariance:</b> whenever
  *       {@code AU_flat(P)/AU_flat(P') > ω_max(P')/ω_min(P)}, the quantity model must
  *       agree that {@code AU(P) > AU(P')}. A violation refutes the theorem.</li>
  * </ol>
@@ -86,7 +86,7 @@ public final class RunRankingInvariance {
         RunMetadata metadata = RunMetadata.create("ranking-invariance", parsed.get("label", ""));
         metadata.put("dataset", datasetName);
         metadata.put("sequence_file", sequenceFile.toAbsolutePath().toString());
-        metadata.put("proposition", ": Lemma 15, Corollary 3, Theorems 15 and 16");
+        metadata.put("proposition", "ranking invariance: sandwich, realised ratio, pairwise and global forms");
         metadata.put("measures", "exact utilities and counts recomputed from definitions; machine-invariant");
         Path runDir = outputDir.resolve(metadata.runId());
         metadata.writeTo(runDir);
@@ -126,7 +126,7 @@ public final class RunRankingInvariance {
         // Check 3, over every ordered pair. Both the tight pairwise form and the
         // global rho are reported: the global one is what a practitioner can check
         // with a single scan, the pairwise one is what the theorem actually needs.
-        // The realised ratio AU(P)/AU_flat(P) — call it omega-bar. Corollary 3 says
+        // The realised ratio AU(P)/AU_flat(P) — call it omega-bar. the realised-ratio corollary says
         // it lies in [omega_min, omega_max], but those are extremes over SINGLE
         // occurrences while the selection averages over N(P) of them. If omega-bar
         // concentrates far more tightly than [omega_min, omega_max], the theorem is
@@ -142,7 +142,7 @@ public final class RunRankingInvariance {
         }
         double rhoBar = barMin <= 0 ? Double.POSITIVE_INFINITY : barMax / barMin;
 
-        // Theorem 17: |omega-bar - mu| <= delta, per pattern. A violation refutes it.
+        // A priori bracket: |omega-bar - mu| <= delta, per pattern. A violation refutes it.
         long theorem17Violations = 0;
         double worst17 = 0;
         double hatMax = 0;
@@ -417,7 +417,7 @@ public final class RunRankingInvariance {
             if (!present) {
                 continue;
             }
-            // Theorem 19 and 20: mu bracket and the support width R.
+            // Item-level mu bracket and the support width R.
             double lo = 0;
             double hi = 0;
             double r = 0;
@@ -430,7 +430,7 @@ public final class RunRankingInvariance {
             muLo = Math.min(muLo, lo);
             muHi = Math.max(muHi, hi);
 
-            // Theorem 21: widest window count per item; Theorem 22: block count.
+            // Widest window count per item, and the block count.
             long[] widest = new long[m];
             for (int start = 0; start + 1 <= len; start++) {
                 int end = Math.min(len, start + span + 1);
@@ -501,7 +501,7 @@ public final class RunRankingInvariance {
         long occurrences = 0;
         double omegaMin = Double.POSITIVE_INFINITY;
         double omegaMax = 0;
-        // : mu and delta of Theorem 17, accumulated per sequence with weight N_i.
+        // mu and delta of the a priori bracket, accumulated per sequence with weight N_i.
         double muWeighted = 0;
         double deltaWeighted = 0;
         double rWeighted = 0;

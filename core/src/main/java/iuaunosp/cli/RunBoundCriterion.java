@@ -22,9 +22,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Is Theorem 28  usable, or true-but-empty?
+ * Is the a priori bound usable, or true-but-empty?
  *
- * <p>Theorem 28 states, for every pattern P with n_P occurrences,
+ * <p>The bound states, for every pattern P with n_P occurrences,
  *
  * <pre>   | mu_P / mu_q  -  1 |  &lt;=  c * sqrt( Wmax(P) * T / n_P )   </pre>
  *
@@ -40,7 +40,7 @@ import java.util.Map;
  * inequality hold" — that was already checked on 60 000 synthetic cases with a
  * fault-injection control — but "is the right-hand side smaller than one on real
  * data". If {@code Wmax(P) * T / n_P} is of order n_P, the factor exceeds one, the
- * bound permits mu_P to be anything, and Theorem 28 joins  as true-but-empty.
+ * bound permits mu_P to be anything, and the bound joins the item-level bound as true-but-empty.
  *
  * <p>Both numbers are therefore reported with their denominator: how many patterns
  * were checked, and on how many the bound is below one. A bound that holds on
@@ -173,7 +173,7 @@ public final class RunBoundCriterion {
         RunMetadata metadata = RunMetadata.create("bound-criterion", parsed.get("label", ""));
         metadata.put("dataset", datasetName);
         metadata.put("sequence_file", sequenceFile.toAbsolutePath().toString());
-        metadata.put("proposition", ": Theorem 28");
+        metadata.put("proposition", "a priori bound on the quantity factor");
         metadata.put("measurement_class", "data property; machine-invariant");
         metadata.put("recomputed_from", "OccurrenceEnumerator; global stats by one pass");
         Path runDir = outputDir.resolve(metadata.runId());
@@ -185,7 +185,7 @@ public final class RunBoundCriterion {
         // The denominator is printed with every count, because "0 violations" over
         // zero comparable patterns is unverified rather than passed.
         System.out.printf("patterns checked          : %d%n", checked);
-        System.out.printf("Theorem 28 violations     : %d / %d%n", violations, checked);
+        System.out.printf("bound violations     : %d / %d%n", violations, checked);
         System.out.printf("bound < 1 (usable)        : %d / %d%n", usable, checked);
         System.out.printf("median factor sqrt(Wmax*T/n_P) : %.4f%n", medianFactor);
         System.out.printf("median bound c*factor          : %.4f%n", medianBound);

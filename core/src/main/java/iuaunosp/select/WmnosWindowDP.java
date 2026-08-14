@@ -57,7 +57,7 @@ public final class WmnosWindowDP implements OccurrenceSelector {
     /**
      * Receives the tracked-position count of every window the algorithm builds.
      *
-     * <p>Theorem 3 states the cost as FPT in the span W, but the cost the machine
+     * <p>The exactness theorem states the cost as FPT in the span W, but the cost the machine
      * actually pays is 2^b where b is the number of <em>relevant</em> positions
      * inside the window — positions no occurrence touches are never tracked. That
      * b is far below W on sparse data is the whole reason the algorithm runs, so
