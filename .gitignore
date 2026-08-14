@@ -9,6 +9,7 @@ results/
 # Datasets: pulled from the shared repository, see datasets/pull.sh
 datasets/*
 !datasets/pull.sh
+!datasets/fetch_upstream.sh
 !datasets/README.md
 
 # Python
