@@ -117,6 +117,26 @@ Read [`third_party/maue/PORT_NOTICE.md`](third_party/maue/PORT_NOTICE.md) before
 using that comparison for anything: the port exists only to make a timing comparison
 possible, and it must not be used for claims about what the original computes.
 
+## The whole suite at once
+
+```
+IUNO_RESULTS_DIR=/tmp/iuno-results IUNO_DEDICATED_MACHINE=1 \
+    bash run_all_experiments.sh
+```
+
+Runs every timing experiment across five databases, writes the machine, JVM,
+memory settings and load into `environment.md` next to the results, and logs the
+exit code of every run. `IUNO_DATABASES` and `IUNO_EXPERIMENTS` narrow it to a
+subset for a dry run first.
+
+It refuses to start in four cases, each with its own exit code: the machine has
+not been declared free (10), no JDK 17 (11), not built (12), the results
+directory is inside a cloud-sync folder (13), or a database is missing (14).
+
+The first of those is a declaration, not a detection. Nothing inside the script
+can tell reliably whether the machine is busy, and a check that quietly fails to
+notice is worse than one that asks.
+
 ## Timing results
 
 Timing figures produced on a machine that is doing anything else are not

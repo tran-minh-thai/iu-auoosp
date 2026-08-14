@@ -1,0 +1,169 @@
+#!/usr/bin/env bash
+# Run the whole timing suite on a machine dedicated to it.
+#
+# Timing figures produced while anything else runs are not measurements, so this
+# refuses to start unless you say the machine is free. Everything it needs to
+# reproduce a number later -- machine, JVM, memory settings, load at the start,
+# exit code of every run -- is written down as it goes, because a figure copied
+# out of a terminal has lost the part that made it worth having.
+#
+#   IUNO_RESULTS_DIR=/tmp/iuno-results IUNO_DEDICATED_MACHINE=1 \
+#       bash run_all_experiments.sh
+#
+# IUNO_DATABASES and IUNO_EXPERIMENTS narrow the suite to a subset, which is
+# useful for a dry run before committing the machine for the full sweep.
+#
+# Written for bash 3.2 so that it works on a stock macOS shell.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "${ROOT}"
+
+# One database per distinct source with a measured quantity, so the table covers
+# the range of regimes instead of repeating one. ONLINE_RETAIL_II_QTY is the only
+# retail database here whose quantities are measured rather than generated; the
+# rest of the shared release carries generated ones and is kept for the mechanism.
+DATABASES="${IUNO_DATABASES:-ONLINE_RETAIL_II_QTY ONLINE_RETAIL_II_ALL SIGN BMS1 FIFA}"
+EXPERIMENTS="${IUNO_EXPERIMENTS:-non-overlap-baselines degeneracy support-ranking bound-tightness ablation scalability}"
+REPETITIONS="${IUNO_REPETITIONS:-5}"
+
+RESULTS="${IUNO_RESULTS_DIR:-${ROOT}/results}"
+SUITE="suite_$(date -u +%Y%m%d-%H%M%S)"
+OUT="${RESULTS}/${SUITE}"
+
+echo "=== Preflight ==="
+
+if [ "${IUNO_DEDICATED_MACHINE:-}" != "1" ]; then
+  cat >&2 <<'TEXT'
+REFUSED: the machine has not been declared free.
+
+A timing figure measured while something else is running is not a measurement,
+and no check inside this script can tell the difference reliably. So it is
+declared rather than detected:
+
+    IUNO_DEDICATED_MACHINE=1 bash run_all_experiments.sh
+
+Set it only when nothing else of consequence is running. The declaration is
+recorded in the environment file alongside the results.
+TEXT
+  exit 10
+fi
+
+command -v java >/dev/null || { echo "REFUSED: no java on PATH" >&2; exit 11; }
+JAVA_VERSION="$(java -version 2>&1 | head -1)"
+JAVA_MAJOR="$(java -version 2>&1 | head -1 | sed -E 's/.*"([0-9]+).*/\1/')"
+[ "${JAVA_MAJOR}" -ge 17 ] || { echo "REFUSED: need JDK 17 or newer, found ${JAVA_VERSION}" >&2; exit 11; }
+
+[ -d "${ROOT}/core/target/classes" ] || {
+  echo "REFUSED: not built. Run:  (cd core && mvn -q clean package)" >&2; exit 12; }
+
+# A cloud-sync folder can accept a write and drop the content later, which shows
+# up as an empty results file long after the run that produced it has finished.
+# Detecting that by writing and reading back does not work -- the folder keeps
+# small test files -- so the check is on the path, which is narrow but catches
+# the case that has actually happened.
+case "${RESULTS}" in
+  *"My Drive"*|*"Google Drive"*|*CloudStorage*|*Dropbox*|*"iCloud Drive"*|*OneDrive*)
+    cat >&2 <<TEXT
+REFUSED: the results directory is inside a cloud-sync folder:
+  ${RESULTS}
+
+Write to local disk and copy afterwards:
+
+    IUNO_RESULTS_DIR=/tmp/iuno-results IUNO_DEDICATED_MACHINE=1 bash run_all_experiments.sh
+
+Set IUNO_SKIP_SYNC_CHECK=1 if you are certain this folder is safe.
+TEXT
+    [ "${IUNO_SKIP_SYNC_CHECK:-}" = "1" ] || exit 13;;
+esac
+
+for database in ${DATABASES}; do
+  found=""
+  for candidate in "${ROOT}/datasets/${database}.seq" "${ROOT}"/datasets/*/"${database}.seq"; do
+    [ -f "${candidate}" ] && { found="${candidate}"; break; }
+  done
+  [ -n "${found}" ] || {
+    echo "REFUSED: database not found: ${database}" >&2
+    echo "Fetch the data first:  bash datasets/pull.sh" >&2
+    exit 14; }
+done
+
+mkdir -p "${OUT}"
+
+echo "=== Environment ==="
+{
+  echo "# Environment for ${SUITE}"
+  echo
+  echo "| item | value |"
+  echo "|---|---|"
+  echo "| machine | $(uname -m) · $( (sysctl -n machdep.cpu.brand_string 2>/dev/null \
+      || grep -m1 'model name' /proc/cpuinfo 2>/dev/null | cut -d: -f2-) | sed 's/^ *//') |"
+  echo "| cores | $( (sysctl -n hw.ncpu 2>/dev/null || nproc) ) |"
+  echo "| memory | $( (sysctl -n hw.memsize 2>/dev/null | awk '{printf "%.0f GB", $1/1073741824}') \
+      || free -h 2>/dev/null | awk 'NR==2{print $2}') |"
+  echo "| operating system | $(uname -sr) |"
+  echo "| JVM | ${JAVA_VERSION} |"
+  echo "| heap | -Xmx8g, set by run.sh |"
+  echo "| repetitions | ${REPETITIONS} |"
+  echo "| results directory | ${RESULTS} |"
+  echo "| started | $(date -u +%Y-%m-%dT%H:%M:%SZ) |"
+  echo "| operator | ${USER:-unknown}@$(hostname) |"
+  echo "| machine declared free | IUNO_DEDICATED_MACHINE=1 |"
+  echo
+  echo "## Load at the start"
+  echo '```'
+  uptime
+  echo '```'
+  echo
+  echo "> **Fill in by hand:** was anything else running during the suite?  __________"
+} > "${OUT}/environment.md"
+cat "${OUT}/environment.md"
+
+echo
+echo "=== Running ==="
+LOG="${OUT}/runs.tsv"
+printf "experiment\tdatabase\texit_code\ttime\n" > "${LOG}"
+
+record () {
+  local experiment="$1" database="$2"; shift 2
+  echo "--- ${experiment} / ${database} ---"
+  local code=0
+  IUNO_RESULTS_DIR="${RESULTS}" bash run.sh "${experiment}" "${database}" \
+      --repetitions "${REPETITIONS}" "$@" 2>&1 | tee -a "${OUT}/output.log" || code=$?
+  printf "%s\t%s\t%s\t%s\n" "${experiment}" "${database}" "${code}" "$(date -u +%H:%M:%S)" >> "${LOG}"
+}
+
+for experiment in ${EXPERIMENTS}; do
+  for database in ${DATABASES}; do
+    record "${experiment}" "${database}"
+  done
+done
+
+# The external baseline runs on the authors' own data, which is fetched rather
+# than redistributed. Skipped with a message rather than failing the suite if it
+# is not there, since the rest of the table does not depend on it.
+if [ -f "${ROOT}/datasets/upstream/maue/SDB6.txt" ]; then
+  record external-baseline SDB6 \
+    --maue-sequences "${ROOT}/datasets/upstream/maue/SDB6.txt" \
+    --maue-utilities "${ROOT}/datasets/upstream/maue/SDB6_NoExt.txt" \
+    --min-eau 1500 --max-time-seconds 10800
+else
+  echo "--- external-baseline skipped: run  bash datasets/fetch_upstream.sh  first ---"
+  printf "external-baseline\tSDB6\tskipped\t%s\n" "$(date -u +%H:%M:%S)" >> "${LOG}"
+fi
+
+failed=$(awk -F'\t' 'NR > 1 && $3 != "0" && $3 != "skipped"' "${LOG}" | wc -l | tr -d ' ')
+
+echo
+echo "=== Done ==="
+echo "  environment : ${OUT}/environment.md"
+echo "  run log     : ${LOG}"
+echo "  full output : ${OUT}/output.log"
+echo "  runs with a non-zero exit code: ${failed}"
+echo
+echo "Before quoting any number from this suite:"
+echo "  1. Answer the load question at the end of environment.md."
+echo "  2. Check the non-zero exit codes in the run log."
+echo "  3. Every timing claim has to pass all four rules in the README:"
+echo "     a SEPARATED verdict, five or more repetitions, arms compared inside one"
+echo "     JVM, and one arm per JVM below roughly twenty percent."
