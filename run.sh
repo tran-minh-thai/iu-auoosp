@@ -92,7 +92,15 @@ RUN_KEY="$(printf '%s|%s|%s' "${CMDLINE}" "${DATA_SHA}" "${CODE_SHA}" | $SHA | c
 # same code. Repeating it only produces a second number for a question already
 # answered. Pass --force when the repetition is the point, as in a stability check.
 if [ "${IUNO_FORCE:-}" != "1" ]; then
-  prior="$(grep -ls "\"run_key\": \"${RUN_KEY}\"" "${OUT}"/*/run_meta.json 2>/dev/null | head -1 || true)"
+  # Only a run that produced results counts as done. A run killed part way
+  # through leaves run_meta.json behind, because that is written before the work
+  # starts, and matching on it alone would lock out the retry -- which is the
+  # failure this guard exists to avoid, arriving from the other direction.
+  prior=""
+  for candidate in $(grep -ls "\"run_key\": \"${RUN_KEY}\"" "${OUT}"/*/run_meta.json 2>/dev/null); do
+    results="$(dirname "${candidate}")/raw_results.csv"
+    if [ -s "${results}" ]; then prior="${candidate}"; break; fi
+  done
   if [ -n "${prior}" ]; then
     echo "This run already exists: $(dirname "${prior}")" >&2
     echo "  run_key: ${RUN_KEY}" >&2
