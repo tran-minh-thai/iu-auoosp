@@ -1,13 +1,19 @@
 # IU-AUNOSP
 
-Mining high average-utility non-overlapping sequential patterns where the internal
-utility is a property of a **position**, not of an item.
+Mining high average-utility one-off sequential patterns, with the average utility
+defined by a **maximum** over admissible occurrence sets.
 
-In the usual formulation every occurrence of a pattern is worth the same, so
-selecting occurrences reduces to counting them. Here two occurrences of the same
-pattern can be worth different amounts, which makes occurrence selection a
-maximum-weight problem over pairwise position-disjoint occurrences rather than a
-maximum-cardinality one.
+Two premises come from this line of work rather than from here: the one-off
+condition, under which two occurrences conflict if they share any position, and an
+internal utility that varies by position rather than by item. What is new is asking
+for the *best* admissible occurrence set. Published measures in this line sum over
+whatever set the traversal returned -- their selection routine does not take the
+utilities as an argument, so it cannot choose by weight -- which makes occurrence
+selection a maximum-weight problem over pairwise position-disjoint sets rather than
+a traversal.
+
+The one-off condition is stronger than the *non-overlapping* condition of the same
+line, which forbids two occurrences from sharing a position only at the same index.
 
 ## What is here
 
