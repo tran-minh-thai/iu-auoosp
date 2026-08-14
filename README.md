@@ -1,0 +1,150 @@
+# IU-AUNOSP
+
+Mining high average-utility non-overlapping sequential patterns where the internal
+utility is a property of a **position**, not of an item.
+
+In the usual formulation every occurrence of a pattern is worth the same, so
+selecting occurrences reduces to counting them. Here two occurrences of the same
+pattern can be worth different amounts, which makes occurrence selection a
+maximum-weight problem over pairwise position-disjoint occurrences rather than a
+maximum-cardinality one.
+
+## What is here
+
+| directory | contents |
+|---|---|
+| `core/` | the miner: model, occurrence enumeration, selectors, upper bounds, top-k search, and the experiment runners |
+| `tools/` | Python helpers for building datasets and for the independent ILP cross-check |
+| `datasets/` | empty; `pull.sh` fetches the shared data |
+| `third_party/` | notice and terms for the baseline port |
+
+## Requirements
+
+- JDK 17 or newer, and Maven
+- Python 3.10 or newer, only for the helpers in `tools/`
+
+## Build
+
+```
+cd core && mvn -q package && cd ..
+```
+
+## Get the data
+
+```
+bash datasets/pull.sh
+```
+
+Datasets live in a repository shared across HUSPM projects:
+<https://github.com/tran-minh-thai/huspm-datasets>. The format is described in
+[`datasets/README.md`](datasets/README.md).
+
+## Run an experiment
+
+```
+bash run.sh                       # list experiments and available datasets
+bash run.sh internal-utility-gate OnlineRetail
+bash run.sh ranking-invariance COV_ivtcov --k 40
+```
+
+Each run writes `results/<run_id>/` containing `raw_results.csv` and a
+`run_meta.json` that records the command line, the JVM, the machine, and SHA-256
+hashes of both the input data and the compiled classes. The hashes are what let you
+tell "this number is stale" apart from "the code has changed since".
+
+Common flags, accepted by most experiments:
+
+| flag | meaning |
+|---|---|
+| `--k` | how many patterns to keep |
+| `--k-values` | comma-separated list of k, one output row per value |
+| `--gap-min`, `--gap-max` | allowed gap between consecutive positions |
+| `--span-min`, `--span-max` | allowed span of one occurrence |
+| `--max-pattern-length` | longest pattern to enumerate |
+| `--repetitions` | timed repetitions |
+| `--out` | results directory |
+
+Defaults differ per experiment — `k` is 20, 40 or 50 and `max-pattern-length` is 3,
+4 or 10 depending on the runner — so pass the values you want explicitly rather than
+relying on them. Whatever is used is recorded in `run_meta.json`, which is the copy
+to trust when reading a result later.
+
+## Reproducing the experiments
+
+Correctness first, since it needs no data:
+
+```
+bash run.sh correctness
+```
+
+It checks the window dynamic program against an exhaustive oracle, and exports
+instances for the independent ILP cross-check in `tools/check_ilp.py`.
+
+Then, on any dataset:
+
+```
+bash run.sh internal-utility-gate <dataset>   # does quantity change the ranking
+bash run.sh bound-tightness      <dataset>    # how much the bounds prune
+bash run.sh ablation             <dataset>    # flags that must not change the result
+bash run.sh ranking-invariance   <dataset>    # the invariance certificate
+bash run.sh bound-criterion      <dataset>    # whether the a priori bound is usable
+```
+
+Comparison against MAUE-Miner needs its data and its shipped configuration:
+
+```
+bash run.sh external-baseline SDB6 \
+  --maue-sequences datasets/maue/SDB6.txt \
+  --maue-utilities datasets/maue/SDB6_NoExt.txt \
+  --min-eau 1500 --max-time-seconds 10800 --repetitions 5
+```
+
+Read [`third_party/maue/PORT_NOTICE.md`](third_party/maue/PORT_NOTICE.md) before
+using that comparison for anything: the port exists only to make a timing comparison
+possible, and it must not be used for claims about what the original computes.
+
+## Timing results
+
+Timing figures produced on a machine that is doing anything else are not
+measurements. Four rules apply to every performance claim made with this code, and
+the runners enforce or report all four:
+
+1. Claim nothing when the separation verdict is not `SEPARATED`.
+2. At least five repetitions for any effect below 10%.
+3. Compare arms **within one JVM**; before-and-after across separate launches is not
+   admissible. The same code has measured 3787 ms and 4743 ms across launches.
+4. One arm per JVM for effects below roughly 20%.
+
+Below a 10% floor the only admissible instrument is a sign test across
+configurations, which `TimingProtocol` provides.
+
+Work counts — candidates generated, occurrences enumerated, selector calls — are
+machine-invariant and can be compared across machines. Wall-clock columns cannot.
+
+## Layout of `core`
+
+| package | role |
+|---|---|
+| `model` | sequences, patterns, occurrences, constraints |
+| `io` | the internal file format |
+| `index` | position dictionary |
+| `occurrence` | occurrence enumeration and pattern join |
+| `select` | occurrence selectors, including the exact window dynamic program |
+| `bound` | upper bounds used for pruning |
+| `miner` | top-k search and its configuration |
+| `measure` | the average-utility measure |
+| `compare` | ranking comparison (Jaccard, Kendall tau-b) |
+| `instrument` | timing protocol, counters, run metadata, result writer |
+| `baseline` | adapters for external baselines |
+| `cli` | one entry point per experiment |
+
+## Tests
+
+```
+cd core && mvn -q test
+```
+
+The suite includes a control whose answer is known in advance: a comparison of a
+ranking against itself must report perfect agreement. That control is what caught a
+wrong tau-b denominator which no run on real data could expose, because the bug only
+bites when a pair of patterns ties in both score vectors.
