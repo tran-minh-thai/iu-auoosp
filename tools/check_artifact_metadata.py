@@ -35,10 +35,6 @@ import sys
 # without it predate the fix and are judged as legacy.
 POST_FIX_MARKER = "git_tree"
 
-# Imported from another machine, broken at the source, unparseable so the marker
-# above cannot be read. Named explicitly rather than by wildcard.
-KNOWN_BROKEN_AT_SOURCE = ("results/EXTERNAL_GAUPC_20260815/",)
-
 VALID_ABSENCES = ("no-git-repository", "git-unavailable")
 
 
@@ -51,14 +47,20 @@ def main(argv):
         if "run_meta.json" not in files:
             continue
         path = os.path.join(directory, "run_meta.json")
-        excused = any(marker in path.replace(os.sep, "/")
-                      for marker in KNOWN_BROKEN_AT_SOURCE)
         total += 1
         try:
             with open(path) as handle:
-                meta = json.load(handle)
+                raw = handle.read()
+            meta = json.loads(raw)
         except Exception as error:
-            (legacy if excused else unparseable).append((path, str(error)[:60]))
+            # The file cannot be parsed, so the marker cannot be read as a field.
+            # Look for it as text instead: an artifact written by the fixed writer
+            # always contains it, and one written before never does. That keeps
+            # the pre/post distinction on the content of the file rather than on a
+            # hand-kept list of paths, which goes stale the moment someone forgets
+            # to add the next broken batch to it.
+            pre_fix = POST_FIX_MARKER not in raw
+            (legacy if pre_fix else unparseable).append((path, str(error)[:60]))
             continue
         parsed += 1
         commit = meta.get("git_commit")
