@@ -23,8 +23,11 @@ cd "${ROOT}"
 # the range of regimes instead of repeating one. ONLINE_RETAIL_II_QTY is the only
 # retail database here whose quantities are measured rather than generated; the
 # rest of the shared release carries generated ones and is kept for the mechanism.
-DATABASES="${IUNO_DATABASES:-ONLINE_RETAIL_II_QTY ONLINE_RETAIL_II_ALL SIGN BMS1 FIFA}"
-EXPERIMENTS="${IUNO_EXPERIMENTS:-non-overlap-baselines degeneracy support-ranking bound-tightness ablation scalability}"
+# Plain "-" and not ":-" on purpose: an empty value has to mean "none", not
+# "fall back to the default". Running only the external baseline needs an empty
+# database list, and with ":-" that silently ran the full five instead.
+DATABASES="${IUNO_DATABASES-ONLINE_RETAIL_II_QTY ONLINE_RETAIL_II_ALL SIGN BMS1 FIFA}"
+EXPERIMENTS="${IUNO_EXPERIMENTS-non-overlap-baselines degeneracy support-ranking bound-tightness ablation scalability}"
 REPETITIONS="${IUNO_REPETITIONS:-5}"
 
 # Ablation arms, when the full set is not wanted. On a large alphabet the
