@@ -1,0 +1,7 @@
+run_id,scenario,dataset,k,arm,isolates,reference,block,gap_min,gap_max,span_min,span_max,max_pattern_length,pool_factor,sequence_count,pool_size,topk_size,jaccard_topk,kendall_tau_b_over_pool,intersection_size,reference_patterns_missed_by_arm,same_top1_pattern,machine_invariant
+non-overlap-baselines_20260816-131042-339,non-overlap-baselines,DNA1_gnomad,10,IUNO-q1,internal utility,IUNO-exact,common-pool-rerank,0,2,2,8,4,10,1,100,10,1.0,0.9976761092883312,10,0,true,true
+non-overlap-baselines_20260816-131042-339,non-overlap-baselines,DNA1_gnomad,10,HANP+IU-greedy,selection rule,IUNO-exact,common-pool-rerank,0,2,2,8,4,10,1,100,10,1.0,0.9826262626262626,10,0,true,true
+non-overlap-baselines_20260816-131042-339,non-overlap-baselines,DNA1_gnomad,20,IUNO-q1,internal utility,IUNO-exact,common-pool-rerank,0,2,2,8,4,10,1,200,20,1.0,0.9973351555128677,20,0,true,true
+non-overlap-baselines_20260816-131042-339,non-overlap-baselines,DNA1_gnomad,20,HANP+IU-greedy,selection rule,IUNO-exact,common-pool-rerank,0,2,2,8,4,10,1,200,20,1.0,0.9817085427135679,20,0,true,true
+non-overlap-baselines_20260816-131042-339,non-overlap-baselines,DNA1_gnomad,50,IUNO-q1,internal utility,IUNO-exact,common-pool-rerank,0,2,2,8,4,10,1,336,50,1.0,0.9986847413837191,50,0,true,true
+non-overlap-baselines_20260816-131042-339,non-overlap-baselines,DNA1_gnomad,50,HANP+IU-greedy,selection rule,IUNO-exact,common-pool-rerank,0,2,2,8,4,10,1,336,50,1.0,0.990867093105899,50,0,true,true

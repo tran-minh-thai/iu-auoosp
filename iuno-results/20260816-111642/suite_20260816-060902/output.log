@@ -1,0 +1,400 @@
+run_id=non-overlap-baselines_20260816-130918-040
+reference = IUNO-exact; each arm changes EXACTLY one thing
+     k arm                isolates                 jaccard       tau      missed median AU error
+    10 IUNO-exact (control) nothing changed           1,0000    1,0000     0/10         0,0000
+    10 IUNO-q1            internal utility          1,0000    0,9556     0/10         1,0000
+    10 HANP+IU-greedy     selection rule            0,8182    0,9636     1/10         0,0122
+    20 IUNO-exact (control) nothing changed           1,0000    1,0000     0/20         0,0000
+    20 IUNO-q1            internal utility          1,0000    0,9053     0/20         1,0000
+    20 HANP+IU-greedy     selection rule            1,0000    0,9579     0/20         0,0124
+    50 IUNO-exact (control) nothing changed           1,0000    1,0000     0/50         0,0000
+    50 IUNO-q1            internal utility          1,0000    0,9478     0/50         1,0000
+    50 HANP+IU-greedy     selection rule            1,0000    0,9706     0/50         0,0138
+
+No timing here. The three external arms (HANP-Miner, HUP-Miner,
+HAOP-Miner) run as separate processes and need the timing rules on
+a dedicated machine; they are NOT run here.
+raw_results=C:\iuno-regimes\non-overlap-baselines_20260816-130918-040\raw_results.csv
+common_pool=C:\iuno-regimes\non-overlap-baselines_20260816-130918-040\common_pool.csv
+run_id=non-overlap-baselines_20260816-131042-339
+reference = IUNO-exact; each arm changes EXACTLY one thing
+     k arm                isolates                 jaccard       tau      missed median AU error
+    10 IUNO-exact (control) nothing changed           1,0000    1,0000     0/10         0,0000
+    10 IUNO-q1            internal utility          1,0000    0,9556     0/10         0,9675
+    10 HANP+IU-greedy     selection rule            1,0000    1,0000     0/10         0,0000
+    20 IUNO-exact (control) nothing changed           1,0000    1,0000     0/20         0,0000
+    20 IUNO-q1            internal utility          1,0000    0,9895     0/20         0,9675
+    20 HANP+IU-greedy     selection rule            1,0000    0,9789     0/20         0,0000
+    50 IUNO-exact (control) nothing changed           1,0000    1,0000     0/50         0,0000
+    50 IUNO-q1            internal utility          1,0000    0,9975     0/50         0,9675
+    50 HANP+IU-greedy     selection rule            1,0000    0,9788     0/50         0,0000
+
+No timing here. The three external arms (HANP-Miner, HUP-Miner,
+HAOP-Miner) run as separate processes and need the timing rules on
+a dedicated machine; they are NOT run here.
+raw_results=C:\iuno-regimes\non-overlap-baselines_20260816-131042-339\raw_results.csv
+common_pool=C:\iuno-regimes\non-overlap-baselines_20260816-131042-339\common_pool.csv
+run_id=non-overlap-baselines_20260816-131101-244
+reference = IUNO-exact; each arm changes EXACTLY one thing
+     k arm                isolates                 jaccard       tau      missed median AU error
+    10 IUNO-exact (control) nothing changed           1,0000    1,0000     0/10         0,0000
+    10 IUNO-q1            internal utility          0,5385    0,4872     3/10         0,9985
+    10 HANP+IU-greedy     selection rule            0,8182    0,9273     1/10         0,0046
+    20 IUNO-exact (control) nothing changed           1,0000    1,0000     0/20         0,0000
+    20 IUNO-q1            internal utility          0,4286    0,3258     8/20         0,9985
+    20 HANP+IU-greedy     selection rule            0,9048    0,9714     1/20         0,0090
+    50 IUNO-exact (control) nothing changed           1,0000    1,0000     0/50         0,0000
+    50 IUNO-q1            internal utility          0,6949    0,4595     9/50         0,9985
+    50 HANP+IU-greedy     selection rule            1,0000    0,9853     0/50         0,0081
+
+No timing here. The three external arms (HANP-Miner, HUP-Miner,
+HAOP-Miner) run as separate processes and need the timing rules on
+a dedicated machine; they are NOT run here.
+raw_results=C:\iuno-regimes\non-overlap-baselines_20260816-131101-244\raw_results.csv
+common_pool=C:\iuno-regimes\non-overlap-baselines_20260816-131101-244\common_pool.csv
+run_id=non-overlap-baselines_20260816-131116-995
+reference = IUNO-exact; each arm changes EXACTLY one thing
+     k arm                isolates                 jaccard       tau      missed median AU error
+    10 IUNO-exact (control) nothing changed           1,0000    1,0000     0/10         0,0000
+    10 IUNO-q1            internal utility          0,8182    0,8182     1/10         0,8982
+    10 HANP+IU-greedy     selection rule            0,8182    0,9273     1/10         0,0392
+    20 IUNO-exact (control) nothing changed           1,0000    1,0000     0/20         0,0000
+    20 IUNO-q1            internal utility          1,0000    0,8947     0/20         0,8987
+    20 HANP+IU-greedy     selection rule            1,0000    0,9053     0/20         0,0489
+    50 IUNO-exact (control) nothing changed           1,0000    1,0000     0/50         0,0000
+    50 IUNO-q1            internal utility          0,8519    0,8283     4/50         0,8987
+    50 HANP+IU-greedy     selection rule            1,0000    0,9592     0/50         0,0544
+
+No timing here. The three external arms (HANP-Miner, HUP-Miner,
+HAOP-Miner) run as separate processes and need the timing rules on
+a dedicated machine; they are NOT run here.
+raw_results=C:\iuno-regimes\non-overlap-baselines_20260816-131116-995\raw_results.csv
+common_pool=C:\iuno-regimes\non-overlap-baselines_20260816-131116-995\common_pool.csv
+run_id=non-overlap-baselines_20260816-131138-391
+reference = IUNO-exact; each arm changes EXACTLY one thing
+     k arm                isolates                 jaccard       tau      missed median AU error
+    10 IUNO-exact (control) nothing changed           1,0000    1,0000     0/10         0,0000
+    10 IUNO-q1            internal utility          0,0000   -0,6129    10/10         0,9805
+    10 HANP+IU-greedy     selection rule            1,0000    1,0000     0/10         0,0000
+    20 IUNO-exact (control) nothing changed           1,0000    1,0000     0/20         0,0000
+    20 IUNO-q1            internal utility          0,0256   -0,5736    19/20         0,9442
+    20 HANP+IU-greedy     selection rule            1,0000    1,0000     0/20         0,0000
+    50 IUNO-exact (control) nothing changed           1,0000    1,0000     0/50         0,0000
+    50 IUNO-q1            internal utility          0,0101   -0,5795    49/50         0,9442
+    50 HANP+IU-greedy     selection rule            1,0000    0,9981     0/50         0,0000
+
+No timing here. The three external arms (HANP-Miner, HUP-Miner,
+HAOP-Miner) run as separate processes and need the timing rules on
+a dedicated machine; they are NOT run here.
+raw_results=C:\iuno-regimes\non-overlap-baselines_20260816-131138-391\raw_results.csv
+common_pool=C:\iuno-regimes\non-overlap-baselines_20260816-131138-391\common_pool.csv
+run_id=degeneracy_20260816-133139-305
+
+PART 1 - degenerate identity (our model == their formula)
+  patterns checked    : 50
+  mismatches          : 0  ->  IDENTITY HOLDS
+
+PART 2 - the gap a greedy count can fall into
+  (pattern, sequence) : 50
+  greedy undercounts  : 12 (24,00%)
+  support: greedy/max : 0,996926  (short by 0,3074%)
+  worst shortfall     : 98 occurrences on one pair
+
+PART 3 - effect on the ranking if the greedy count is used
+  Jaccard top-50       : 1,0000
+  Kendall tau-b       : 0,9853
+  median AU error     : 0,0000
+
+raw_results=C:\iuno-regimes\degeneracy_20260816-133139-305\raw_results.csv
+run_id=degeneracy_20260816-133210-770
+
+PART 1 - degenerate identity (our model == their formula)
+  patterns checked    : 50
+  mismatches          : 0  ->  IDENTITY HOLDS
+
+PART 2 - the gap a greedy count can fall into
+  (pattern, sequence) : 50
+  greedy undercounts  : 11 (22,00%)
+  support: greedy/max : 0,996958  (short by 0,3042%)
+  worst shortfall     : 12 occurrences on one pair
+
+PART 3 - effect on the ranking if the greedy count is used
+  Jaccard top-50       : 1,0000
+  Kendall tau-b       : 0,9808
+  median AU error     : 0,0000
+
+raw_results=C:\iuno-regimes\degeneracy_20260816-133210-770\raw_results.csv
+run_id=degeneracy_20260816-133225-946
+
+PART 1 - degenerate identity (our model == their formula)
+  patterns checked    : 50
+  mismatches          : 0  ->  IDENTITY HOLDS
+
+PART 2 - the gap a greedy count can fall into
+  (pattern, sequence) : 50
+  greedy undercounts  : 8 (16,00%)
+  support: greedy/max : 0,998180  (short by 0,1820%)
+  worst shortfall     : 4 occurrences on one pair
+
+PART 3 - effect on the ranking if the greedy count is used
+  Jaccard top-50       : 1,0000
+  Kendall tau-b       : 0,9931
+  median AU error     : 0,0000
+
+raw_results=C:\iuno-regimes\degeneracy_20260816-133225-946\raw_results.csv
+run_id=degeneracy_20260816-133240-467
+
+PART 1 - degenerate identity (our model == their formula)
+  patterns checked    : 50
+  mismatches          : 0  ->  IDENTITY HOLDS
+
+PART 2 - the gap a greedy count can fall into
+  (pattern, sequence) : 16286
+  greedy undercounts  : 243 (1,49%)
+  support: greedy/max : 0,995231  (short by 0,4769%)
+  worst shortfall     : 4 occurrences on one pair
+
+PART 3 - effect on the ranking if the greedy count is used
+  Jaccard top-50       : 1,0000
+  Kendall tau-b       : 0,9910
+  median AU error     : 0,0000
+
+raw_results=C:\iuno-regimes\degeneracy_20260816-133240-467\raw_results.csv
+run_id=degeneracy_20260816-133257-155
+
+PART 1 - degenerate identity (our model == their formula)
+  patterns checked    : 50
+  mismatches          : 0  ->  IDENTITY HOLDS
+
+PART 2 - the gap a greedy count can fall into
+  (pattern, sequence) : 5562
+  greedy undercounts  : 0 (0,00%)
+  support: greedy/max : 1,000000  (short by 0,0000%)
+  worst shortfall     : 0 occurrences on one pair
+
+PART 3 - effect on the ranking if the greedy count is used
+  Jaccard top-50       : 1,0000
+  Kendall tau-b       : 1,0000
+  median AU error     : 0,0000
+
+raw_results=C:\iuno-regimes\degeneracy_20260816-133257-155\raw_results.csv
+run_id=support-ranking_20260816-133509-025
+     k    jaccard        tau      median AU median support    same top1
+    10     0,6667     0,5896  1360287373,00        1644,00        false
+    20     0,4815     0,6171   988995501,75        1296,00        false
+    50     0,7857     0,7248   795695487,00        1046,00        false
+   100     0,6529     0,7248   795695487,00        1046,00        false
+raw_results=C:\iuno-regimes\support-ranking_20260816-133509-025\raw_results.csv
+run_id=support-ranking_20260816-133726-059
+     k    jaccard        tau      median AU median support    same top1
+    10     0,5385     0,6770       62955,66         352,00        false
+    20     0,6667     0,5930       45268,25         248,00        false
+    50     0,6949     0,7039       37811,99         209,00        false
+   100     0,6529     0,7039       37811,99         209,00        false
+raw_results=C:\iuno-regimes\support-ranking_20260816-133726-059\raw_results.csv
+run_id=support-ranking_20260816-133745-050
+     k    jaccard        tau      median AU median support    same top1
+    10     0,5385     0,5451      485816,00         160,00        false
+    20     0,4815     0,3449      370406,50         108,00        false
+    50     0,4925     0,3965      303496,25          98,00        false
+   100     0,4599     0,3965      303496,25          98,00        false
+raw_results=C:\iuno-regimes\support-ranking_20260816-133745-050\raw_results.csv
+run_id=support-ranking_20260816-133800-620
+     k    jaccard        tau      median AU median support    same top1
+    10     0,6667     0,6165       36831,75         642,00        false
+    20     0,6000     0,6913       27100,75         435,00        false
+    50     0,6393     0,7228       12504,50         221,00        false
+   100     0,7857     0,8055        5253,50         102,00        false
+raw_results=C:\iuno-regimes\support-ranking_20260816-133800-620\raw_results.csv
+run_id=support-ranking_20260816-133818-804
+     k    jaccard        tau      median AU median support    same top1
+    10     0,0000    -0,3135       20272,68           2,00        false
+    20     0,0256    -0,0604       12401,60           2,00        false
+    50     0,0526     0,1070        9791,40           2,00        false
+   100     0,1236    -0,0404        8446,14           2,00        false
+raw_results=C:\iuno-regimes\support-ranking_20260816-133818-804\raw_results.csv
+run_id=bound-tightness_20260816-134242-957
+candidates evaluated=80, scored=80
+bound                            p10    median       p90       max    selfViol  subtreeSafe
+no-auub-1                      4,087     5,330     8,763    11,502           0          yes
+no-auub-1 (Lemma B only)       6,260     9,926    15,245    19,145           0          yes
+no-auub-2                      1,806     2,296     3,727     5,698           0          yes
+remaining-utility control      1,599     2,183     2,802     4,083           0           NO
+
+The control is tighter on the pattern it is evaluated on and is NOT
+safe for extensions, so it cannot prune a subtree. Ranking these four
+by tightness alone would recommend the one that loses top-k patterns.
+run_id=bound-tightness_20260816-134257-167
+candidates evaluated=80, scored=80
+bound                            p10    median       p90       max    selfViol  subtreeSafe
+no-auub-1                      1,642     2,054     3,097     4,387           0          yes
+no-auub-1 (Lemma B only)       2,446     3,923     5,630     6,829           0          yes
+no-auub-2                      1,519     1,865     2,759     4,179           0          yes
+remaining-utility control      1,610     2,147     2,783     4,721           0           NO
+
+The control is tighter on the pattern it is evaluated on and is NOT
+safe for extensions, so it cannot prune a subtree. Ranking these four
+by tightness alone would recommend the one that loses top-k patterns.
+run_id=bound-tightness_20260816-134310-127
+candidates evaluated=80, scored=80
+bound                            p10    median       p90       max    selfViol  subtreeSafe
+no-auub-1                     16,870    25,214    41,722    49,212           0          yes
+no-auub-1 (Lemma B only)      28,839    53,842    91,495   147,234           0          yes
+no-auub-2                      3,653     5,517     9,229    12,678           0          yes
+remaining-utility control      1,580     2,196     2,997     3,783           0           NO
+
+The control is tighter on the pattern it is evaluated on and is NOT
+safe for extensions, so it cannot prune a subtree. Ranking these four
+by tightness alone would recommend the one that loses top-k patterns.
+run_id=bound-tightness_20260816-134323-429
+candidates evaluated=252, scored=252
+bound                            p10    median       p90       max    selfViol  subtreeSafe
+no-auub-1                      2,404     3,682     9,346    20,396           0          yes
+no-auub-1 (Lemma B only)       4,675     8,052    15,357    50,799           0          yes
+no-auub-2                      1,733     2,710     7,252    17,801           0          yes
+remaining-utility control      1,210     1,500     2,075     5,480           0           NO
+
+The control is tighter on the pattern it is evaluated on and is NOT
+safe for extensions, so it cannot prune a subtree. Ranking these four
+by tightness alone would recommend the one that loses top-k patterns.
+run_id=bound-tightness_20260816-134552-344
+candidates evaluated=7477204, scored=7477204
+bound                            p10    median       p90       max    selfViol  subtreeSafe
+no-auub-1                      2,888     9,401    48,636 19352,000           0          yes
+no-auub-1 (Lemma B only)       3,118    12,228   107,795 150646,154           0          yes
+no-auub-2                      2,511     7,678    38,023 16060,000           0          yes
+remaining-utility control      1,000     1,000     1,000    22,000           0           NO
+
+The control is tighter on the pattern it is evaluated on and is NOT
+safe for extensions, so it cannot prune a subtree. Ranking these four
+by tightness alone would recommend the one that loses top-k patterns.
+run_id=ablation_20260816-135032-606
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -      1525,0±19,6    1.00x          -          242          242
+bound=none              off      1519,2±52,4    1,00x  below-res          248          248
+bound=candidate1       down      1504,1±10,3    0,99x  below-res          248          248
+posdict                 off       1554,4±8,4    1,02x  below-res          242          242
+raise                   off      1510,7±24,7    0,99x  below-res          242          242
+incdp                   off      1603,1±15,0    1,05x  below-res          285          285
+matching2                on     21017,0±55,1   13,78x        SEP          242          242
+lemmaA=endpoints       weaker      1514,2±14,3    0,99x  below-res          245          245
+feasibility-test         on      1500,1±13,1    0,98x  below-res          242          242
+parent-link              on      1485,3±11,3    0,97x  below-res          242          242
+index-intersection      off      1483,9±15,3    0,97x  below-res          242          242
+bitset-lemmaA           off      1689,9±11,3    1,11x  below-res          242          242
+primitive-table         off      1498,1±10,1    0,98x  below-res          242          242
+SKIPPED (not measured, not to be read as measured-and-dull): patternjoin, reachable-extensions
+raw_results=C:\iuno-regimes\ablation_20260816-135032-606\raw_results.csv
+run_id=ablation_20260816-135559-051
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -        255,2±5,2    1.00x          -          164          164
+bound=none              off       240,4±16,5    0,94x  below-res          173          173
+bound=candidate1       down        229,6±4,9    0,90x        SEP          167          167
+posdict                 off        241,7±6,0    0,95x  below-res          164          164
+raise                   off       238,7±15,2    0,94x  below-res          164          164
+incdp                   off       259,3±17,7    1,02x  below-res          209          209
+matching2                on       815,0±76,2    3,19x        SEP          164          164
+lemmaA=endpoints       weaker       230,4±11,9    0,90x  below-res          170          170
+feasibility-test         on        228,3±8,0    0,89x        SEP          164          164
+parent-link              on       236,2±24,5    0,93x  below-res          164          164
+index-intersection      off        230,0±4,6    0,90x  below-res          164          164
+bitset-lemmaA           off       284,4±15,4    1,11x        SEP          164          164
+primitive-table         off       240,0±11,5    0,94x  below-res          164          164
+SKIPPED (not measured, not to be read as measured-and-dull): patternjoin, reachable-extensions
+raw_results=C:\iuno-regimes\ablation_20260816-135559-051\raw_results.csv
+run_id=ablation_20260816-135643-980
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -       179,5±11,0    1.00x          -          335          335
+bound=none              off       175,2±21,4    0,98x  below-res          335          335
+bound=candidate1       down       169,7±16,4    0,95x  below-res          335          335
+posdict                 off        165,4±6,8    0,92x  below-res          335          335
+raise                   off       169,6±16,7    0,94x  below-res          335          335
+incdp                   off        157,3±9,6    0,88x        SEP          336          336
+matching2                on       318,2±25,1    1,77x        SEP          335          335
+lemmaA=endpoints       weaker        161,0±7,9    0,90x        SEP          336          336
+feasibility-test         on       164,1±13,9    0,91x  below-res          335          335
+parent-link              on        162,9±9,2    0,91x  below-res          335          335
+index-intersection      off       159,8±10,4    0,89x        SEP          335          335
+bitset-lemmaA           off       189,6±12,5    1,06x  below-res          335          335
+primitive-table         off       180,5±16,4    1,01x  below-res          335          335
+SKIPPED (not measured, not to be read as measured-and-dull): patternjoin, reachable-extensions
+raw_results=C:\iuno-regimes\ablation_20260816-135643-980\raw_results.csv
+run_id=ablation_20260816-135717-686
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -       400,4±28,7    1.00x          -          131        33504
+bound=none              off       457,8±11,4    1,14x        SEP          141        35597
+bound=candidate1       down        389,8±9,7    0,97x  below-res          139        35230
+posdict                 off        422,5±8,6    1,06x  below-res          131        33504
+raise                   off        369,3±6,7    0,92x  below-res          131        33504
+incdp                   off       412,2±17,2    1,03x  below-res          170        42942
+matching2                on        408,7±9,9    1,02x  below-res          131        33504
+lemmaA=endpoints       weaker       371,2±18,2    0,93x  below-res          135        34714
+feasibility-test         on        371,2±6,8    0,93x  below-res          131        33504
+parent-link              on        375,5±7,3    0,94x  below-res          131        33504
+index-intersection      off       363,1±16,7    0,91x  below-res          131        33504
+bitset-lemmaA           off       412,8±16,6    1,03x  below-res          131        33504
+primitive-table         off       390,1±18,4    0,97x  below-res          131        33504
+SKIPPED (not measured, not to be read as measured-and-dull): patternjoin, reachable-extensions
+raw_results=C:\iuno-regimes\ablation_20260816-135717-686\raw_results.csv
+run_id=ablation_20260816-135814-153
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -    54527,3±198,4    1.00x          -          711        25427
+bound=none              off  213526,4±2044,0    3,92x        SEP         1006        26760
+bound=candidate1       down    56835,6±353,4    1,04x  below-res          754        25863
+posdict                 off    89893,3±299,4    1,65x        SEP          711        25427
+raise                   off    52217,7±319,7    0,96x  below-res          711        25427
+incdp                   off    49217,5±180,3    0,90x  below-res        10891       150472
+matching2                on    52245,3±254,9    0,96x  below-res          711        25427
+lemmaA=endpoints       weaker    52288,2±339,0    0,96x  below-res          711        25427
+feasibility-test         on    52011,7±307,8    0,95x  below-res          711        25427
+parent-link              on    52207,8±280,8    0,96x  below-res          711        25427
+index-intersection      off  200183,9±1773,1    3,67x        SEP          711        25427
+bitset-lemmaA           off    52086,0±259,4    0,96x  below-res          711        25427
+primitive-table         off    54738,0±292,2    1,00x  below-res          711        25427
+SKIPPED (not measured, not to be read as measured-and-dull): patternjoin, reachable-extensions
+raw_results=C:\iuno-regimes\ablation_20260816-135814-153\raw_results.csv
+run_id=scalability_20260816-161516-467
+axis             point        candidates    occurrences selector calls   ms (probe)
+sequence_length  len=7476            305         268965            305        415,4
+sequence_length  len=14952           301         538101            301        814,4
+sequence_length  len=22427           298         807201            298       1204,1
+sequence_length  len=29903           304        1076337            304       1608,3
+
+Work counts are machine-invariant; the ms column is a PROBE.
+raw_results=C:\iuno-regimes\scalability_20260816-161516-467\raw_results.csv
+run_id=scalability_20260816-161634-847
+axis             point        candidates    occurrences selector calls   ms (probe)
+sequence_length  len=1500            235          53829            235         88,5
+sequence_length  len=3000            267         107829            267        162,6
+sequence_length  len=4500            268         161829            268        233,2
+sequence_length  len=6000            268         215829            268        297,4
+
+Work counts are machine-invariant; the ms column is a PROBE.
+raw_results=C:\iuno-regimes\scalability_20260816-161634-847\raw_results.csv
+run_id=scalability_20260816-161705-983
+axis             point        candidates    occurrences selector calls   ms (probe)
+sequence_length  len=750             324          26829            324         72,1
+sequence_length  len=1500            336          53829            336         97,2
+sequence_length  len=2250            336          80829            336        132,4
+sequence_length  len=3000            336         107829            336        178,3
+
+Work counts are machine-invariant; the ms column is a PROBE.
+raw_results=C:\iuno-regimes\scalability_20260816-161705-983\raw_results.csv
+run_id=scalability_20260816-161731-683
+axis             point        candidates    occurrences selector calls   ms (probe)
+sequence_count   n=90                246          90532          12060        115,7
+sequence_count   n=180               242         190673          25515        214,1
+sequence_count   n=269               241         309448          38448        317,8
+sequence_count   n=359               246         449130          52563        473,1
+
+Work counts are machine-invariant; the ms column is a PROBE.
+raw_results=C:\iuno-regimes\scalability_20260816-161731-683\raw_results.csv
+run_id=scalability_20260816-161810-364
+axis             point        candidates    occurrences selector calls   ms (probe)
+sequence_count   n=1442             1116         872904           6758       5833,0
+sequence_count   n=2884             1048        1878136          11783      18863,3
+sequence_count   n=4325             1328        2833923          26221      34394,9
+sequence_count   n=5767             1535        3860784          43779      53178,0
+
+Work counts are machine-invariant; the ms column is a PROBE.
+raw_results=C:\iuno-regimes\scalability_20260816-161810-364\raw_results.csv
