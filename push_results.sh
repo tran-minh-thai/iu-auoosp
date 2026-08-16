@@ -65,11 +65,11 @@ fi
 
 git add "${DEST}"
 # The pathspec matters as much as the add: without it this commits the index.
-git commit -q -- "${DEST}" -m "Results ${STAMP} from ${RESULTS}
+git commit -q -m "Results ${STAMP} from ${RESULTS}
 
 Produced by run_all_experiments.sh on the dedicated machine, at code ${COMMIT}
 with a ${TREE} working tree. Environment, per-run exit codes and raw output are
-in the tree. ${count} runs."
+in the tree. ${count} runs." -- "${DEST}"
 git push origin HEAD
 
 echo
