@@ -185,7 +185,11 @@ done
 # than redistributed. Skipped with a message rather than failing the suite if it
 # is not there, since the rest of the table does not depend on it.
 if [ -f "${ROOT}/datasets/upstream/maue/SDB6.txt" ]; then
-  record external-baseline SDB6 \
+  # --baseline maue-java, explicitly. The runner defaults to TKUS, which has no
+  # non-overlap constraint and whose class is not built here, so the default
+  # produced a row saying the baseline did not run -- recorded honestly, and
+  # useless. The maue-* flags below only mean something for the MAUE arm.
+  record external-baseline SDB6 --baseline maue-java \
     --maue-sequences "${ROOT}/datasets/upstream/maue/SDB6.txt" \
     --maue-utilities "${ROOT}/datasets/upstream/maue/SDB6_NoExt.txt" \
     --min-eau 1500 --max-time-seconds 10800

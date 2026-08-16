@@ -104,3 +104,12 @@ if [ "$failures" -ne 0 ]; then
   exit 1
 fi
 echo "All 7 datasets present and well formed."
+
+# Their layout is not the one the miner reads, and the external-baseline run
+# needs both: their files for their code, ours for ours, over the same bytes.
+# Converting here rather than asking for a separate step is the difference
+# between a suite that runs and one that records external-baseline as skipped,
+# which is what happened on the first genomic campaign.
+echo
+echo "Converting to the internal format ..."
+python3 "$(dirname "$0")/../tools/maue_to_internal.py" --dir "$DEST" --out "$(dirname "$0")"
