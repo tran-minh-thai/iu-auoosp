@@ -57,9 +57,10 @@ public final class RunMetadata {
         meta.environment.put("jit_tiered_compilation", ManagementBridge.tieredCompilation());
         meta.environment.put("started_at", ZonedDateTime.now().toString());
         meta.environment.put("git_commit", GitBridge.headCommitOrUnknown());
+        meta.environment.put("git_tree", GitBridge.treeState());
         // What actually distinguishes two runs of the same scenario is none of the
         // above: it is the command line, the bytes of the dataset and the bytes of
-        // the compiled code. Without them a second an earlier scenario run at a different
+        // the compiled code. Without them a second SC35 run at a different
         // --gap-max is indistinguishable from the first, so nobody can tell
         // whether a question has already been answered, and the cheap failure is
         // running it again. run_scenario.sh computes these and passes them down;
@@ -109,12 +110,12 @@ public final class RunMetadata {
             Map<String, Object> map = asMap();
             int i = 0;
             for (Map.Entry<String, Object> e : map.entrySet()) {
-                sb.append("  \"").append(e.getKey()).append("\": ");
+                sb.append("  \"").append(jsonEscape(e.getKey())).append("\": ");
                 Object v = e.getValue();
                 if (v instanceof Number || v instanceof Boolean) {
                     sb.append(v);
                 } else {
-                    sb.append('"').append(String.valueOf(v).replace("\"", "\\\"")).append('"');
+                    sb.append('"').append(jsonEscape(String.valueOf(v))).append('"');
                 }
                 sb.append(++i == map.size() ? "\n" : ",\n");
             }
@@ -123,6 +124,39 @@ public final class RunMetadata {
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
+    }
+
+    /**
+     * Escapes a value for JSON. The backslash must be handled first, and it is
+     * the character that broke this file in practice: a suite run on Windows
+     * wrote {@code "<home>\..."} verbatim into every {@code run_meta.json},
+     * and 34 of 38 files were unparseable as a result. The previous version
+     * escaped the double quote only, which is correct on POSIX paths and silently
+     * wrong everywhere else — the provenance survived only because a human could
+     * still read it.
+     */
+    static String jsonEscape(String raw) {
+        StringBuilder out = new StringBuilder(raw.length() + 8);
+        for (int i = 0; i < raw.length(); i++) {
+            char c = raw.charAt(i);
+            switch (c) {
+                case '\\' -> out.append("\\\\");
+                case '"' -> out.append("\\\"");
+                case '\n' -> out.append("\\n");
+                case '\r' -> out.append("\\r");
+                case '\t' -> out.append("\\t");
+                case '\b' -> out.append("\\b");
+                case '\f' -> out.append("\\f");
+                default -> {
+                    if (c < 0x20) {
+                        out.append(String.format("\\u%04x", (int) c));
+                    } else {
+                        out.append(c);
+                    }
+                }
+            }
+        }
+        return out.toString();
     }
 
     private static final class ManagementBridge {
@@ -162,15 +196,90 @@ public final class RunMetadata {
         }
     }
 
+    /**
+     * Commit and working-tree state of the code that is running.
+     *
+     * <p>Two things were wrong before and both showed up on a real suite. First,
+     * git was invoked in the JVM's working directory rather than where the code
+     * lives, so the answer depended on where the operator happened to stand.
+     * Second, and worse, a failure and an absence were both reported as
+     * {@code "unknown"}. Those are different facts: "git refused to answer" is a
+     * tooling problem, while "this code was not run from a checkout at all" is a
+     * statement about reproducibility, and it is the one that actually occurred —
+     * the experiment machine ran from an unpacked archive, so there was no
+     * repository to ask. A reader of the old artifacts could not tell which had
+     * happened. They are now separate values.
+     *
+     * <p>The tree state is recorded beside the commit because a hash taken from a
+     * dirty tree describes code that never ran. That is worse than recording
+     * nothing: with nothing, a reader asks; with a wrong hash, they stop asking.
+     */
     private static final class GitBridge {
+
         static String headCommitOrUnknown() {
+            Path repository = repositoryRoot();
+            if (repository == null) {
+                return "no-git-repository";
+            }
+            String head = git(repository, "rev-parse", "HEAD");
+            return head == null ? "git-unavailable" : head;
+        }
+
+        /**
+         * {@code clean}, {@code MODIFIED (n files)}, or a reason. Made visible in
+         * the artifact rather than only checked at a gate, so that a run started
+         * from a dirty tree stays legible after the fact.
+         */
+        static String treeState() {
+            Path repository = repositoryRoot();
+            if (repository == null) {
+                return "no-git-repository";
+            }
+            String status = git(repository, "status", "--porcelain");
+            if (status == null) {
+                return "git-unavailable";
+            }
+            if (status.isBlank()) {
+                return "clean";
+            }
+            long changed = status.lines().filter(l -> !l.isBlank()).count();
+            return "MODIFIED (" + changed + " files)";
+        }
+
+        /**
+         * Walks up from the location of this class, not from the working
+         * directory. Where the operator stood when they typed the command is not
+         * a property of the code that ran.
+         */
+        private static Path repositoryRoot() {
             try {
-                Process p = new ProcessBuilder("git", "rev-parse", "HEAD")
-                        .redirectErrorStream(true).start();
+                Path here = Path.of(RunMetadata.class.getProtectionDomain()
+                        .getCodeSource().getLocation().toURI());
+                for (Path p = Files.isDirectory(here) ? here : here.getParent();
+                     p != null; p = p.getParent()) {
+                    if (Files.exists(p.resolve(".git"))) {
+                        return p;
+                    }
+                }
+            } catch (Exception ignored) {
+                // Fall through: treated as "no repository", which is the honest
+                // reading — we could not locate one.
+            }
+            return null;
+        }
+
+        private static String git(Path repository, String... arguments) {
+            try {
+                java.util.List<String> command = new java.util.ArrayList<>();
+                command.add("git");
+                command.add("-C");
+                command.add(repository.toString());
+                command.addAll(java.util.Arrays.asList(arguments));
+                Process p = new ProcessBuilder(command).redirectErrorStream(true).start();
                 String out = new String(p.getInputStream().readAllBytes()).trim();
-                return p.waitFor() == 0 ? out : "unknown";
+                return p.waitFor() == 0 ? out : null;
             } catch (Exception e) {
-                return "unknown";
+                return null;
             }
         }
     }
