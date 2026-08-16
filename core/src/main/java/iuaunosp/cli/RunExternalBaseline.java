@@ -263,6 +263,15 @@ public final class RunExternalBaseline {
         measured.put("baseline_mean_ms", theirs.meanMillis());
         measured.put("baseline_sd_ms", theirs.sdMillis());
         measured.put("baseline_result", theirs.value());
+        // How much work each side did, which decides whether the ratio beside it
+        // means anything. The two arms are not asked the same question: ours
+        // returns the k best patterns, theirs returns every pattern above a
+        // utility threshold. The first run of this comparison recorded only the
+        // two times, so a reader could see 1.6x and had no way to find out that
+        // one side had produced twenty patterns and the other three.
+        measured.put("ours_patterns", ours.value());
+        measured.put("ours_task", "top-k, k=" + parsed.getInt("k", 20));
+        measured.put("baseline_task", "all patterns with eau >= " + minEau);
         measured.put("separation_verdict", ours.separationFrom(theirs).toString());
         measured.put("ratio_admissible", true);
         measured.put("same_jvm", true);
@@ -273,6 +282,11 @@ public final class RunExternalBaseline {
                 "third_party/maue/PORT_NOTICE.md - must pass on all 7 SDB datasets");
 
         try (ResultWriter out = new ResultWriter(runDir.resolve("raw_results.csv"), metadata)) {
+            // The label stays conservative on purpose. This run does follow the
+            // timing protocol -- five repetitions, both arms in one JVM, a
+            // SEPARATED verdict -- but the two arms answer different questions,
+            // and a label is the wrong place to settle that. Whoever quotes the
+            // ratio has to read ours_task and baseline_task first.
             out.writeRow(configuration, Map.of("sequence_count", db.size()), measured,
                     Map.of("machine_invariant", false, "timing_class", "feasibility-probe"));
         }
