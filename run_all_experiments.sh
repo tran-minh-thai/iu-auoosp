@@ -27,6 +27,18 @@ DATABASES="${IUNO_DATABASES:-ONLINE_RETAIL_II_QTY ONLINE_RETAIL_II_ALL SIGN BMS1
 EXPERIMENTS="${IUNO_EXPERIMENTS:-non-overlap-baselines degeneracy support-ranking bound-tightness ablation scalability}"
 REPETITIONS="${IUNO_REPETITIONS:-5}"
 
+# Ablation arms, when the full set is not wanted. On a large alphabet the
+# patternjoin and reachable-extensions arms have run for over four hours without
+# finishing, which stalls the whole suite behind them; narrowing the list is how
+# that was worked around by hand last time. Doing it here instead means the
+# choice is recorded: RunAblation writes arms_measured and arms_skipped into the
+# run metadata, so a narrowed ablation cannot be mistaken for a complete one.
+#
+#   IUNO_ABLATION_ARMS="bound=none,index-intersection,posdict"
+#
+# Empty means every arm.
+ABLATION_ARMS="${IUNO_ABLATION_ARMS:-}"
+
 RESULTS="${IUNO_RESULTS_DIR:-${ROOT}/results}"
 SUITE="suite_$(date -u +%Y%m%d-%H%M%S)"
 OUT="${RESULTS}/${SUITE}"
@@ -135,7 +147,11 @@ record () {
 
 for experiment in ${EXPERIMENTS}; do
   for database in ${DATABASES}; do
-    record "${experiment}" "${database}"
+    if [ "${experiment}" = "ablation" ] && [ -n "${ABLATION_ARMS}" ]; then
+      record "${experiment}" "${database}" --arms "${ABLATION_ARMS}"
+    else
+      record "${experiment}" "${database}"
+    fi
   done
 done
 

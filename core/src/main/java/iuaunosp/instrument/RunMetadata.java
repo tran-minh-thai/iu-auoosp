@@ -83,8 +83,23 @@ public final class RunMetadata {
         return scenario;
     }
 
+    /**
+     * Records a field, and keeps the file on disk in step with it.
+     *
+     * <p>Callers naturally write the metadata early, so that a run which dies
+     * halfway still leaves a record of what it was, and then learn things later
+     * that belong in that record. Before this, anything added after the write was
+     * kept in memory and silently dropped. The ablation runner did exactly that
+     * with {@code arms_measured} and {@code arms_skipped}, so a run that measured
+     * 12 of 14 arms produced an artifact that did not say which two were missing
+     * — a narrowed ablation indistinguishable from a complete one, which is the
+     * worst possible shape for that particular omission.
+     */
     public void put(String key, Object value) {
         environment.put(key, value);
+        if (written != null) {
+            writeFile(written);
+        }
     }
 
     public Map<String, Object> asMap() {
@@ -95,16 +110,24 @@ public final class RunMetadata {
         return map;
     }
 
+    /** Where the file was written, so later fields can be flushed to the same place. */
+    private Path written;
+
     /** Writes {@code run_meta.json} next to the raw result files of this run. */
     public void writeTo(Path runDirectory) {
+        Path existing = runDirectory.resolve("run_meta.json");
+        if (Files.exists(existing)) {
+            throw new IllegalStateException(
+                    "A run already exists at " + runDirectory + ". Writing into it would "
+                            + "replace results that nothing else records. Two runs must never "
+                            + "share an identifier.");
+        }
+        writeFile(runDirectory);
+        written = runDirectory;
+    }
+
+    private void writeFile(Path runDirectory) {
         try {
-            Path existing = runDirectory.resolve("run_meta.json");
-            if (Files.exists(existing)) {
-                throw new IllegalStateException(
-                        "A run already exists at " + runDirectory + ". Writing into it would "
-                                + "replace results that nothing else records. Two runs must never "
-                                + "share an identifier.");
-            }
             Files.createDirectories(runDirectory);
             StringBuilder sb = new StringBuilder("{\n");
             Map<String, Object> map = asMap();
