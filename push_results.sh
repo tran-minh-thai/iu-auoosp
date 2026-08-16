@@ -49,8 +49,23 @@ DEST="iuno-results/${STAMP}"
 mkdir -p "${DEST}"
 cp -R "${RESULTS}/." "${DEST}/"
 
+# Refuse if anything unrelated is already staged. `git commit` without a pathspec
+# commits the whole index, not the paths just added, so whatever the operator
+# left staged rides along under a commit message about results. That is not
+# hypothetical: a 9 MB Maven installer reached this repository that way, in a
+# commit titled "Results ...".
+staged_elsewhere="$(git diff --cached --name-only -- . ":(exclude)${DEST}")"
+if [ -n "${staged_elsewhere}" ]; then
+  echo "REFUSED: files are staged outside ${DEST} and would be published with the" >&2
+  echo "results under a commit message about results:" >&2
+  echo "${staged_elsewhere}" | sed 's/^/  /' >&2
+  echo "Unstage them (git restore --staged <path>) and run this again." >&2
+  exit 4
+fi
+
 git add "${DEST}"
-git commit -q -m "Results ${STAMP} from ${RESULTS}
+# The pathspec matters as much as the add: without it this commits the index.
+git commit -q -- "${DEST}" -m "Results ${STAMP} from ${RESULTS}
 
 Produced by run_all_experiments.sh on the dedicated machine, at code ${COMMIT}
 with a ${TREE} working tree. Environment, per-run exit codes and raw output are

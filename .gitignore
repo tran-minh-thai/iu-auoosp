@@ -21,6 +21,11 @@ datasets/*
 !datasets/RPL7A_geuv.*
 !datasets/baby.*
 
+# Toolchains unpacked into the working copy by whoever set the machine up
+apache-maven-*/
+apache-maven-*.zip
+apache-maven-*.zip.*
+
 # Python
 __pycache__/
 *.pyc
