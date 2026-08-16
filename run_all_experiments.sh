@@ -43,6 +43,31 @@ RESULTS="${IUNO_RESULTS_DIR:-${ROOT}/results}"
 SUITE="suite_$(date -u +%Y%m%d-%H%M%S)"
 OUT="${RESULTS}/${SUITE}"
 
+# What else the machine was doing when the suite started. This used to be a line
+# for the operator to fill in by hand, because `uptime` prints nothing useful on
+# Windows -- and the three suites run so far show why that does not work: two
+# were left blank, and the automatic line above them printed the same frozen
+# timestamp for every run, including one started a day later. An unanswered
+# question is not evidence, so it is answered here instead.
+load_snapshot () {
+  if command -v uptime >/dev/null 2>&1 && uptime 2>/dev/null | grep -qi "load average"; then
+    uptime
+    ps -Ao pcpu,comm 2>/dev/null | sort -rn | head -6 || true
+    return
+  fi
+  if command -v powershell >/dev/null 2>&1; then
+    powershell -NoProfile -Command \
+      "\$c=(Get-CimInstance Win32_Processor | Measure-Object -Property LoadPercentage -Average).Average; \
+       Write-Output \"cpu load: \$c%\"; \
+       Get-Process | Sort-Object CPU -Descending | Select-Object -First 5 Name,CPU | Format-Table -AutoSize | Out-String" \
+      2>/dev/null && return
+  fi
+  if command -v wmic >/dev/null 2>&1; then
+    wmic cpu get loadpercentage 2>/dev/null && return
+  fi
+  echo "no load snapshot available on this platform"
+}
+
 echo "=== Preflight ==="
 
 if [ "${IUNO_DEDICATED_MACHINE:-}" != "1" ]; then
@@ -124,10 +149,8 @@ echo "=== Environment ==="
   echo
   echo "## Load at the start"
   echo '```'
-  uptime
+  load_snapshot
   echo '```'
-  echo
-  echo "> **Fill in by hand:** was anything else running during the suite?  __________"
 } > "${OUT}/environment.md"
 cat "${OUT}/environment.md"
 
