@@ -1,0 +1,28 @@
+run_id=ablation_20260816-175221-824
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -       1485,3±7,7    1.00x          -          242          242
+patternjoin             off    38863,4±266,0   26,17x        SEP          242          242
+reachable-extensions    off      1475,8±11,4    0,99x  below-res          242          242
+SKIPPED (not measured, not to be read as measured-and-dull): bound=none, bound=candidate1, posdict, raise, incdp, matching2, lemmaA=endpoints, feasibility-test, parent-link, index-intersection, bitset-lemmaA, primitive-table
+raw_results=C:\iuno-armgap\ablation_20260816-175221-824\raw_results.csv
+run_id=ablation_20260816-175808-835
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -        246,4±7,6    1.00x          -          164          164
+patternjoin             off      1509,7±18,7    6,13x        SEP          164          164
+reachable-extensions    off       234,6±20,7    0,95x  below-res          164          164
+SKIPPED (not measured, not to be read as measured-and-dull): bound=none, bound=candidate1, posdict, raise, incdp, matching2, lemmaA=endpoints, feasibility-test, parent-link, index-intersection, bitset-lemmaA, primitive-table
+raw_results=C:\iuno-armgap\ablation_20260816-175808-835\raw_results.csv
+run_id=ablation_20260816-175838-449
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -        173,7±7,8    1.00x          -          335          335
+patternjoin             off        533,7±5,8    3,07x        SEP          335          335
+reachable-extensions    off        157,9±6,9    0,91x  below-res          335          335
+SKIPPED (not measured, not to be read as measured-and-dull): bound=none, bound=candidate1, posdict, raise, incdp, matching2, lemmaA=endpoints, feasibility-test, parent-link, index-intersection, bitset-lemmaA, primitive-table
+raw_results=C:\iuno-armgap\ablation_20260816-175838-449\raw_results.csv
+run_id=ablation_20260816-175859-139
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -       367,9±16,8    1.00x          -          131        33504
+patternjoin             off        405,9±5,8    1,10x  below-res          131        33504
+reachable-extensions    off        341,2±7,9    0,93x  below-res          131        33504
+SKIPPED (not measured, not to be read as measured-and-dull): bound=none, bound=candidate1, posdict, raise, incdp, matching2, lemmaA=endpoints, feasibility-test, parent-link, index-intersection, bitset-lemmaA, primitive-table
+raw_results=C:\iuno-armgap\ablation_20260816-175859-139\raw_results.csv
