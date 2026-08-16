@@ -1,0 +1,59 @@
+run_id=scalability_20260815-220426-688
+axis             point        candidates    occurrences selector calls   ms (probe)
+sequence_count   n=1442             1116         872904           6758       6208,8
+sequence_count   n=2884             1048        1878136          11783      19547,7
+sequence_count   n=4325             1328        2833923          26221      35857,2
+sequence_count   n=5767             1535        3860784          43779      56659,2
+
+Work counts are machine-invariant; the ms column is a PROBE.
+raw_results=C:\iuno-results\scalability_20260815-220426-688\raw_results.csv
+run_id=scalability_20260815-222242-938
+axis             point        candidates    occurrences selector calls   ms (probe)
+sequence_count   n=1096             1724         801923          15385       3668,8
+sequence_count   n=2192             1779        1552849          33650       8125,7
+sequence_count   n=3287             1769        2210963          49293      12509,7
+sequence_count   n=4383             1822        2890305          64894      17836,1
+
+Work counts are machine-invariant; the ms column is a PROBE.
+raw_results=C:\iuno-results\scalability_20260815-222242-938\raw_results.csv
+run_id=scalability_20260815-223004-850
+axis             point        candidates    occurrences selector calls   ms (probe)
+sequence_count   n=183               563         115845           4884        742,4
+sequence_count   n=365               604         215455           9056       1527,8
+sequence_count   n=548               593         308743          12818       2329,0
+sequence_count   n=730               588         406896          17635       3237,7
+sequence_length  len=5               337          14201           2245         87,0
+sequence_length  len=9               384          43680           4529        247,8
+sequence_length  len=14              438          83344           6864        472,9
+sequence_length  len=18              458         113591           8376        619,7
+
+Work counts are machine-invariant; the ms column is a PROBE.
+raw_results=C:\iuno-results\scalability_20260815-223004-850\raw_results.csv
+run_id=scalability_20260815-223232-350
+axis             point        candidates    occurrences selector calls   ms (probe)
+sequence_count   n=14900             355         165598           9658        524,4
+sequence_count   n=29801             386         263277          18495        822,9
+sequence_count   n=44701             418         414777          28771       1303,1
+sequence_count   n=59601             419         653168          36624       2024,7
+
+Work counts are machine-invariant; the ms column is a PROBE.
+raw_results=C:\iuno-results\scalability_20260815-223232-350\raw_results.csv
+run_id=scalability_20260815-223351-654
+axis             point        candidates    occurrences selector calls   ms (probe)
+sequence_count   n=5113              570        1704151          78624      14243,2
+sequence_count   n=10225             596        3353419         151914      33017,1
+sequence_count   n=15338             612        5000670         225360      54823,7
+sequence_count   n=20450             627        6623490         296602      75810,6
+sequence_length  len=2               189          57379           8550        125,2
+sequence_length  len=5               384         327328          76992        898,0
+sequence_length  len=7               504         656318         138649       1989,4
+sequence_length  len=9               533        1036520         188621       3532,7
+
+Work counts are machine-invariant; the ms column is a PROBE.
+raw_results=C:\iuno-results\scalability_20260815-223351-654\raw_results.csv
+run_id=external-baseline_20260815-230218-238
+baseline=MAUE-Miner (Java port) (java)  dataset=SDB6  k=20  repetitions=5
+  ours        :     91,6 +/- 14,5 ms
+  MAUE (port) :    111,5 +/- 2,9 ms   result=3/1190
+  separation verdict: SEPARATED
+raw_results=C:\iuno-results\external-baseline_20260815-230218-238\raw_results.csv

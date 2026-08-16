@@ -1,0 +1,5 @@
+run_id,scenario,dataset,k,gap_min,gap_max,span_min,span_max,max_pattern_length,support_definition,pool_factor,pool_size_requested,sequence_count,quantity_cv,alphabet_size,candidates_ranked,jaccard_topk,kendall_tau_b_utility_vs_support,intersection_size,same_top1_pattern,median_average_utility,median_support,machine_invariant
+support-ranking_20260814-230301-693,support-ranking,FIFA,10,0,2,2,8,4,position_disjoint,10,100,20450,0.8138363936107197,2990,100,0.42857142857142855,0.4165656565656566,6,false,208138.0,1647.0,true
+support-ranking_20260814-230301-693,support-ranking,FIFA,20,0,2,2,8,4,position_disjoint,10,200,20450,0.8138363936107197,2990,200,0.3333333333333333,0.42287782558375925,10,false,149932.66666666666,1204.0,true
+support-ranking_20260814-230301-693,support-ranking,FIFA,50,0,2,2,8,4,position_disjoint,10,500,20450,0.8138363936107197,2990,500,0.25,0.40488192753842894,20,false,97879.0,848.0,true
+support-ranking_20260814-230301-693,support-ranking,FIFA,100,0,2,2,8,4,position_disjoint,10,1000,20450,0.8138363936107197,2990,1000,0.22699386503067484,0.408233884263215,37,false,66192.25,649.0,true

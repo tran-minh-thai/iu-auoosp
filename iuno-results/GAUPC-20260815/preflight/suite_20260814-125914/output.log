@@ -1,0 +1,24 @@
+run_id=degeneracy_20260814-195920-963
+
+PART 1 - degenerate identity (our model == their formula)
+  patterns checked    : 50
+  mismatches          : 0  ->  IDENTITY HOLDS
+
+PART 2 - the gap a greedy count can fall into
+  (pattern, sequence) : 6905
+  greedy undercounts  : 0 (0.00%)
+  support: greedy/max : 1.000000  (short by 0.0000%)
+  worst shortfall     : 0 occurrences on one pair
+
+PART 3 - effect on the ranking if the greedy count is used
+  Jaccard top-50       : 1.0000
+  Kendall tau-b       : 1.0000
+  median AU error     : 0.0000
+
+raw_results=E:\NCS\iu-aunosp-main\results\preflight\degeneracy_20260814-195920-963\raw_results.csv
+run_id=external-baseline_20260814-195931-611
+baseline=MAUE-Miner (Java port) (java)  dataset=SDB6  k=20  repetitions=5
+  ours        :    101.4 +/- 8.1 ms
+  MAUE (port) :     60.8 +/- 2.1 ms   result=3/1190
+  separation verdict: SEPARATED
+raw_results=E:\NCS\iu-aunosp-main\results\preflight\external-baseline_20260814-195931-611\raw_results.csv

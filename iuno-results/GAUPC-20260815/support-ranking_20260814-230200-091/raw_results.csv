@@ -1,0 +1,5 @@
+run_id,scenario,dataset,k,gap_min,gap_max,span_min,span_max,max_pattern_length,support_definition,pool_factor,pool_size_requested,alphabet_size,quantity_cv,sequence_count,candidates_ranked,jaccard_topk,kendall_tau_b_utility_vs_support,intersection_size,same_top1_pattern,median_average_utility,median_support,machine_invariant
+support-ranking_20260814-230200-091,support-ranking,SIGN,10,0,2,2,8,4,position_disjoint,10,100,267,0.8096287976759373,730,100,0.17647058823529413,0.3203987840261122,3,false,5758.0,80.0,true
+support-ranking_20260814-230200-091,support-ranking,SIGN,20,0,2,2,8,4,position_disjoint,10,200,267,0.8096287976759373,730,200,0.2903225806451613,0.45210380362304187,9,false,4048.0,49.0,true
+support-ranking_20260814-230200-091,support-ranking,SIGN,50,0,2,2,8,4,position_disjoint,10,500,267,0.8096287976759373,730,500,0.42857142857142855,0.32685852103533275,30,false,2675.0,28.0,true
+support-ranking_20260814-230200-091,support-ranking,SIGN,100,0,2,2,8,4,position_disjoint,10,1000,267,0.8096287976759373,730,1000,0.3698630136986301,0.3331309833401971,54,false,1835.5,20.0,true

@@ -1,0 +1,23 @@
+{
+  "run_id": "bound-tightness_20260814-232024-988",
+  "scenario": "bound-tightness",
+  "java_vendor": "Microsoft",
+  "java_version": "21.0.12",
+  "jvm_args": "-Xmx8g -Diuno.run_key=d3b7755ed906f66b -Diuno.dataset_sha256=0dc6064ad67356ff -Diuno.code_sha256=6f4015a993701452 -Diuno.cmdline=bound-tightness_SIGN_--repetitions_5",
+  "os_name": "Windows 11",
+  "os_version": "10.0",
+  "os_arch": "amd64",
+  "available_processors": 16,
+  "max_heap_bytes": 8589934592,
+  "gc_collectors": "G1 Young Generation, G1 Concurrent GC, G1 Old Generation",
+  "jit_tiered_compilation": "true",
+  "started_at": "2026-08-14T23:20:25.116914500+07:00[Asia/Saigon]",
+  "git_commit": "unknown",
+  "cmdline": "bound-tightness_SIGN_--repetitions_5",
+  "dataset_sha256": "0dc6064ad67356ff",
+  "code_sha256": "6f4015a993701452",
+  "run_key": "d3b7755ed906f66b",
+  "dataset": "SIGN",
+  "sequence_file": "<home>\OneDrive\Desktop\iu-aunosp-main\iu-aunosp-main\datasets\SIGN.seq",
+  "candidates_measured": 244191
+}

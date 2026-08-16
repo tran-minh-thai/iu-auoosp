@@ -80,3 +80,33 @@ visible in its distribution and cannot be retail demand. Rebuild it with:
 The role assignment it uses — which column becomes the sequence, the order, the
 item, the internal and external utility — is documented at the top of that script.
 It is a design decision and can be wrong, so it is stated rather than buried.
+
+## The genomic databases are tracked here, not fetched
+
+`pull.sh` gets the retail and SPMF databases from the shared release. The
+genomic ones are not in that release, so they are committed to this repository
+instead and arrive with a clone. Together they are about 650 KB.
+
+| file | source | positions |
+|---|---|---|
+| `COV_ivtcov` | NC_045512.2, coverage as quantity | 29 903 |
+| `VIRUS1_ivtcov` | NC_045512.2, prefix | 7 000 |
+| `DNA1_gnomad` | AL158070.11, gnomAD depth as quantity | 6 000 |
+| `DNA2_gnomad` | AL158070.11, prefix | 8 000 |
+| `DNA3_gnomad` | AL158070.11, prefix | 10 000 |
+| `RPL7A_geuv` | RPL7A, GEUVADIS expression as quantity | 3 000 |
+| `baby` | product reviews, rating count as quantity | 15 602 |
+
+**Count the sources, not the files.** `VIRUS1_ivtcov` is a prefix of
+`COV_ivtcov`, and `DNA2`/`DNA3` are prefixes of the same record as `DNA1`. Seven
+files stand for four independent sources, and a table that presents them as
+seven databases overstates its own coverage. The prefixes are useful as a size
+ladder and for nothing else.
+
+**Why they matter here.** These are the only databases in the project where a
+single item recurs inside the span window often enough for occurrence selection
+to be a real choice: the alphabet has four symbols, so about 86% of positions
+carry an item that recurs within eight positions. On the retail and SPMF
+databases the figure is 2.6% to 6%, greedy selection equals the exact optimum
+everywhere measured, and the selection problem cannot show a difference no
+matter how long it runs.

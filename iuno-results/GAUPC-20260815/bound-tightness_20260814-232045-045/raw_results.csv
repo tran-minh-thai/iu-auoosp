@@ -1,0 +1,5 @@
+run_id,scenario,dataset,bound,gap_min,gap_max,span_min,span_max,max_pattern_length,sequence_count,alphabet_size,candidates_scored,over_ratio_p10,over_ratio_median,over_ratio_p90,over_ratio_max,self_safety_violations,subtree_safe,candidates_generated,selector_calls,nodes_visited,pruning_events
+bound-tightness_20260814-232045-045,bound-tightness,BMS1,no-auub-1,0,2,2,8,3,59601,497,178022,1.7920353982300885,3.875,16.73076923076923,343.6363636363636,0,true,139,20612,49852,47736
+bound-tightness_20260814-232045-045,bound-tightness,BMS1,no-auub-1-lemmaB,0,2,2,8,3,59601,497,178022,1.7920353982300885,3.875,16.73076923076923,343.6363636363636,0,true,139,20612,49852,47736
+bound-tightness_20260814-232045-045,bound-tightness,BMS1,no-auub-2,0,2,2,8,3,59601,497,178022,1.1529411764705881,2.666666666666667,10.607929515418503,182.85714285714286,0,true,139,20612,45310,43993
+bound-tightness_20260814-232045-045,bound-tightness,BMS1,remaining-utility-control,0,2,2,8,3,59601,497,178022,1.0,1.0,1.0,1.0,0,false,,,,

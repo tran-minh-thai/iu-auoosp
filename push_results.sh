@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Publish a finished results directory to main.
+#
+#   bash push_results.sh /c/iuno-results
+#
+# Everything lives on one branch on purpose. Results on a side branch have to be
+# checked out separately to be read, and the first thing anyone does with them is
+# compare against results from another run -- which a second branch makes harder,
+# not easier. They go under iuno-results/ here, while results/ stays ignored as
+# the scratch directory the runner writes into.
+#
+# Each publish is its own commit, so which code produced which numbers stays
+# readable in the history.
+#
+# Written for bash 3.2 so that it works on a stock macOS shell.
+set -euo pipefail
+
+RESULTS="${1:?usage: bash push_results.sh <results-directory>}"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+[ -d "${RESULTS}" ] || { echo "No such directory: ${RESULTS}" >&2; exit 1; }
+
+# A suite that failed leaves an empty tree, and an empty tree published under a
+# confident commit message is worse than no commit at all.
+count=$(find "${RESULTS}" -name run_meta.json | wc -l | tr -d ' ')
+[ "${count}" -gt 0 ] || {
+  echo "REFUSED: ${RESULTS} holds no run_meta.json, so it holds no run." >&2
+  exit 2; }
+
+cd "${ROOT}"
+
+# Check the metadata before publishing rather than after. A check that runs after
+# the push is a log line, not a gate.
+if command -v python3 >/dev/null; then
+  python3 tools/check_artifact_metadata.py "${RESULTS}" || {
+    echo "REFUSED: metadata check failed; fix it before publishing." >&2; exit 3; }
+fi
+
+COMMIT="$(git rev-parse HEAD)"
+TREE="clean"
+if [ -n "$(git status --porcelain -- ':!iuno-results')" ]; then
+  TREE="MODIFIED"
+  echo "WARNING: the working tree is dirty outside iuno-results/. The commit" >&2
+  echo "will name ${COMMIT}, which is then not exactly the code that ran." >&2
+fi
+
+STAMP="$(date -u +%Y%m%d-%H%M%S)"
+DEST="iuno-results/${STAMP}"
+mkdir -p "${DEST}"
+cp -R "${RESULTS}/." "${DEST}/"
+
+git add "${DEST}"
+git commit -q -m "Results ${STAMP} from ${RESULTS}
+
+Produced by run_all_experiments.sh on the dedicated machine, at code ${COMMIT}
+with a ${TREE} working tree. Environment, per-run exit codes and raw output are
+in the tree. ${count} runs."
+git push origin HEAD
+
+echo
+echo "Published ${count} runs to ${DEST} on $(git rev-parse --abbrev-ref HEAD)."

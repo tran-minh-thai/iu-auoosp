@@ -1,0 +1,11 @@
+This run already exists: /c<home>/OneDrive/Desktop/iu-aunosp-main/iu-aunosp-main/results/ablation_20260814-232543-874
+  run_key: 14b0eb2d26220dfc
+  command: ablation ONLINE_RETAIL_II_QTY --repetitions 5
+Set IUNO_FORCE=1 to run it again.
+run_id=ablation_20260815-133259-704
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -    15023,7±102,9    1.00x          -          962        47932
+bound=none              off   95750,5±1602,8    6,37x        SEP          971        48004
+bound=candidate1       down     15978,6±63,6    1,06x  below-res          970        47996
+posdict                 off     22147,4±99,0    1,47x        SEP          962        47932
+raise                   off    15213,7±163,1    1,01x  below-res          962        47932

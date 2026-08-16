@@ -1,0 +1,7 @@
+experiment	database	exit_code	time
+scalability	ONLINE_RETAIL_II_QTY	0	15:22:36
+scalability	ONLINE_RETAIL_II_ALL	0	15:29:59
+scalability	SIGN	0	15:32:26
+scalability	BMS1	0	15:33:45
+scalability	FIFA	0	16:02:13
+external-baseline	SDB6	0	16:02:21

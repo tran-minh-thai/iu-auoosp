@@ -1,0 +1,53 @@
+run_id=degeneracy_20260814-195744-823
+
+PART 1 - degenerate identity (our model == their formula)
+  patterns checked    : 50
+  mismatches          : 0  ->  IDENTITY HOLDS
+
+PART 2 - the gap a greedy count can fall into
+  (pattern, sequence) : 6905
+  greedy undercounts  : 0 (0.00%)
+  support: greedy/max : 1.000000  (short by 0.0000%)
+  worst shortfall     : 0 occurrences on one pair
+
+PART 3 - effect on the ranking if the greedy count is used
+  Jaccard top-50       : 1.0000
+  Kendall tau-b       : 1.0000
+  median AU error     : 0.0000
+
+raw_results=E:\NCS\iu-aunosp-main\results\dry-run\degeneracy_20260814-195744-823\raw_results.csv
+dataset not found: SDB6
+
+usage: bash run.sh <experiment> <dataset> [flags...]
+
+experiments:
+  correctness            generates its own inputs 
+  internal-utility-gate  does internal utility change the ranking 
+  non-overlap-baselines  baselines sharing the conflict relation 
+  degeneracy             uniform quantities collapse to their formula 
+  support-ranking        average utility against support 
+  bound-tightness        how tight the upper bounds are 
+  ablation               flags that must preserve the result set 
+  method-comparison      configurations giving different answers 
+  parameter-sensitivity  dependence on parameter choices 
+  scalability            size and sequence-length axes 
+  worst-case             generates its own inputs 
+  phase-breakdown        where the time goes 
+  threshold-miss         patterns lost at a utility threshold 
+  ranking-invariance     the invariance certificate 
+  rank-shift             which patterns move, and why 
+  bound-criterion        is the a priori bound usable 
+  external-baseline      comparison against MAUE-Miner 
+
+datasets (from /e/NCS/iu-aunosp-main/datasets):
+  BIBLE
+  BMS1
+  C8T1S5I8N5K
+  FIFA
+  KOSARAK
+  LEVIATHAN
+  ONLINE_RETAIL_II_ALL
+  ONLINE_RETAIL_II_QTY
+  SIGN
+
+If the list is empty, fetch the data first:  bash datasets/pull.sh

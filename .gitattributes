@@ -1,0 +1,12 @@
+# Keep data and artefacts byte-exact across platforms.
+#
+# The experiment machine runs Windows. Left to itself, git would rewrite LF to
+# CRLF on checkout, which changes the sha256 of every dataset -- and that hash is
+# recorded in run_meta.json as the identity of the input. Two machines would then
+# disagree about which data produced a number, for no reason but a checkout rule.
+# The same applies to result files, where a line ending has already once been the
+# only surviving evidence of which run wrote a file.
+datasets/*.seq  -text
+datasets/*.util -text
+results/**      -text
+iuno-results/** -text

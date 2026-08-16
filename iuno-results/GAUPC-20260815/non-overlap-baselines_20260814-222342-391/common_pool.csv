@@ -1,0 +1,7 @@
+run_id,scenario,dataset,k,arm,isolates,reference,block,gap_min,gap_max,span_min,span_max,max_pattern_length,pool_factor,sequence_count,pool_size,topk_size,jaccard_topk,kendall_tau_b_over_pool,intersection_size,reference_patterns_missed_by_arm,same_top1_pattern,machine_invariant
+non-overlap-baselines_20260814-222342-391,non-overlap-baselines,FIFA,10,IUNO-q1,internal utility,IUNO-exact,common-pool-rerank,0,2,2,8,4,10,20450,100,10,1.0,0.9519191919191919,10,0,true,true
+non-overlap-baselines_20260814-222342-391,non-overlap-baselines,FIFA,10,HANP+IU-greedy,selection rule,IUNO-exact,common-pool-rerank,0,2,2,8,4,10,20450,100,10,1.0,0.9983838383838384,10,0,true,true
+non-overlap-baselines_20260814-222342-391,non-overlap-baselines,FIFA,20,IUNO-q1,internal utility,IUNO-exact,common-pool-rerank,0,2,2,8,4,10,20450,200,20,0.9047619047619048,0.9555778894472362,19,1,true,true
+non-overlap-baselines_20260814-222342-391,non-overlap-baselines,FIFA,20,HANP+IU-greedy,selection rule,IUNO-exact,common-pool-rerank,0,2,2,8,4,10,20450,200,20,1.0,0.9976884422110552,20,0,true,true
+non-overlap-baselines_20260814-222342-391,non-overlap-baselines,FIFA,50,IUNO-q1,internal utility,IUNO-exact,common-pool-rerank,0,2,2,8,4,10,20450,500,50,1.0,0.9498272531547904,50,0,true,true
+non-overlap-baselines_20260814-222342-391,non-overlap-baselines,FIFA,50,HANP+IU-greedy,selection rule,IUNO-exact,common-pool-rerank,0,2,2,8,4,10,20450,500,50,0.9607843137254902,0.9973867735470942,49,1,true,true
