@@ -68,7 +68,7 @@ tell "this number is stale" apart from "the code has changed since".
 
 Repeating a run that has already been done -- same experiment, same flags, same
 data, same code -- is refused with exit code 6, because it only produces a second
-number for a question already answered. Set `IUNO_FORCE=1` when the repetition is
+number for a question already answered. Set `IUOO_FORCE=1` when the repetition is
 the point, as in a stability check.
 
 Common flags, accepted by most experiments:
@@ -126,13 +126,13 @@ possible, and it must not be used for claims about what the original computes.
 ## The whole suite at once
 
 ```
-IUNO_RESULTS_DIR=/tmp/iuno-results IUNO_DEDICATED_MACHINE=1 \
+IUOO_RESULTS_DIR=/tmp/iuno-results IUOO_DEDICATED_MACHINE=1 \
     bash run_all_experiments.sh
 ```
 
 Runs every timing experiment across five databases, writes the machine, JVM,
 memory settings and load into `environment.md` next to the results, and logs the
-exit code of every run. `IUNO_DATABASES` and `IUNO_EXPERIMENTS` narrow it to a
+exit code of every run. `IUOO_DATABASES` and `IUOO_EXPERIMENTS` narrow it to a
 subset for a dry run first.
 
 It refuses to start in four cases, each with its own exit code: the machine has

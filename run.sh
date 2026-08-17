@@ -10,10 +10,28 @@
 # arrays, no mapfile.
 set -euo pipefail
 
+# The IUNO_ prefix became IUOO_ when the algorithm was renamed. A command saved
+# before that would otherwise fail with a message about something else -- the
+# machine-not-declared refusal, say -- and send the reader looking in the wrong
+# place. Accept the old names for now, and say so.
+for _old in IUNO_DEDICATED_MACHINE IUNO_RESULTS_DIR IUNO_DATABASES IUNO_EXPERIMENTS \
+            IUNO_ABLATION_ARMS IUNO_REPETITIONS IUNO_DATA_DIR IUNO_FORCE \
+            IUNO_SKIP_SYNC_CHECK; do
+  _new="IUOO_${_old#IUNO_}"
+  # ${VAR+set} asks whether the variable is DEFINED, not whether it is non-empty.
+  # An empty IUNO_DATABASES means "no database", and testing for non-empty would
+  # drop that meaning and fall back to the full list -- the same mistake the
+  # ${VAR:-default} form made one level down.
+  if [ -n "${!_old+set}" ] && [ -z "${!_new+set}" ]; then
+    export "${_new}=${!_old}"
+    echo "NOTE: ${_old} is the old name; using it as ${_new}." >&2
+  fi
+done
+
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLASSES="${ROOT}/core/target/classes"
-DATA="${IUNO_DATA_DIR:-${ROOT}/datasets}"
-OUT="${IUNO_RESULTS_DIR:-${ROOT}/results}"
+DATA="${IUOO_DATA_DIR:-${ROOT}/datasets}"
+OUT="${IUOO_RESULTS_DIR:-${ROOT}/results}"
 
 EXPERIMENTS="
 correctness            RunCorrectness           generates its own inputs
@@ -66,7 +84,7 @@ CLASS="$(class_for "${EXPERIMENT}")"
 
 # Two experiments generate their own inputs and take no dataset.
 if [ "${EXPERIMENT}" = "correctness" ] || [ "${EXPERIMENT}" = "worst-case" ]; then
-  exec java -Xmx8g -cp "${CLASSES}" "iuaunosp.cli.${CLASS}" --out "${OUT}" "$@"
+  exec java -Xmx8g -cp "${CLASSES}" "iuauoosp.cli.${CLASS}" --out "${OUT}" "$@"
 fi
 
 [ $# -ge 1 ] || { echo "missing dataset name" >&2; echo >&2; usage >&2; exit 2; }
@@ -91,7 +109,7 @@ RUN_KEY="$(printf '%s|%s|%s' "${CMDLINE}" "${DATA_SHA}" "${CODE_SHA}" | $SHA | c
 # Refuse a run that has already been done: same experiment, same flags, same data,
 # same code. Repeating it only produces a second number for a question already
 # answered. Pass --force when the repetition is the point, as in a stability check.
-if [ "${IUNO_FORCE:-}" != "1" ]; then
+if [ "${IUOO_FORCE:-}" != "1" ]; then
   # Only a run that produced results counts as done. A run killed part way
   # through leaves run_meta.json behind, because that is written before the work
   # starts, and matching on it alone would lock out the retry -- which is the
@@ -105,16 +123,16 @@ if [ "${IUNO_FORCE:-}" != "1" ]; then
     echo "This run already exists: $(dirname "${prior}")" >&2
     echo "  run_key: ${RUN_KEY}" >&2
     echo "  command: ${CMDLINE}" >&2
-    echo "Set IUNO_FORCE=1 to run it again." >&2
+    echo "Set IUOO_FORCE=1 to run it again." >&2
     exit 6
   fi
 fi
 
 exec java -Xmx8g \
-  -Diuno.run_key="${RUN_KEY}" \
-  -Diuno.dataset_sha256="${DATA_SHA}" \
-  -Diuno.code_sha256="${CODE_SHA}" \
-  -Diuno.cmdline="${CMDLINE// /_}" \
-  -cp "${CLASSES}" "iuaunosp.cli.${CLASS}" \
+  -Diuoo.run_key="${RUN_KEY}" \
+  -Diuoo.dataset_sha256="${DATA_SHA}" \
+  -Diuoo.code_sha256="${CODE_SHA}" \
+  -Diuoo.cmdline="${CMDLINE// /_}" \
+  -cp "${CLASSES}" "iuauoosp.cli.${CLASS}" \
   --sequences "${SEQ}" --utilities "${SEQ%.seq}.util" \
   --dataset "${DATASET}" --out "${OUT}" "$@"

@@ -4,12 +4,12 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>vn.huflit.iuaunosp</groupId>
-  <artifactId>iuno-miner</artifactId>
+  <groupId>vn.huflit.iuauoosp</groupId>
+  <artifactId>iuoo-miner</artifactId>
   <version>0.1.0-SNAPSHOT</version>
   <packaging>jar</packaging>
 
-  <name>IUNO-Miner</name>
+  <name>IUOO-Miner</name>
   <description>
     Internal-Utility Average-Utility Non-Overlapping Sequential Pattern Mining.
     Mining core plus every baseline configuration, built on one shared set of data
@@ -50,7 +50,7 @@
         <configuration>
           <archive>
             <manifest>
-              <mainClass>iuaunosp.cli.RunScenario</mainClass>
+              <mainClass>iuauoosp.cli.RunScenario</mainClass>
             </manifest>
           </archive>
         </configuration>

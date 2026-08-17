@@ -28,7 +28,7 @@ from .oracle_ilp import OccurrenceInstance, solve_exact
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--instances", required=True, type=Path,
-                        help="ilp_instances.jsonl written by iuaunosp.cli.RunCorrectness")
+                        help="ilp_instances.jsonl written by iuauoosp.cli.RunCorrectness")
     parser.add_argument("--out", type=Path, default=None,
                         help="where to write ilp_check.csv (defaults beside the instances)")
     args = parser.parse_args(argv)

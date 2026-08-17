@@ -1,6 +1,6 @@
 # MAUE-Miner Java port — terms of use
 
-`core/src/main/java/iuaunosp/baseline/MauePort.java` is **their algorithm in our
+`core/src/main/java/iuauoosp/baseline/MauePort.java` is **their algorithm in our
 language**. It exists for one reason: there is no other way to obtain a valid timing
 comparison. The original is Python, so timing it against a JVM miner measures the
 **language gap**, not the algorithms. The only Java baseline otherwise available
@@ -21,7 +21,7 @@ solves a different problem and exhausts the heap at sequence lengths above 120.
 The port must reproduce the original's output exactly on all seven datasets shipped
 with MAUE-Miner (SDB1-SDB7), under the configuration the original ships with. Run:
 
-    java -cp core/target/classes iuaunosp.cli.RunExternalBaseline \
+    java -cp core/target/classes iuauoosp.cli.RunExternalBaseline \
       --baseline maue-java --verify-only \
       --maue-sequences <path>/SDB6.txt --maue-utilities <path>/SDB6_NoExt.txt
 

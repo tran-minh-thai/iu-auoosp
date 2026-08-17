@@ -7,14 +7,32 @@
 # exit code of every run -- is written down as it goes, because a figure copied
 # out of a terminal has lost the part that made it worth having.
 #
-#   IUNO_RESULTS_DIR=/tmp/iuno-results IUNO_DEDICATED_MACHINE=1 \
+#   IUOO_RESULTS_DIR=/tmp/iuno-results IUOO_DEDICATED_MACHINE=1 \
 #       bash run_all_experiments.sh
 #
-# IUNO_DATABASES and IUNO_EXPERIMENTS narrow the suite to a subset, which is
+# IUOO_DATABASES and IUOO_EXPERIMENTS narrow the suite to a subset, which is
 # useful for a dry run before committing the machine for the full sweep.
 #
 # Written for bash 3.2 so that it works on a stock macOS shell.
 set -euo pipefail
+
+# The IUNO_ prefix became IUOO_ when the algorithm was renamed. A command saved
+# before that would otherwise fail with a message about something else -- the
+# machine-not-declared refusal, say -- and send the reader looking in the wrong
+# place. Accept the old names for now, and say so.
+for _old in IUNO_DEDICATED_MACHINE IUNO_RESULTS_DIR IUNO_DATABASES IUNO_EXPERIMENTS \
+            IUNO_ABLATION_ARMS IUNO_REPETITIONS IUNO_DATA_DIR IUNO_FORCE \
+            IUNO_SKIP_SYNC_CHECK; do
+  _new="IUOO_${_old#IUNO_}"
+  # ${VAR+set} asks whether the variable is DEFINED, not whether it is non-empty.
+  # An empty IUNO_DATABASES means "no database", and testing for non-empty would
+  # drop that meaning and fall back to the full list -- the same mistake the
+  # ${VAR:-default} form made one level down.
+  if [ -n "${!_old+set}" ] && [ -z "${!_new+set}" ]; then
+    export "${_new}=${!_old}"
+    echo "NOTE: ${_old} is the old name; using it as ${_new}." >&2
+  fi
+done
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${ROOT}"
@@ -26,9 +44,9 @@ cd "${ROOT}"
 # Plain "-" and not ":-" on purpose: an empty value has to mean "none", not
 # "fall back to the default". Running only the external baseline needs an empty
 # database list, and with ":-" that silently ran the full five instead.
-DATABASES="${IUNO_DATABASES-ONLINE_RETAIL_II_QTY ONLINE_RETAIL_II_ALL SIGN BMS1 FIFA}"
-EXPERIMENTS="${IUNO_EXPERIMENTS-non-overlap-baselines degeneracy support-ranking bound-tightness ablation scalability}"
-REPETITIONS="${IUNO_REPETITIONS:-5}"
+DATABASES="${IUOO_DATABASES-ONLINE_RETAIL_II_QTY ONLINE_RETAIL_II_ALL SIGN BMS1 FIFA}"
+EXPERIMENTS="${IUOO_EXPERIMENTS-non-overlap-baselines degeneracy support-ranking bound-tightness ablation scalability}"
+REPETITIONS="${IUOO_REPETITIONS:-5}"
 
 # Ablation arms, when the full set is not wanted. On a large alphabet the
 # patternjoin and reachable-extensions arms have run for over four hours without
@@ -37,12 +55,12 @@ REPETITIONS="${IUNO_REPETITIONS:-5}"
 # choice is recorded: RunAblation writes arms_measured and arms_skipped into the
 # run metadata, so a narrowed ablation cannot be mistaken for a complete one.
 #
-#   IUNO_ABLATION_ARMS="bound=none,index-intersection,posdict"
+#   IUOO_ABLATION_ARMS="bound=none,index-intersection,posdict"
 #
 # Empty means every arm.
-ABLATION_ARMS="${IUNO_ABLATION_ARMS:-}"
+ABLATION_ARMS="${IUOO_ABLATION_ARMS:-}"
 
-RESULTS="${IUNO_RESULTS_DIR:-${ROOT}/results}"
+RESULTS="${IUOO_RESULTS_DIR:-${ROOT}/results}"
 SUITE="suite_$(date -u +%Y%m%d-%H%M%S)"
 OUT="${RESULTS}/${SUITE}"
 
@@ -73,7 +91,7 @@ load_snapshot () {
 
 echo "=== Preflight ==="
 
-if [ "${IUNO_DEDICATED_MACHINE:-}" != "1" ]; then
+if [ "${IUOO_DEDICATED_MACHINE:-}" != "1" ]; then
   cat >&2 <<'TEXT'
 REFUSED: the machine has not been declared free.
 
@@ -81,7 +99,7 @@ A timing figure measured while something else is running is not a measurement,
 and no check inside this script can tell the difference reliably. So it is
 declared rather than detected:
 
-    IUNO_DEDICATED_MACHINE=1 bash run_all_experiments.sh
+    IUOO_DEDICATED_MACHINE=1 bash run_all_experiments.sh
 
 Set it only when nothing else of consequence is running. The declaration is
 recorded in the environment file alongside the results.
@@ -110,11 +128,11 @@ REFUSED: the results directory is inside a cloud-sync folder:
 
 Write to local disk and copy afterwards:
 
-    IUNO_RESULTS_DIR=/tmp/iuno-results IUNO_DEDICATED_MACHINE=1 bash run_all_experiments.sh
+    IUOO_RESULTS_DIR=/tmp/iuno-results IUOO_DEDICATED_MACHINE=1 bash run_all_experiments.sh
 
-Set IUNO_SKIP_SYNC_CHECK=1 if you are certain this folder is safe.
+Set IUOO_SKIP_SYNC_CHECK=1 if you are certain this folder is safe.
 TEXT
-    [ "${IUNO_SKIP_SYNC_CHECK:-}" = "1" ] || exit 13;;
+    [ "${IUOO_SKIP_SYNC_CHECK:-}" = "1" ] || exit 13;;
 esac
 
 for database in ${DATABASES}; do
@@ -148,7 +166,7 @@ echo "=== Environment ==="
   echo "| results directory | ${RESULTS} |"
   echo "| started | $(date -u +%Y-%m-%dT%H:%M:%SZ) |"
   echo "| operator | ${USER:-unknown}@$(hostname) |"
-  echo "| machine declared free | IUNO_DEDICATED_MACHINE=1 |"
+  echo "| machine declared free | IUOO_DEDICATED_MACHINE=1 |"
   echo
   echo "## Load at the start"
   echo '```'
@@ -166,7 +184,7 @@ record () {
   local experiment="$1" database="$2"; shift 2
   echo "--- ${experiment} / ${database} ---"
   local code=0
-  IUNO_RESULTS_DIR="${RESULTS}" bash run.sh "${experiment}" "${database}" \
+  IUOO_RESULTS_DIR="${RESULTS}" bash run.sh "${experiment}" "${database}" \
       --repetitions "${REPETITIONS}" "$@" 2>&1 | tee -a "${OUT}/output.log" || code=$?
   printf "%s\t%s\t%s\t%s\n" "${experiment}" "${database}" "${code}" "$(date -u +%H:%M:%S)" >> "${LOG}"
 }

@@ -52,6 +52,20 @@ def load_rows(run_dir):
         return list(csv.DictReader(handle))
 
 
+# The algorithm was renamed from IUNO to IUOO, and the arm label is a value
+# inside the result files, not a name in the code. Artifacts written before the
+# rename say IUNO-exact; ones written after say IUOO-exact. They are the same
+# arm. Reading them under one name is how the earlier measurements carry over --
+# rewriting the files would make them describe a run that did not happen.
+ARM_ALIASES = {"IUNO-exact": "IUOO-exact", "IUNO-q1": "IUOO-q1",
+               "IUNO-exact (control)": "IUOO-exact (control)"}
+
+
+def arm_of(row):
+    raw = row.get("arm", "")
+    return ARM_ALIASES.get(raw, raw)
+
+
 def number(row, key, default=None):
     try:
         return float(row[key])
@@ -176,7 +190,7 @@ def report_baselines(runs):
         for row in load_rows(run_dir):
             any_rows = True
             print(f"{row.get('dataset',''):<22}{row.get('k',''):>4}  "
-                  f"{row.get('arm',''):<24}"
+                  f"{arm_of(row):<24}"
                   f"{number(row,'jaccard_topk',float('nan')):>9.4f}"
                   f"{number(row,'kendall_tau_b_over_union',float('nan')):>9.4f}"
                   f"{number(row,'relative_au_error_median',float('nan')):>10.4f}")
