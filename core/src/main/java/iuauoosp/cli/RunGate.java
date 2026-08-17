@@ -227,6 +227,12 @@ public final class RunGate {
                 // instead of leaving the reader to compare two means by eye.
                 timings.put("arms_separation",
                         exactMeasured.separationFrom(baseMeasured).name());
+                // The row carries wall clocks from the timing protocol, so it is
+                // machine-dependent as a whole and cannot be replicated by
+                // re-running elsewhere. The comparison columns beside them
+                // (jaccard, tau, the checksums) are invariant, but a row is
+                // classified by its weakest column, not its strongest.
+                timings.put("machine_invariant", false);
 
                 out.writeRow(configuration, Map.of(
                                 "sequence_count", withQuantities.size(),

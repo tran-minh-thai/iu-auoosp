@@ -163,7 +163,13 @@ public final class RunRankShift {
                 properties.put("omega_max", r.omegaMax());
                 properties.put("omega_mean", r.omegaMean());
                 properties.put("local_roughness", r.localRoughness());
-                out.writeRow(configuration, properties, correlations, Map.of());
+                // No clock is read anywhere in this runner: every column is a
+                // rank, a recomputed occurrence statistic, or a correlation over
+                // them. The same code on the same data gives the same row on any
+                // machine, so these numbers may be replicated rather than only
+                // cited.
+                out.writeRow(configuration, properties, correlations,
+                        Map.of("machine_invariant", true));
             }
         }
         System.out.println("patterns=" + rows.size() + "  artifact=" + runDir);

@@ -224,7 +224,13 @@ public final class RunBoundCriterion {
                 globals.put("patterns_checked", checked);
                 globals.put("violations", violations);
                 globals.put("usable_count", usable);
-                out.writeRow(configuration, properties, globals, Map.of());
+                // No clock is read anywhere in this runner: the bound, the
+                // deviation it is compared against and the global quantity
+                // statistics are all recomputed from their definitions. The
+                // verdict on the bound therefore replicates on any machine,
+                // which is what lets it be checked rather than believed.
+                out.writeRow(configuration, properties, globals,
+                        Map.of("machine_invariant", true));
             }
         }
         System.out.println("artifact=" + runDir);

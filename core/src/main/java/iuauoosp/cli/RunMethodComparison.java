@@ -194,6 +194,12 @@ public final class RunMethodComparison {
 
                     Map<String, Object> timings = new LinkedHashMap<>(armMeasured.asRow("arm"));
                     timings.putAll(referenceMeasured.asRow("reference"));
+                    // Both arms are timed, so the row is machine-dependent as a
+                    // whole. The overlap and checksum columns beside the clocks
+                    // are invariant, but a row is classified by its weakest
+                    // column: nothing here can be reproduced on another machine
+                    // by re-running it.
+                    timings.put("machine_invariant", false);
 
                     out.writeRow(configuration, Map.of(
                                     "sequence_count", db.size(),
