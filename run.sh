@@ -86,21 +86,8 @@ else echo "neither shasum nor sha256sum found on PATH" >&2; exit 1; fi
 # still bypasses it, which is why the refusals below name this command.
 if [ "$1" = "build" ]; then
   shift
-  if [ "${IUOO_SKIP_SOURCE_CHECK:-}" = "1" ]; then
-    echo "NOTE: IUOO_SKIP_SOURCE_CHECK=1, so the source is NOT checked." >&2
-  elif ! command -v python3 >/dev/null; then
-    # Refusing is the point. Skipping quietly because the interpreter is absent
-    # would leave a build that looks checked and is not.
-    echo "REFUSED: no python3 on PATH, so the source cannot be checked." >&2
-    echo "Install Python 3.10 or newer, or build without the check with" >&2
-    echo "  IUOO_SKIP_SOURCE_CHECK=1 bash run.sh build" >&2
-    exit 5
-  else
-    python3 "${ROOT}/tools/check_source_english.py" || {
-      echo >&2
-      echo "REFUSED: the source is not publishable, so it was not built." >&2
-      exit 4; }
-  fi
+  . "${ROOT}/tools/source_gate.sh"
+  refuse_unless_source_is_english "${ROOT}" 4 5 "it was not built"
   cd "${ROOT}/core"
   # Extra arguments go before the goal, so that `run.sh build clean` becomes
   # `mvn clean package` rather than a package followed by a clean.

@@ -155,9 +155,13 @@ memory settings and load into `environment.md` next to the results, and logs the
 exit code of every run. `IUOO_DATABASES` and `IUOO_EXPERIMENTS` narrow it to a
 subset for a dry run first.
 
-It refuses to start in four cases, each with its own exit code: the machine has
+It refuses to start in seven cases, each with its own exit code: the machine has
 not been declared free (10), no JDK 17 (11), not built (12), the results
-directory is inside a cloud-sync folder (13), or a database is missing (14).
+directory is inside a cloud-sync folder (13), a database is missing (14), the
+source check fails (15), or the source check cannot run because there is no
+`python3` (16). The last two are separate codes because "not publishable" and
+"not checked" call for different actions, and `environment.md` records which of
+the two happened next to the results.
 
 The first of those is a declaration, not a detection. Nothing inside the script
 can tell reliably whether the machine is busy, and a check that quietly fails to

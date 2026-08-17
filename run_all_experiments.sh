@@ -116,6 +116,15 @@ JAVA_MAJOR="$(java -version 2>&1 | head -1 | sed -E 's/.*"([0-9]+).*/\1/')"
   echo "REFUSED: not built. Run:  bash run.sh build clean" >&2
   echo "which checks the source before it builds." >&2; exit 12; }
 
+# The suite is gated on the source check as well as the build, because a built
+# tree is not evidence that this tree was checked: `mvn` run by hand builds
+# whatever is there, and the machine that runs the suite pulls the code rather
+# than building it under this script's eye. Every artifact the suite writes
+# names the commit it ran at, so a suite started from a tree that cannot be
+# published stamps that commit onto results that outlive the mistake.
+. "${ROOT}/tools/source_gate.sh"
+refuse_unless_source_is_english "${ROOT}" 15 16 "the suite did not start"
+
 # A cloud-sync folder can accept a write and drop the content later, which shows
 # up as an empty results file long after the run that produced it has finished.
 # Detecting that by writing and reading back does not work -- the folder keeps
@@ -168,6 +177,9 @@ echo "=== Environment ==="
   echo "| started | $(date -u +%Y-%m-%dT%H:%M:%SZ) |"
   echo "| operator | ${USER:-unknown}@$(hostname) |"
   echo "| machine declared free | IUOO_DEDICATED_MACHINE=1 |"
+  # Recorded rather than assumed: a skipped check that leaves no trace makes the
+  # record read as though the check ran.
+  echo "| source check | ${SOURCE_CHECK_STATE} |"
   echo
   echo "## Load at the start"
   echo '```'
