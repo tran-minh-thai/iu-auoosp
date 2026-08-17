@@ -41,11 +41,13 @@ cd "${ROOT}"
 # with the results. So this is the last point at which source that must not be
 # published can still be stopped.
 #
-# The check reads the working tree, while the push publishes HEAD. The two are
-# the same on a clean tree, which is what the dirty-tree warning below is for;
-# on a dirty tree the check can describe content that is not what gets pushed.
+# HEAD and not the working tree, because HEAD is what the push sends. Checking
+# the disk here would refuse over an uncommitted edit that nobody is publishing,
+# and pass over a violation sitting in the commit that is about to go out. The
+# dirty-tree warning below covers the other half: that the code on disk is not
+# the code being named.
 . "${ROOT}/tools/source_gate.sh"
-refuse_unless_source_is_english "${ROOT}" 5 6 "nothing was published"
+refuse_unless_source_is_english "${ROOT}" 5 6 "nothing was published" HEAD
 
 # Check the metadata before publishing rather than after. A check that runs after
 # the push is a log line, not a gate.

@@ -108,6 +108,7 @@ The source itself is checked too:
 
 ```
 python3 tools/check_source_english.py
+python3 tools/check_source_english.py --rev HEAD
 python3 tools/check_source_english.py --self-test
 ```
 
@@ -118,6 +119,13 @@ dies silently when the paper is renumbered. The check exits non-zero on either,
 and prints how many files it scanned so that a clean report cannot be confused
 with a report over nothing. The self-test injects one fault of each kind and
 fails unless every one is caught.
+
+It reads the working tree by default and a commit with `--rev`, and says which
+one it read. The two gates differ on purpose: `run.sh build` compiles the
+working tree, so it checks the disk, while `push_results.sh` sends a commit, so
+it checks `HEAD`. Checking one while acting on the other would refuse over an
+uncommitted edit nobody is publishing, or pass over a violation already in the
+commit that is about to go out.
 
 Then, on any dataset:
 

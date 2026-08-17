@@ -6,7 +6,12 @@
 #
 #   . "${ROOT}/tools/source_gate.sh"
 #   refuse_unless_source_is_english "${ROOT}" <failed-code> <cannot-check-code> \
-#       "<what does not happen>"
+#       "<what does not happen>" [commit]
+#
+# With no commit the working tree is checked, which is what a caller about to
+# compile the working tree needs. Pass HEAD when the caller is about to publish
+# a commit instead. Checking one while acting on the other means the check
+# describes something other than what happens.
 #
 # The two exit codes are separate on purpose. "The source is not publishable"
 # and "the source could not be checked" call for different actions, and a
@@ -26,6 +31,7 @@ refuse_unless_source_is_english () {
   gate_failed_code="$2"
   gate_unavailable_code="$3"
   gate_consequence="$4"
+  gate_rev="${5:-}"
 
   if [ "${IUOO_SKIP_SOURCE_CHECK:-}" = "1" ]; then
     echo "NOTE: IUOO_SKIP_SOURCE_CHECK=1, so the source is NOT checked." >&2
@@ -42,10 +48,17 @@ refuse_unless_source_is_english () {
     exit "${gate_unavailable_code}"
   fi
 
-  python3 "${gate_root}/tools/check_source_english.py" || {
-    echo >&2
-    echo "REFUSED: the source is not publishable, so ${gate_consequence}." >&2
-    exit "${gate_failed_code}"; }
-
-  SOURCE_CHECK_STATE="passed"
+  if [ -n "${gate_rev}" ]; then
+    python3 "${gate_root}/tools/check_source_english.py" --rev "${gate_rev}" || {
+      echo >&2
+      echo "REFUSED: the source is not publishable, so ${gate_consequence}." >&2
+      exit "${gate_failed_code}"; }
+    SOURCE_CHECK_STATE="passed (${gate_rev})"
+  else
+    python3 "${gate_root}/tools/check_source_english.py" || {
+      echo >&2
+      echo "REFUSED: the source is not publishable, so ${gate_consequence}." >&2
+      exit "${gate_failed_code}"; }
+    SOURCE_CHECK_STATE="passed (working tree)"
+  fi
 }

@@ -34,7 +34,15 @@ scope automatically. Artifacts are deliberately not rewritten: they record what
 a past run actually printed, including the text this check now forbids.
 
     python3 tools/check_source_english.py            # exits 1 on any violation
+    python3 tools/check_source_english.py --rev HEAD # read a commit, not the disk
     python3 tools/check_source_english.py --self-test
+
+Which tree to read depends on what the caller is about to do, and getting it
+wrong makes the check describe something other than what happens. A build
+compiles the working tree, so the build gate reads the disk; a publish sends a
+commit, so the publish gate passes --rev HEAD. On a clean tree the two agree,
+but that is a fact about the tree at that moment and not a property to rely on.
+The report names which tree it read.
 
 The self-test injects one fault of each kind into a copy of a real file and
 fails unless every one of them is caught, and unless the clean copy passes. It
@@ -48,6 +56,7 @@ from __future__ import annotations
 import re
 import subprocess
 import sys
+import tempfile
 import tokenize
 from pathlib import Path
 
@@ -97,36 +106,88 @@ class Violation:
 # --------------------------------------------------------------------------
 
 
-def tracked_files(root: Path) -> list[str]:
-    out = subprocess.run(
-        ["git", "ls-files", "-z"], cwd=root, capture_output=True, text=True, check=True
-    ).stdout
-    return [p for p in out.split("\0") if p]
+class Tree:
+    """The files to check and their content, from the working tree or a commit.
+
+    Which of the two is correct depends on what the caller is about to do. A
+    build compiles what is on disk, so the working tree is what it must check;
+    a publish sends a commit, so the commit is what it must check. Reading one
+    while acting on the other means the check describes something other than
+    what happens.
+    """
+
+    def __init__(self, root: Path, rev: str | None = None) -> None:
+        self.root = root
+        self.rev = rev
+
+    def label(self) -> str:
+        return "the working tree" if self.rev is None else f"commit {self.rev}"
+
+    def _git(self, arguments: list[str]) -> str:
+        return subprocess.run(
+            ["git"] + arguments,
+            cwd=self.root,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
+
+    def paths(self) -> list[str]:
+        if self.rev is None:
+            out = self._git(["ls-files", "-z"])
+        else:
+            out = self._git(["ls-tree", "-r", "-z", "--name-only", self.rev])
+        return [p for p in out.split("\0") if p]
+
+    def read(self, relative: str) -> str:
+        if self.rev is None:
+            return (self.root / relative).read_text(
+                encoding="utf-8", errors="replace"
+            )
+        blob = subprocess.run(
+            ["git", "show", f"{self.rev}:{relative}"],
+            cwd=self.root,
+            capture_output=True,
+            check=True,
+        ).stdout
+        return blob.decode("utf-8", errors="replace")
 
 
-def written_by_a_run(root: Path, relative: str) -> bool:
-    directory = (root / relative).parent
+def written_by_a_run(relative: str, marker_directories: set[str]) -> bool:
+    # Read off the file list rather than off the disk, so that the answer comes
+    # from the same tree as everything else. Asking the filesystem while
+    # checking a commit would mix the two.
+    directory = str(Path(relative).parent)
     while True:
-        if any((directory / marker).exists() for marker in RUN_MARKERS):
+        if directory in marker_directories:
             return True
-        if directory == root or directory.parent == directory:
+        if directory in (".", "", "/"):
             return False
-        directory = directory.parent
+        directory = str(Path(directory).parent)
 
 
-def files_in_scope(root: Path) -> list[str]:
+def files_in_scope(tree: Tree) -> list[str]:
     # This file is exempt from its own check, and cannot be anything else: the
     # self-test has to contain one real instance of every fault it injects, and
     # the module docstring has to be able to quote them. The exemption is this
     # file's own identity rather than its name, so it survives a rename and
     # covers nothing else; the report prints it so that it stays visible.
-    self_path = Path(__file__).resolve()
+    try:
+        self_relative = str(Path(__file__).resolve().relative_to(tree.root))
+    except ValueError:
+        # Checking a repository this file does not live in, which happens only
+        # in the self-test. Nothing to exempt there.
+        self_relative = None
+    paths = tree.paths()
+    marker_directories = {
+        str(Path(p).parent) for p in paths if Path(p).name in RUN_MARKERS
+    }
     return [
         p
-        for p in tracked_files(root)
+        for p in paths
         if Path(p).suffix in SOURCE_EXTENSIONS
-        and not written_by_a_run(root, p)
-        and (root / p).resolve() != self_path
+        and not written_by_a_run(p, marker_directories)
+        and p != self_relative
     ]
 
 
@@ -250,12 +311,11 @@ def check_text(path: str, text: str) -> list[Violation]:
     return found
 
 
-def check_repository(root: Path) -> tuple[list[Violation], int]:
-    paths = files_in_scope(root)
+def check_repository(tree: Tree) -> tuple[list[Violation], int]:
+    paths = files_in_scope(tree)
     found: list[Violation] = []
     for relative in paths:
-        text = (root / relative).read_text(encoding="utf-8", errors="replace")
-        found.extend(check_text(relative, text))
+        found.extend(check_text(relative, tree.read(relative)))
     return found, len(paths)
 
 
@@ -311,7 +371,65 @@ INJECTIONS = [
 ]
 
 
-def self_test() -> int:
+def rev_mode_reads_the_commit() -> list[str]:
+    """Prove --rev reads the commit and not the disk, in both directions.
+
+    One direction alone proves nothing: a mode that reported nothing whatever
+    would pass "the disk fault is not reported", and a mode that had quietly
+    fallen back to the disk would pass "the committed fault is reported".
+    """
+    problems: list[str] = []
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        sample = root / "Sample.java"
+        run = lambda *a: subprocess.run(
+            ["git"] + list(a), cwd=root, capture_output=True, check=True
+        )
+        run("init", "-q")
+        run("config", "user.email", "self-test@example.invalid")
+        run("config", "user.name", "self test")
+
+        # Committed clean, dirty on disk.
+        sample.write_text(CLEAN_JAVA, encoding="utf-8")
+        run("add", "Sample.java")
+        run("commit", "-q", "-m", "clean")
+        sample.write_text(
+            CLEAN_JAVA.replace(
+                "A runner with nothing wrong with it.",
+                "khong duoc trich nhu ket qua hieu nang.",
+                1,
+            ),
+            encoding="utf-8",
+        )
+        if not check_repository(Tree(root, None))[0]:
+            problems.append(
+                "the working tree holds a fault and the working-tree mode "
+                "reported nothing, so the harness itself is broken"
+            )
+        if check_repository(Tree(root, "HEAD"))[0]:
+            problems.append(
+                "a fault on disk but not in the commit was reported by --rev "
+                "HEAD, so --rev is reading the disk"
+            )
+
+        # Committed dirty, clean on disk: the same test from the other side.
+        run("add", "Sample.java")
+        run("commit", "-q", "-m", "fault")
+        sample.write_text(CLEAN_JAVA, encoding="utf-8")
+        if check_repository(Tree(root, None))[0]:
+            problems.append(
+                "the working tree is clean and the working-tree mode still "
+                "reported a fault, so it is reading the commit"
+            )
+        if not check_repository(Tree(root, "HEAD"))[0]:
+            problems.append(
+                "a fault in the commit but not on disk went unreported by "
+                "--rev HEAD, so --rev is not reading the commit"
+            )
+    return problems
+
+
+def self_test(root: Path) -> int:
     failures = 0
 
     clean = check_text("Sample.java", CLEAN_JAVA)
@@ -384,9 +502,38 @@ def self_test() -> int:
         signals = sorted({v.signal for v in own})
         print(f"pass  the exempt file itself would be refused: {signals}")
 
+    problems = rev_mode_reads_the_commit()
+    if problems:
+        failures += len(problems)
+        for problem in problems:
+            print(f"FAIL  {problem}")
+    else:
+        print("pass  --rev reads the commit and the default reads the disk")
+
+    # The scope must not depend on which tree is read. If it did, a publish
+    # gate and a build gate would disagree about what they cover, and the
+    # difference would show up as a file quietly going unchecked.
+    worktree_scope = set(files_in_scope(Tree(root, None)))
+    head_scope = set(files_in_scope(Tree(root, "HEAD")))
+    only_here = sorted(worktree_scope - head_scope)
+    only_there = sorted(head_scope - worktree_scope)
+    if only_here or only_there:
+        # Not a failure by itself: an uncommitted new source file is a real and
+        # legitimate difference. It is printed because a silent difference is
+        # what would hide a real one.
+        print(
+            f"note  scope differs between the two trees: "
+            f"{len(only_here)} only in the working tree, "
+            f"{len(only_there)} only in HEAD"
+        )
+        for path in (only_here + only_there)[:5]:
+            print(f"        {path}")
+    else:
+        print(f"pass  both trees cover the same {len(head_scope)} files")
+
     print()
     print(
-        f"self-test: {len(INJECTIONS)} injections + 6 controls, {failures} failed"
+        f"self-test: {len(INJECTIONS)} injections + 8 controls, {failures} failed"
     )
     return 1 if failures else 0
 
@@ -403,9 +550,28 @@ def main(argv: list[str]) -> int:
     )
 
     if "--self-test" in argv:
-        return self_test()
+        return self_test(root)
 
-    violations, scanned = check_repository(root)
+    rev = None
+    if "--rev" in argv:
+        position = argv.index("--rev")
+        if position + 1 >= len(argv):
+            print("--rev needs a commit, for example: --rev HEAD", file=sys.stderr)
+            return 2
+        rev = argv[position + 1]
+        try:
+            subprocess.run(
+                ["git", "rev-parse", "--verify", f"{rev}^{{commit}}"],
+                cwd=root,
+                capture_output=True,
+                check=True,
+            )
+        except subprocess.CalledProcessError:
+            print(f"not a commit: {rev}", file=sys.stderr)
+            return 2
+
+    tree = Tree(root, rev)
+    violations, scanned = check_repository(tree)
 
     # The denominator is printed with the count: "no violation" over no file
     # scanned is unverified rather than passed.
@@ -413,6 +579,9 @@ def main(argv: list[str]) -> int:
     for v in violations:
         by_signal[v.signal] = by_signal.get(v.signal, 0) + 1
 
+    # Which tree was read is printed, not inferred. A report that does not say
+    # so can be read as describing the disk when it described a commit.
+    print(f"checked              : {tree.label()}")
     print(f"source files scanned : {scanned}")
     print(
         f"  exempt       : 1 ({Path(__file__).name}, which has to contain one "
