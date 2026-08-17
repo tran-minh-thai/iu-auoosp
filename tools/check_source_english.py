@@ -35,14 +35,17 @@ a past run actually printed, including the text this check now forbids.
 
     python3 tools/check_source_english.py            # exits 1 on any violation
     python3 tools/check_source_english.py --rev HEAD # read a commit, not the disk
+    python3 tools/check_source_english.py --staged   # read the index
     python3 tools/check_source_english.py --self-test
 
 Which tree to read depends on what the caller is about to do. A publish sends a
 commit, so the publish gate reads HEAD alone; a build compiles the disk, so the
 build gate reads the disk -- and also HEAD, because a violation already
-committed is on its way out whether or not the copy on disk has been fixed. On
-a clean tree the two agree, but that is a fact about the tree at that moment
-and not a property to rely on, so the report names which tree it read.
+committed is on its way out whether or not the copy on disk has been fixed. A
+commit records the index, so the pre-commit hook reads that, and pointedly not
+HEAD: a hook on HEAD would refuse the commit that fixes HEAD. On a clean tree
+all three agree, but that is a fact about the tree at that moment and not a
+property to rely on, so the report names which one it read.
 
 The self-test injects one fault of each kind into a copy of a real file and
 fails unless every one of them is caught, and unless the clean copy passes. It
@@ -106,22 +109,31 @@ class Violation:
 # --------------------------------------------------------------------------
 
 
-class Tree:
-    """The files to check and their content, from the working tree or a commit.
+WORKTREE = "worktree"
+INDEX = "index"
 
-    Which of the two is correct depends on what the caller is about to do. A
-    build compiles what is on disk, so the working tree is what it must check;
-    a publish sends a commit, so the commit is what it must check. Reading one
-    while acting on the other means the check describes something other than
-    what happens.
+
+class Tree:
+    """The files to check and their content: working tree, index, or a commit.
+
+    Which of the three is correct depends on what the caller is about to do. A
+    build compiles what is on disk. A commit records the index, which is
+    neither the disk -- unstaged edits are not being committed -- nor HEAD,
+    which is the commit before this one. A publish sends a commit. Reading one
+    while acting on another means the check describes something other than what
+    happens.
     """
 
-    def __init__(self, root: Path, rev: str | None = None) -> None:
+    def __init__(self, root: Path, source: str = WORKTREE) -> None:
         self.root = root
-        self.rev = rev
+        self.source = source
 
     def label(self) -> str:
-        return "the working tree" if self.rev is None else f"commit {self.rev}"
+        if self.source == WORKTREE:
+            return "the working tree"
+        if self.source == INDEX:
+            return "the index, which is what a commit would record"
+        return f"commit {self.source}"
 
     def _git(self, arguments: list[str]) -> str:
         return subprocess.run(
@@ -133,19 +145,26 @@ class Tree:
         ).stdout
 
     def paths(self) -> list[str]:
-        if self.rev is None:
+        if self.source in (WORKTREE, INDEX):
+            # git ls-files lists the index in both cases. For the working tree
+            # that is the right list too: an unstaged file is not tracked, and
+            # untracked files are out of scope by design.
             out = self._git(["ls-files", "-z"])
         else:
-            out = self._git(["ls-tree", "-r", "-z", "--name-only", self.rev])
+            out = self._git(["ls-tree", "-r", "-z", "--name-only", self.source])
         return [p for p in out.split("\0") if p]
 
     def read(self, relative: str) -> str:
-        if self.rev is None:
+        if self.source == WORKTREE:
             return (self.root / relative).read_text(
                 encoding="utf-8", errors="replace"
             )
+        # ":0:path" is stage zero of the index, which is the content a commit
+        # would record. Plain ":path" means the same thing only while no merge
+        # is in progress, and being explicit costs nothing.
+        spec = f":0:{relative}" if self.source == INDEX else f"{self.source}:{relative}"
         blob = subprocess.run(
-            ["git", "show", f"{self.rev}:{relative}"],
+            ["git", "show", spec],
             cwd=self.root,
             capture_output=True,
             check=True,
@@ -371,12 +390,15 @@ INJECTIONS = [
 ]
 
 
-def rev_mode_reads_the_commit() -> list[str]:
-    """Prove --rev reads the commit and not the disk, in both directions.
+def each_mode_reads_its_own_tree() -> list[str]:
+    """Prove each mode reads its own tree, in both directions.
 
     One direction alone proves nothing: a mode that reported nothing whatever
     would pass "the disk fault is not reported", and a mode that had quietly
-    fallen back to the disk would pass "the committed fault is reported".
+    fallen back to the disk would pass "the committed fault is reported". The
+    three trees are walked apart from each other in turn -- on disk only, then
+    staged, then committed -- so that each mode is asked about a state where
+    the three disagree.
     """
     problems: list[str] = []
     with tempfile.TemporaryDirectory() as directory:
@@ -401,7 +423,7 @@ def rev_mode_reads_the_commit() -> list[str]:
             ),
             encoding="utf-8",
         )
-        if not check_repository(Tree(root, None))[0]:
+        if not check_repository(Tree(root, WORKTREE))[0]:
             problems.append(
                 "the working tree holds a fault and the working-tree mode "
                 "reported nothing, so the harness itself is broken"
@@ -412,11 +434,28 @@ def rev_mode_reads_the_commit() -> list[str]:
                 "HEAD, so --rev is reading the disk"
             )
 
-        # Committed dirty, clean on disk: the same test from the other side.
+        # The index still matches HEAD here, since the fault was never staged.
+        if check_repository(Tree(root, INDEX))[0]:
+            problems.append(
+                "a fault on disk was reported by --staged before it was "
+                "staged, so --staged is reading the disk"
+            )
         run("add", "Sample.java")
+        if not check_repository(Tree(root, INDEX))[0]:
+            problems.append(
+                "a staged fault went unreported by --staged, so --staged is "
+                "not reading the index"
+            )
+        if check_repository(Tree(root, "HEAD"))[0]:
+            problems.append(
+                "a staged but uncommitted fault was reported by --rev HEAD, "
+                "so --rev is reading the index"
+            )
+
+        # Committed dirty, clean on disk: the same test from the other side.
         run("commit", "-q", "-m", "fault")
         sample.write_text(CLEAN_JAVA, encoding="utf-8")
-        if check_repository(Tree(root, None))[0]:
+        if check_repository(Tree(root, WORKTREE))[0]:
             problems.append(
                 "the working tree is clean and the working-tree mode still "
                 "reported a fault, so it is reading the commit"
@@ -502,18 +541,18 @@ def self_test(root: Path) -> int:
         signals = sorted({v.signal for v in own})
         print(f"pass  the exempt file itself would be refused: {signals}")
 
-    problems = rev_mode_reads_the_commit()
+    problems = each_mode_reads_its_own_tree()
     if problems:
         failures += len(problems)
         for problem in problems:
             print(f"FAIL  {problem}")
     else:
-        print("pass  --rev reads the commit and the default reads the disk")
+        print("pass  each mode reads its own tree: disk, index, commit")
 
     # The scope must not depend on which tree is read. If it did, a publish
     # gate and a build gate would disagree about what they cover, and the
     # difference would show up as a file quietly going unchecked.
-    worktree_scope = set(files_in_scope(Tree(root, None)))
+    worktree_scope = set(files_in_scope(Tree(root, WORKTREE)))
     head_scope = set(files_in_scope(Tree(root, "HEAD")))
     only_here = sorted(worktree_scope - head_scope)
     only_there = sorted(head_scope - worktree_scope)
@@ -552,25 +591,31 @@ def main(argv: list[str]) -> int:
     if "--self-test" in argv:
         return self_test(root)
 
-    rev = None
+    source = WORKTREE
+    if "--staged" in argv:
+        source = INDEX
     if "--rev" in argv:
+        if source == INDEX:
+            print("--staged and --rev name different trees; pick one",
+                  file=sys.stderr)
+            return 2
         position = argv.index("--rev")
         if position + 1 >= len(argv):
             print("--rev needs a commit, for example: --rev HEAD", file=sys.stderr)
             return 2
-        rev = argv[position + 1]
+        source = argv[position + 1]
         try:
             subprocess.run(
-                ["git", "rev-parse", "--verify", f"{rev}^{{commit}}"],
+                ["git", "rev-parse", "--verify", f"{source}^{{commit}}"],
                 cwd=root,
                 capture_output=True,
                 check=True,
             )
         except subprocess.CalledProcessError:
-            print(f"not a commit: {rev}", file=sys.stderr)
+            print(f"not a commit: {source}", file=sys.stderr)
             return 2
 
-    tree = Tree(root, rev)
+    tree = Tree(root, source)
     violations, scanned = check_repository(tree)
 
     # The denominator is printed with the count: "no violation" over no file

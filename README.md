@@ -109,6 +109,7 @@ The source itself is checked too:
 ```
 python3 tools/check_source_english.py
 python3 tools/check_source_english.py --rev HEAD
+python3 tools/check_source_english.py --staged
 python3 tools/check_source_english.py --self-test
 ```
 
@@ -131,6 +132,24 @@ One consequence is deliberate: once a violation is committed, the build refuses
 even after you fix the file, until the fix is committed too. Commit it, or set
 `IUOO_SKIP_SOURCE_CHECK=1` for the case where that is not possible — the suite
 records in `environment.md` which of the two happened.
+
+A pre-commit hook catches it one step earlier:
+
+```
+bash tools/install_hooks.sh
+```
+
+The hook reads the **index** — what the commit will record — and neither the
+working tree nor `HEAD`. Not the working tree, because an unstaged edit is not
+being committed. Not `HEAD`, and this one matters: a hook on `HEAD` would refuse
+the very commit that fixes `HEAD`, which is the one way out of the build gate's
+refusal above. Bypass a single commit with `git commit --no-verify`.
+
+Installing is a per-clone step and always will be: git keeps hooks under `.git/`,
+which is not part of what a clone carries. The installer sets `core.hooksPath`
+and then runs the hook once so that "installed" means "observed to fire". The
+hook is a convenience for whoever installs it; the gates in `run.sh`,
+`run_all_experiments.sh` and `push_results.sh` are what actually hold.
 
 Then, on any dataset:
 

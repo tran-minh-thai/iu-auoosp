@@ -7,14 +7,16 @@
 #
 #   . "${ROOT}/tools/source_gate.sh"
 #   refuse_unless_source_is_english "${ROOT}" <failed-code> <cannot-check-code> \
-#       "<what does not happen>" ["worktree" | "HEAD" | "worktree HEAD"]
+#       "<what does not happen>" ["worktree" | "index" | <commit> | a list]
 #
 # The last argument says which trees to read, and every one named must pass.
-# The build and the suite read both: the working tree because that is what gets
-# compiled and run, and HEAD because that is what a later publish sends and what
-# every artifact names. Publishing reads HEAD alone, since what is on disk is
-# not what the push carries. The default, if nothing is named, is the working
-# tree.
+# The build and the suite read "worktree HEAD": the working tree because that is
+# what gets compiled and run, and HEAD because that is what a later publish
+# sends and what every artifact names. Publishing reads HEAD alone, since what
+# is on disk is not what the push carries. The pre-commit hook reads the index
+# alone, since that is what the commit records -- and pointedly not HEAD, which
+# would refuse the commit that fixes HEAD. The default, if nothing is named, is
+# the working tree.
 #
 # The consequence of reading both: a violation already committed refuses a build
 # even after it has been fixed on disk. That is deliberate. Committing the fix
@@ -64,6 +66,15 @@ refuse_unless_source_is_english () {
         echo "REFUSED: the source is not publishable, so ${gate_consequence}." >&2
         exit "${gate_failed_code}"; }
       gate_checked="${gate_checked}${gate_checked:+, }working tree"
+      continue
+    fi
+
+    if [ "${gate_tree}" = "index" ]; then
+      python3 "${gate_root}/tools/check_source_english.py" --staged || {
+        echo >&2
+        echo "REFUSED: the source is not publishable, so ${gate_consequence}." >&2
+        exit "${gate_failed_code}"; }
+      gate_checked="${gate_checked}${gate_checked:+, }index"
       continue
     fi
 

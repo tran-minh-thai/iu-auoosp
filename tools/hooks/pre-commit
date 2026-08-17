@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Refuse a commit whose content is not publishable source.
+#
+# Install with:  bash tools/install_hooks.sh
+#
+# This reads the INDEX, which is what the commit will record. Not the working
+# tree: an unstaged edit is not being committed, and refusing over one would
+# stop a commit that never carried it. Not HEAD either, and that one matters --
+# HEAD is the commit before this one, so a gate on HEAD would refuse the very
+# commit that fixes HEAD, and the repository would have no way out. The build
+# gate does require HEAD, so committing the fix is exactly how that refusal is
+# cleared; the hook must not stand in front of it.
+#
+# Bypass with `git commit --no-verify`, or IUOO_SKIP_SOURCE_CHECK=1. Both say
+# so on the way past.
+#
+# Written for bash 3.2 so that it works on a stock macOS shell.
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+
+. "${ROOT}/tools/source_gate.sh"
+refuse_unless_source_is_english "${ROOT}" 1 1 "the commit was refused" "index"
