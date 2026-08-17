@@ -12,6 +12,12 @@
 # Each publish is its own commit, so which code produced which numbers stays
 # readable in the history.
 #
+# It refuses in six cases, each with its own exit code: no such directory (1),
+# the directory holds no run (2), the metadata check fails (3), files are staged
+# outside the results (4), the source check fails (5), or a required check
+# cannot run because there is no python3 (6). "Not publishable" and "not
+# checked" are separate codes because they call for different actions.
+#
 # Written for bash 3.2 so that it works on a stock macOS shell.
 set -euo pipefail
 
@@ -29,12 +35,30 @@ count=$(find "${RESULTS}" -name run_meta.json | wc -l | tr -d ' ')
 
 cd "${ROOT}"
 
+# The source is checked here because this script is the only thing in the
+# repository that publishes to GitHub, and `git push origin HEAD` at the end
+# publishes the whole branch -- every source commit sitting unpushed rides along
+# with the results. So this is the last point at which source that must not be
+# published can still be stopped.
+#
+# The check reads the working tree, while the push publishes HEAD. The two are
+# the same on a clean tree, which is what the dirty-tree warning below is for;
+# on a dirty tree the check can describe content that is not what gets pushed.
+. "${ROOT}/tools/source_gate.sh"
+refuse_unless_source_is_english "${ROOT}" 5 6 "nothing was published"
+
 # Check the metadata before publishing rather than after. A check that runs after
 # the push is a log line, not a gate.
-if command -v python3 >/dev/null; then
-  python3 tools/check_artifact_metadata.py "${RESULTS}" || {
-    echo "REFUSED: metadata check failed; fix it before publishing." >&2; exit 3; }
-fi
+#
+# A missing interpreter is a refusal and not a skip. This used to be wrapped in
+# `if command -v python3`, so on a machine without Python the publish went ahead
+# with the metadata unchecked and said nothing about it -- which reads afterwards
+# exactly like a publish that passed.
+command -v python3 >/dev/null || {
+  echo "REFUSED: no python3 on PATH, so the metadata cannot be checked." >&2
+  echo "Install Python 3.10 or newer before publishing." >&2; exit 6; }
+python3 tools/check_artifact_metadata.py "${RESULTS}" || {
+  echo "REFUSED: metadata check failed; fix it before publishing." >&2; exit 3; }
 
 COMMIT="$(git rev-parse HEAD)"
 TREE="clean"
