@@ -539,6 +539,22 @@ public final class IunoMiner {
             case ENDPOINT_DP -> new WmnosDP();
             case GREEDY_EARLIEST_FINISH -> new GreedyEarliestFinish();
             case EXHAUSTIVE_ORACLE -> new ExhaustiveSelector();
+            case NONOVERLAPPING -> {
+                // The upper bounds of this project are proved safe for the one-off
+                // condition. Under the non-overlapping relation the true value is
+                // larger, so those bounds can fall below it and prune a pattern
+                // that belongs in the answer. The arm would then look better than
+                // it is, in exactly the direction the comparison is testing, and
+                // nothing in the output would say so. Refuse instead.
+                if (config.bound != MinerConfig.BoundKind.NONE) {
+                    throw new IllegalStateException(
+                            "selector=NONOVERLAPPING requires bound=NONE. The NO-auub bounds "
+                                    + "are safe for the one-off condition only; under the "
+                                    + "non-overlapping relation the value they bound is larger, "
+                                    + "so pruning with them silently drops patterns from this arm.");
+                }
+                yield new iuaunosp.select.NonOverlappingSelector(config.constraints);
+            }
             case ADAPTIVE -> {
                 WmnosWindowDP dp = new WmnosWindowDP(config.constraints);
                 OccurrenceSelector inner =

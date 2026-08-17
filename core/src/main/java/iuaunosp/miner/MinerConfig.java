@@ -37,6 +37,14 @@ public final class MinerConfig {
         ENDPOINT_DP,
         /** Never exact once occurrence utilities differ; the rule of the counting-based line. */
         GREEDY_EARLIEST_FINISH,
+        /**
+         * Optimum under the NON-OVERLAPPING relation of the NOSEP line, where a
+         * position may be reused at a different pattern index. This is a
+         * different problem, not a different algorithm for the same one, so it
+         * belongs to a method comparison and never to an ablation. Exact only
+         * for contiguous occurrences or small instances; it refuses elsewhere.
+         */
+        NONOVERLAPPING,
         /** Exponential reference used to certify the others. */
         EXHAUSTIVE_ORACLE,
         /**

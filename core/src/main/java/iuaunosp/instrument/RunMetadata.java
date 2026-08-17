@@ -60,7 +60,7 @@ public final class RunMetadata {
         meta.environment.put("git_tree", GitBridge.treeState());
         // What actually distinguishes two runs of the same scenario is none of the
         // above: it is the command line, the bytes of the dataset and the bytes of
-        // the compiled code. Without them a second SC35 run at a different
+        // the compiled code. Without them a second an earlier scenario run at a different
         // --gap-max is indistinguishable from the first, so nobody can tell
         // whether a question has already been answered, and the cheap failure is
         // running it again. run_scenario.sh computes these and passes them down;
