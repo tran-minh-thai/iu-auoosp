@@ -113,7 +113,8 @@ JAVA_MAJOR="$(java -version 2>&1 | head -1 | sed -E 's/.*"([0-9]+).*/\1/')"
 [ "${JAVA_MAJOR}" -ge 17 ] || { echo "REFUSED: need JDK 17 or newer, found ${JAVA_VERSION}" >&2; exit 11; }
 
 [ -d "${ROOT}/core/target/classes" ] || {
-  echo "REFUSED: not built. Run:  (cd core && mvn -q clean package)" >&2; exit 12; }
+  echo "REFUSED: not built. Run:  bash run.sh build clean" >&2
+  echo "which checks the source before it builds." >&2; exit 12; }
 
 # A cloud-sync folder can accept a write and drop the content later, which shows
 # up as an empty results file long after the run that produced it has finished.

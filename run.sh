@@ -61,6 +61,7 @@ class_for () {
 
 usage () {
   echo "usage: bash run.sh <experiment> <dataset> [flags...]"
+  echo "       bash run.sh build [mvn arguments...]"
   echo
   echo "experiments:"
   echo "${EXPERIMENTS}" | awk 'NF { d = ""; for (i = 3; i <= NF; i++) d = d $i " "; printf "  %-22s %s\n", $1, d }'
@@ -79,10 +80,37 @@ else echo "neither shasum nor sha256sum found on PATH" >&2; exit 1; fi
 
 [ $# -ge 1 ] || { usage; exit 2; }
 
+# Building goes through here so that the source check runs before javac does,
+# rather than beside it. A check that runs after the build, or in the same
+# command as the build, is a log line and not a gate. Typing `mvn` directly
+# still bypasses it, which is why the refusals below name this command.
+if [ "$1" = "build" ]; then
+  shift
+  if [ "${IUOO_SKIP_SOURCE_CHECK:-}" = "1" ]; then
+    echo "NOTE: IUOO_SKIP_SOURCE_CHECK=1, so the source is NOT checked." >&2
+  elif ! command -v python3 >/dev/null; then
+    # Refusing is the point. Skipping quietly because the interpreter is absent
+    # would leave a build that looks checked and is not.
+    echo "REFUSED: no python3 on PATH, so the source cannot be checked." >&2
+    echo "Install Python 3.10 or newer, or build without the check with" >&2
+    echo "  IUOO_SKIP_SOURCE_CHECK=1 bash run.sh build" >&2
+    exit 5
+  else
+    python3 "${ROOT}/tools/check_source_english.py" || {
+      echo >&2
+      echo "REFUSED: the source is not publishable, so it was not built." >&2
+      exit 4; }
+  fi
+  cd "${ROOT}/core"
+  # Extra arguments go before the goal, so that `run.sh build clean` becomes
+  # `mvn clean package` rather than a package followed by a clean.
+  exec mvn -q ${1+"$@"} package
+fi
+
 EXPERIMENT="$1"; shift
 CLASS="$(class_for "${EXPERIMENT}")"
 [ -n "${CLASS}" ] || { echo "unknown experiment: ${EXPERIMENT}" >&2; echo >&2; usage >&2; exit 2; }
-[ -d "${CLASSES}" ] || { echo "not built yet. Run:  (cd core && mvn -q package)" >&2; exit 3; }
+[ -d "${CLASSES}" ] || { echo "not built yet. Run:  bash run.sh build" >&2; exit 3; }
 
 # Two experiments generate their own inputs and take no dataset.
 if [ "${EXPERIMENT}" = "correctness" ] || [ "${EXPERIMENT}" = "worst-case" ]; then

@@ -32,8 +32,13 @@ line, which forbids two occurrences from sharing a position only at the same ind
 ## Build
 
 ```
-cd core && mvn -q package && cd ..
+bash run.sh build
 ```
+
+That checks the source before it calls Maven, and refuses to build if the check
+fails; `bash run.sh build clean` passes `clean` through. Calling `mvn` directly
+still works and still skips the check, which is why every "not built" message
+here names `run.sh build` instead.
 
 ## Get the data
 
