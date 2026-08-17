@@ -104,7 +104,8 @@ class SelectionCorrectnessTest {
         ExhaustiveSelector oracle = new ExhaustiveSelector(20);
         List<String> counterexamples = new ArrayList<>();
 
-        for (int trial = 0; trial < 400; trial++) {
+        int trials = 400;
+        for (int trial = 0; trial < trials; trial++) {
             int length = 4 + random.nextInt(7);
             int[] items = new int[length];
             double[] quantities = new double[length];
@@ -136,9 +137,14 @@ class SelectionCorrectnessTest {
         }
 
         if (!counterexamples.isEmpty()) {
-            System.out.println("Instances where the endpoint recurrence is strictly suboptimal ("
-                    + counterexamples.size() + "); these belong in the complexity discussion:");
-            counterexamples.forEach(s -> System.out.println("  " + s));
+            // The count is the finding; the instances are a sample of it. Printing
+            // all of them buried the build's own result under a hundred lines, and
+            // an operator watching the terminal could not tell a passing build from
+            // a failing one.
+            System.out.println("Instances where the endpoint recurrence is strictly suboptimal: "
+                    + counterexamples.size() + " of " + trials
+                    + "; these belong in the complexity discussion. First three:");
+            counterexamples.stream().limit(3).forEach(s -> System.out.println("  " + s));
         }
     }
 

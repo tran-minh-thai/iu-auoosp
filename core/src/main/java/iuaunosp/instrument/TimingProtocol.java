@@ -361,9 +361,16 @@ public final class TimingProtocol {
         /** The table-cell form: {@code mean±sd}, or median with quartiles when skewed. */
         public String cell() {
             if (skewed()) {
-                return String.format("%.1f [%.1f–%.1f]", medianMillis(), p25Millis(), p75Millis());
+                return String.format(java.util.Locale.ROOT, "%.1f [%.1f–%.1f]",
+                        medianMillis(), p25Millis(), p75Millis());
             }
-            return String.format("%.1f±%.1f", meanMillis(), sdMillis());
+            // Locale.ROOT, not the platform default. On the measurement machine the
+            // default locale writes a comma for the decimal point, which turned
+            // "14.0" into "14,0" -- enough to fail the build, and a hazard in a
+            // comma-separated file even though the writer quotes such values. A
+            // number that describes a measurement should not depend on where the
+            // machine thinks it is.
+            return String.format(java.util.Locale.ROOT, "%.1f±%.1f", meanMillis(), sdMillis());
         }
 
         /** Columns for the raw result row, prefixed so several arms can share one row. */
