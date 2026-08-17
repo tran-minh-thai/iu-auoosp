@@ -1,4 +1,5 @@
-# The source check as a gate, shared by run.sh and run_all_experiments.sh.
+# The source check as a gate, shared by run.sh, run_all_experiments.sh and
+# push_results.sh.
 #
 # It lives in one file because it is one rule. Two copies of a refusal drift,
 # and the copy that drifts is the one nobody reads until it lets something
@@ -6,20 +7,27 @@
 #
 #   . "${ROOT}/tools/source_gate.sh"
 #   refuse_unless_source_is_english "${ROOT}" <failed-code> <cannot-check-code> \
-#       "<what does not happen>" [commit]
+#       "<what does not happen>" ["worktree" | "HEAD" | "worktree HEAD"]
 #
-# With no commit the working tree is checked, which is what a caller about to
-# compile the working tree needs. Pass HEAD when the caller is about to publish
-# a commit instead. Checking one while acting on the other means the check
-# describes something other than what happens.
+# The last argument says which trees to read, and every one named must pass.
+# The build and the suite read both: the working tree because that is what gets
+# compiled and run, and HEAD because that is what a later publish sends and what
+# every artifact names. Publishing reads HEAD alone, since what is on disk is
+# not what the push carries. The default, if nothing is named, is the working
+# tree.
+#
+# The consequence of reading both: a violation already committed refuses a build
+# even after it has been fixed on disk. That is deliberate. Committing the fix
+# is the way past it, and IUOO_SKIP_SOURCE_CHECK=1 is there for the case where
+# it is not.
 #
 # The two exit codes are separate on purpose. "The source is not publishable"
 # and "the source could not be checked" call for different actions, and a
 # caller that cannot tell them apart will treat the second as the first.
 #
 # The function exits the calling script on refusal, and sets SOURCE_CHECK_STATE
-# to "passed" or "SKIPPED" so that a caller writing an environment file can
-# record which of the two it was. A skipped check that leaves no trace in the
+# to what was checked or to SKIPPED, so that a caller writing an environment
+# file can record which it was. A skipped check that leaves no trace in the
 # record is worse than no check: the record then reads as though it ran.
 #
 # Written for bash 3.2 so that it works on a stock macOS shell.
@@ -31,7 +39,7 @@ refuse_unless_source_is_english () {
   gate_failed_code="$2"
   gate_unavailable_code="$3"
   gate_consequence="$4"
-  gate_rev="${5:-}"
+  gate_trees="${5:-worktree}"
 
   if [ "${IUOO_SKIP_SOURCE_CHECK:-}" = "1" ]; then
     echo "NOTE: IUOO_SKIP_SOURCE_CHECK=1, so the source is NOT checked." >&2
@@ -48,17 +56,38 @@ refuse_unless_source_is_english () {
     exit "${gate_unavailable_code}"
   fi
 
-  if [ -n "${gate_rev}" ]; then
-    python3 "${gate_root}/tools/check_source_english.py" --rev "${gate_rev}" || {
+  gate_checked=""
+  for gate_tree in ${gate_trees}; do
+    if [ "${gate_tree}" = "worktree" ]; then
+      python3 "${gate_root}/tools/check_source_english.py" || {
+        echo >&2
+        echo "REFUSED: the source is not publishable, so ${gate_consequence}." >&2
+        exit "${gate_failed_code}"; }
+      gate_checked="${gate_checked}${gate_checked:+, }working tree"
+      continue
+    fi
+
+    # A named commit that does not exist is "cannot check", not "not
+    # publishable". A repository with no commit yet reaches this, and reporting
+    # it as a violation would send the reader looking for one.
+    git -C "${gate_root}" rev-parse --verify --quiet "${gate_tree}^{commit}" \
+        >/dev/null || {
+      echo "REFUSED: ${gate_tree} is not a commit here, so the source cannot" >&2
+      echo "be checked against it." >&2
+      exit "${gate_unavailable_code}"; }
+
+    python3 "${gate_root}/tools/check_source_english.py" --rev "${gate_tree}" || {
       echo >&2
       echo "REFUSED: the source is not publishable, so ${gate_consequence}." >&2
       exit "${gate_failed_code}"; }
-    SOURCE_CHECK_STATE="passed (${gate_rev})"
-  else
-    python3 "${gate_root}/tools/check_source_english.py" || {
-      echo >&2
-      echo "REFUSED: the source is not publishable, so ${gate_consequence}." >&2
-      exit "${gate_failed_code}"; }
-    SOURCE_CHECK_STATE="passed (working tree)"
-  fi
+    gate_checked="${gate_checked}${gate_checked:+, }${gate_tree}"
+  done
+
+  # An empty tree list would otherwise pass silently, having checked nothing,
+  # and the record would then claim a pass with no tree named in it.
+  [ -n "${gate_checked}" ] || {
+    echo "REFUSED: no tree was named to check, so nothing was checked." >&2
+    exit "${gate_unavailable_code}"; }
+
+  SOURCE_CHECK_STATE="passed (${gate_checked})"
 }

@@ -37,12 +37,12 @@ a past run actually printed, including the text this check now forbids.
     python3 tools/check_source_english.py --rev HEAD # read a commit, not the disk
     python3 tools/check_source_english.py --self-test
 
-Which tree to read depends on what the caller is about to do, and getting it
-wrong makes the check describe something other than what happens. A build
-compiles the working tree, so the build gate reads the disk; a publish sends a
-commit, so the publish gate passes --rev HEAD. On a clean tree the two agree,
-but that is a fact about the tree at that moment and not a property to rely on.
-The report names which tree it read.
+Which tree to read depends on what the caller is about to do. A publish sends a
+commit, so the publish gate reads HEAD alone; a build compiles the disk, so the
+build gate reads the disk -- and also HEAD, because a violation already
+committed is on its way out whether or not the copy on disk has been fixed. On
+a clean tree the two agree, but that is a fact about the tree at that moment
+and not a property to rely on, so the report names which tree it read.
 
 The self-test injects one fault of each kind into a copy of a real file and
 fails unless every one of them is caught, and unless the clean copy passes. It

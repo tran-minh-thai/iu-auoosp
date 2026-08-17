@@ -47,7 +47,7 @@ cd "${ROOT}"
 # dirty-tree warning below covers the other half: that the code on disk is not
 # the code being named.
 . "${ROOT}/tools/source_gate.sh"
-refuse_unless_source_is_english "${ROOT}" 5 6 "nothing was published" HEAD
+refuse_unless_source_is_english "${ROOT}" 5 6 "nothing was published" "HEAD"
 
 # Check the metadata before publishing rather than after. A check that runs after
 # the push is a log line, not a gate.

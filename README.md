@@ -121,11 +121,16 @@ with a report over nothing. The self-test injects one fault of each kind and
 fails unless every one is caught.
 
 It reads the working tree by default and a commit with `--rev`, and says which
-one it read. The two gates differ on purpose: `run.sh build` compiles the
-working tree, so it checks the disk, while `push_results.sh` sends a commit, so
-it checks `HEAD`. Checking one while acting on the other would refuse over an
-uncommitted edit nobody is publishing, or pass over a violation already in the
-commit that is about to go out.
+one it read. `run.sh build` and `run_all_experiments.sh` require **both** to
+pass: the working tree because that is what gets compiled and run, and `HEAD`
+because a violation already committed is on its way out whether or not the copy
+on disk has been fixed. `push_results.sh` reads `HEAD` alone, since what sits on
+disk is not what the push carries.
+
+One consequence is deliberate: once a violation is committed, the build refuses
+even after you fix the file, until the fix is committed too. Commit it, or set
+`IUOO_SKIP_SOURCE_CHECK=1` for the case where that is not possible — the suite
+records in `environment.md` which of the two happened.
 
 Then, on any dataset:
 

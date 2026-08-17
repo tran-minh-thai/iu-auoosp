@@ -123,7 +123,11 @@ JAVA_MAJOR="$(java -version 2>&1 | head -1 | sed -E 's/.*"([0-9]+).*/\1/')"
 # names the commit it ran at, so a suite started from a tree that cannot be
 # published stamps that commit onto results that outlive the mistake.
 . "${ROOT}/tools/source_gate.sh"
-refuse_unless_source_is_english "${ROOT}" 15 16 "the suite did not start"
+# Both trees: the working tree is what the built classes came from, and HEAD is
+# what every artifact this suite writes will name. A suite whose results cite a
+# commit that cannot be published is the case worth refusing.
+refuse_unless_source_is_english "${ROOT}" 15 16 "the suite did not start" \
+    "worktree HEAD"
 
 # A cloud-sync folder can accept a write and drop the content later, which shows
 # up as an empty results file long after the run that produced it has finished.

@@ -87,7 +87,10 @@ else echo "neither shasum nor sha256sum found on PATH" >&2; exit 1; fi
 if [ "$1" = "build" ]; then
   shift
   . "${ROOT}/tools/source_gate.sh"
-  refuse_unless_source_is_english "${ROOT}" 4 5 "it was not built"
+  # Both trees: the working tree because that is what javac compiles, and HEAD
+  # because a violation already committed is on its way out whether or not the
+  # copy on disk has been fixed. Committing the fix is the way past that.
+  refuse_unless_source_is_english "${ROOT}" 4 5 "it was not built" "worktree HEAD"
   cd "${ROOT}/core"
   # Extra arguments go before the goal, so that `run.sh build clean` becomes
   # `mvn clean package` rather than a package followed by a clean.
