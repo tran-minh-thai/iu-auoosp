@@ -50,6 +50,8 @@ threshold-miss         RunThresholdMiss         patterns lost at a utility thres
 ranking-invariance     RunRankingInvariance     the invariance certificate
 rank-shift             RunRankShift             which patterns move, and why
 bound-criterion        RunBoundCriterion        is the a priori bound usable
+regime-probe           RunProbes                which regime makes the gap large
+adaptive-selector      RunAdaptiveSelector      adaptive selector, three exact routes
 external-baseline      RunExternalBaseline      comparison against MAUE-Miner
 "
 
