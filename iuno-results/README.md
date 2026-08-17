@@ -29,3 +29,16 @@ separately in `20260816-110610`, where `patternjoin=off` costs 26.17x on
 `external-baseline` is recorded as `skipped` in `20260816-111642`: the run needs
 `datasets/upstream/maue/SDB6.txt`, which `datasets/fetch_upstream.sh` fetches and
 which was not present.
+
+## One row is superseded and must not be quoted
+
+`GAUPC-20260815` holds an `external-baseline` run that was started by hand rather
+than through the suite, before the suite could run that experiment correctly. It
+reports 91.60 ms where three later runs of the same comparison report 67.28,
+70.12 and 70.81, and its standard deviation is 16% of its mean against 4% to 6%
+for the others. Use one of the later runs.
+
+The three later runs are 5.0% apart, which is the run-to-run spread of this
+measurement on this machine and the figure to compare any new number against.
+Two of them were produced by different builds, so that spread already includes
+whatever a rebuild contributes.

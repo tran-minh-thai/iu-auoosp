@@ -44,3 +44,6 @@ __pycache__/
 # Note: `git clean -xdf` in this working copy would delete them.
 scenarios/
 analysis/
+
+# OS and editor droppings
+.DS_Store
