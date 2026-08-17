@@ -51,17 +51,29 @@ refuse_unless_source_is_english () {
 
   # Refusing is the point. Skipping quietly because the interpreter is absent
   # would leave something that looks checked and is not.
-  if ! command -v python3 >/dev/null; then
-    echo "REFUSED: no python3 on PATH, so the source cannot be checked." >&2
-    echo "Install Python 3.10 or newer, or set IUOO_SKIP_SOURCE_CHECK=1 to" >&2
-    echo "proceed without the check." >&2
+  #
+  # "python3" first, then "python": on the Windows machine that runs the suite,
+  # Git Bash has "python" and frequently has no "python3" at all, so insisting
+  # on the name would refuse the suite on a machine that has Python. The
+  # fallback is version-checked rather than trusted by name, since "python" is
+  # Python 2 on some systems and the checker needs 3.
+  GATE_PYTHON=""
+  if command -v python3 >/dev/null; then
+    GATE_PYTHON="python3"
+  elif command -v python >/dev/null && python -c 'import sys; sys.exit(0 if sys.version_info[0] >= 3 else 1)' 2>/dev/null; then
+    GATE_PYTHON="python"
+  fi
+  if [ -z "${GATE_PYTHON}" ]; then
+    echo "REFUSED: no Python 3 on PATH, so the source cannot be checked." >&2
+    echo "Looked for python3, then python. Install Python 3.10 or newer, or" >&2
+    echo "set IUOO_SKIP_SOURCE_CHECK=1 to proceed without the check." >&2
     exit "${gate_unavailable_code}"
   fi
 
   gate_checked=""
   for gate_tree in ${gate_trees}; do
     if [ "${gate_tree}" = "worktree" ]; then
-      python3 "${gate_root}/tools/check_source_english.py" || {
+      "${GATE_PYTHON}" "${gate_root}/tools/check_source_english.py" || {
         echo >&2
         echo "REFUSED: the source is not publishable, so ${gate_consequence}." >&2
         exit "${gate_failed_code}"; }
@@ -70,7 +82,7 @@ refuse_unless_source_is_english () {
     fi
 
     if [ "${gate_tree}" = "index" ]; then
-      python3 "${gate_root}/tools/check_source_english.py" --staged || {
+      "${GATE_PYTHON}" "${gate_root}/tools/check_source_english.py" --staged || {
         echo >&2
         echo "REFUSED: the source is not publishable, so ${gate_consequence}." >&2
         exit "${gate_failed_code}"; }
@@ -87,7 +99,7 @@ refuse_unless_source_is_english () {
       echo "be checked against it." >&2
       exit "${gate_unavailable_code}"; }
 
-    python3 "${gate_root}/tools/check_source_english.py" --rev "${gate_tree}" || {
+    "${GATE_PYTHON}" "${gate_root}/tools/check_source_english.py" --rev "${gate_tree}" || {
       echo >&2
       echo "REFUSED: the source is not publishable, so ${gate_consequence}." >&2
       exit "${gate_failed_code}"; }
