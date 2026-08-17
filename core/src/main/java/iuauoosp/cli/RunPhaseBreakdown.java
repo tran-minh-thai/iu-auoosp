@@ -22,13 +22,14 @@ import java.util.Map;
  * <h2>Why this scenario earns its place despite being pure timing</h2>
  *
  * <p>Every number here is a wall clock, so the whole table is a feasibility
- * probe () and none of it may be quoted as a performance result. It is still
+ * probe and none of it may be quoted as a performance result. It is still
  * the most decision-relevant probe in the project, because a phase share decides
  * <em>which optimisation can possibly help</em> before any of them is built.
  * That is not hypothetical: an earlier scenario assumed occurrence selection was the cost, made
  * it cheaper on 97% of calls and measured no speed-up — the phase split would
- * have predicted that outcome for the price of one run, and the whole Theorem
- * 8–14 chain was built on top of the same unmeasured assumption.
+ * have predicted that outcome for the price of one run, and the whole
+ * smooth-bound chain for exact occurrence selection was built on top of the
+ * same unmeasured assumption.
  *
  * <h2>Preprocessing is separate and still counted</h2>
  *
@@ -78,7 +79,8 @@ public final class RunPhaseBreakdown {
         metadata.put("warmup_runs", warmup);
         metadata.put("repetitions", repetitions);
         metadata.put("measurement_class",
-                "THAM DO KHA THI (): moi cot la dong ho, khong duoc trich nhu ket qua hieu nang");
+                "FEASIBILITY PROBE: every column is a wall clock, "
+                        + "and none may be cited as a performance result");
         metadata.put("preprocessing", "reported separately AND counted in the total");
         Path runDir = outputDir.resolve(metadata.runId());
         metadata.writeTo(runDir);

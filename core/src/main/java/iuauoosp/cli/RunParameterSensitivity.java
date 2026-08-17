@@ -31,7 +31,7 @@ import java.util.function.Consumer;
  *
  * <p>The columns are top-k set overlap, rank correlation and average-utility
  * error against the reference. All three are properties of the answer, so they
- * are machine-invariant and re-citable without re-measurement (). Parameter
+ * are machine-invariant and re-citable without re-measurement. Parameter
  * sensitivity of <em>running time</em> is a different scenario and would have to
  * be a probe; mixing the two into one table is how a machine-invariant column
  * ends up quoted with a probe's caveat, or worse, without one.

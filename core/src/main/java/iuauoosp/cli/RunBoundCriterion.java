@@ -34,13 +34,14 @@ import java.util.Map;
  *
  * <h2>Why this run decides the theorem's fate</h2>
  *
- * <p> of the same document proves an item-level bound that is <em>true on all 250
- * patterns tested and decides zero pairs</em>. The failure was not an error in the
- * algebra; the bound simply never bit. So the question here is not "does the
- * inequality hold" — that was already checked on 60 000 synthetic cases with a
- * fault-injection control — but "is the right-hand side smaller than one on real
- * data". If {@code Wmax(P) * T / n_P} is of order n_P, the factor exceeds one, the
- * bound permits mu_P to be anything, and the bound joins the item-level bound as true-but-empty.
+ * <p>An earlier part of the same document proves an item-level bound that is
+ * <em>true on all 250 patterns tested and decides zero pairs</em>. The failure was
+ * not an error in the algebra; the bound simply never bit. So the question here
+ * is not "does the inequality hold" — that was already checked on 60 000
+ * synthetic cases with a fault-injection control — but "is the right-hand side
+ * smaller than one on real data". If {@code Wmax(P) * T / n_P} is of order n_P,
+ * the factor exceeds one, the bound permits mu_P to be anything, and the bound
+ * joins the item-level bound as true-but-empty.
  *
  * <p>Both numbers are therefore reported with their denominator: how many patterns
  * were checked, and on how many the bound is below one. A bound that holds on
@@ -130,13 +131,15 @@ public final class RunBoundCriterion {
             for (double w : weightAt.values()) {
                 weightMax = Math.max(weightMax, w);
             }
-            // sigma_part(P): do lech chuan cua quantity theo TRONG SO THAM GIA, tuc
-            // sqrt(E_pi[(q - mu_q)^2]) voi pi(t) = W_P(t)/n_P. Day la dang CHAT cua
-            // (26): | mu_P - mu_q | <= sigma_part(P), khong co thua so ca xau nhat nao.
-            // kappa = sigma_part / sigma_q la HE SO KHUECH DAI THAM GIA — dai luong
-            // duy nhat con lai quyet dinh tieu chi dung duoc hay khong, va no phai DO
-            // chu khong chan duoc: ti so mat do T*Wmax/n_P da duoc kiem la DAT DUOC,
-            // nen moi can tat dinh deu quay ve dung thua so 38-40 da do o luot truoc.
+            // sigma_part(P): the standard deviation of quantity under the PARTICIPATION
+            // WEIGHTS, that is sqrt(E_pi[(q - mu_q)^2]) with pi(t) = W_P(t)/n_P. This is
+            // the TIGHT form of | mu_P - mu_q | <= sigma_part(P), with no worst-case
+            // factor in it. kappa = sigma_part / sigma_q is the PARTICIPATION
+            // AMPLIFICATION FACTOR — the only quantity left that decides whether the
+            // criterion is usable, and it has to be MEASURED rather than bounded: the
+            // density ratio T*Wmax/n_P was checked to be ATTAINED, so every
+            // deterministic bound falls back on the same factor of 38-40 measured in
+            // the earlier run.
             double sigmaPartSq = 0;
             for (Map.Entry<Long, Double> e : weightAt.entrySet()) {
                 int sid = (int) (e.getKey() >>> 32);
@@ -190,9 +193,10 @@ public final class RunBoundCriterion {
         System.out.printf("median factor sqrt(Wmax*T/n_P) : %.4f%n", medianFactor);
         System.out.printf("median bound c*factor          : %.4f%n", medianBound);
         System.out.printf("median tightness actual/bound  : %.6f%n", medianTightness);
-        // Dang chat (26) va he so khuech dai tham gia. Cuc dai duoc in cung trung vi,
-        // vi mot can tren doi CUC DAI — trung vi la SAI KIEU thong ke cho viec nay.
-        System.out.printf("(26) |mu_P-mu_q| <= sigma_part violations : %d / %d%n",
+        // The tight form, and the participation amplification factor. The maximum is
+        // printed alongside the median, because an upper bound needs the MAXIMUM --
+        // the median is the WRONG KIND of statistic for this.
+        System.out.printf("tight form |mu_P-mu_q| <= sigma_part violations : %d / %d%n",
                 exactViolations, checked);
         System.out.printf("kappa = sigma_part/sigma_q : median %.4f   MAX %.4f%n",
                 medianKappa, maxKappa);

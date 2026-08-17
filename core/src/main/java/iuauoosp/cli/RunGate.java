@@ -41,7 +41,7 @@ import java.util.Set;
  * <p>The cost of that consolidation is recorded rather than glossed: this runner
  * measures time under {@link TimingProtocol} and the an earlier scenario runner does not. That
  * is acceptable only because every timing number produced in a session is a
- * feasibility probe anyway () and has to be re-measured on an independent
+ * feasibility probe anyway and has to be re-measured on an independent
  * machine before it can be claimed.
  *
  * <h2>What the gate asks</h2>

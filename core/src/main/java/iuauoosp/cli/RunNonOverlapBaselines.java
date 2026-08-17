@@ -68,7 +68,7 @@ import java.util.Map;
  *
  * <p>No timing. The published arms of this family (HANP-Miner, HUP-Miner,
  * HAOP-Miner) run as external processes, and a runtime claim against them needs
- * the four timing rules and an independent machine (); the numbers here are
+ * the four timing rules and an independent machine; the numbers here are
  * pattern-set and value counts, which are machine-invariant. Those three arms
  * are declared in {@code scenarios.yaml} and are <b>not</b> run here — the
  * summary line says so explicitly rather than letting a reader infer that six

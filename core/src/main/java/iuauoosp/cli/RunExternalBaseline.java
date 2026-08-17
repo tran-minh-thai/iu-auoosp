@@ -113,7 +113,7 @@ public final class RunExternalBaseline {
                 "structural: an external baseline is a separate process, so timing rule 3 "
                         + "cannot be met by any cross-implementation comparison");
         metadata.put("measurement_class",
-                "THAM DO KHA THI (): so do thoi gian sinh trong phien lam viec");
+                "FEASIBILITY PROBE: timings produced inside a working session");
         Path runDir = outputDir.resolve(metadata.runId());
         metadata.writeTo(runDir);
         Path work = Files.createDirectories(runDir.resolve("work"));

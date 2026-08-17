@@ -19,9 +19,10 @@ import java.util.Map;
 import java.util.Random;
 
 /**
- * The part of table 1.4 that needs the real occurrence enumerator.
+ * The part of the dataset characteristics table that needs the real
+ * occurrence enumerator.
  *
- * <p>Section 1.4 asks for the mean number of occurrences per length-two and
+ * <p>That table asks for the mean number of occurrences per length-two and
  * length-three candidate, and calls it the quantity that explains why the method
  * is strong on one dataset and weak on another. Computing it means enumerating
  * under the real gap and span constraints, so it is done with the enumerator the
@@ -29,7 +30,7 @@ import java.util.Random;
  * would be a second place for the two to drift, and the number would then
  * describe the analysis script instead of the search.
  *
- * <p>Everything else in table 1.4 — sequence counts, lengths, alphabet, repeat
+ * <p>Everything else in the table — sequence counts, lengths, alphabet, repeat
  * frequency, and the two coefficients of variation — already has an instrument
  * in {@code iuanalysis}, and is left there for the same reason.
  *

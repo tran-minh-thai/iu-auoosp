@@ -28,7 +28,7 @@ import java.util.Map;
  *       selector calls, nodes visited. These are properties of the algorithm on
  *       the input: the same input produces the same counts on any machine, in
  *       any language. They are machine-invariant and may be quoted directly.</li>
- *   <li><b>Wall time.</b> A probe () until it is re-measured on an independent
+ *   <li><b>Wall time.</b> A probe until it is re-measured on an independent
  *       machine with a baseline. It travels in the row so the two can be
  *       compared, and it is flagged so it cannot be quoted by accident.</li>
  * </ul>
@@ -101,7 +101,7 @@ public final class RunScalability {
         metadata.put("sequence_length_axis",
                 shortest >= 8 ? "run" : "SKIPPED: shortest sequence under 8 positions");
         metadata.put("measures",
-                "work counts are machine-invariant; wall time is a FEASIBILITY PROBE ()");
+                "work counts are machine-invariant; wall time is a FEASIBILITY PROBE");
         Path runDir = outputDir.resolve(metadata.runId());
         metadata.writeTo(runDir);
 

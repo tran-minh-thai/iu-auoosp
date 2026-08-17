@@ -99,6 +99,21 @@ bash run.sh correctness
 It checks the window dynamic program against an exhaustive oracle, and exports
 instances for the independent ILP cross-check in `tools/check_ilp.py`.
 
+The source itself is checked too:
+
+```
+python3 tools/check_source_english.py
+python3 tools/check_source_english.py --self-test
+```
+
+Published source is English-only and names objects rather than numbering them, so
+a comment or a printed line must not carry a section, equation or theorem number
+from the paper: that numbering is a separate number space and a reference into it
+dies silently when the paper is renumbered. The check exits non-zero on either,
+and prints how many files it scanned so that a clean report cannot be confused
+with a report over nothing. The self-test injects one fault of each kind and
+fails unless every one is caught.
+
 Then, on any dataset:
 
 ```
