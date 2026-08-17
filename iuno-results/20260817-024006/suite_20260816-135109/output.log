@@ -1,0 +1,6 @@
+run_id=external-baseline_20260816-205126-438
+baseline=MAUE-Miner (Java port) (java)  dataset=SDB6  k=20  repetitions=5
+  ours        :     70,1 +/- 2,7 ms
+  MAUE (port) :    112,4 +/- 4,2 ms   result=3/1190
+  separation verdict: SEPARATED
+raw_results=C:\iuno-extbase3\external-baseline_20260816-205126-438\raw_results.csv
