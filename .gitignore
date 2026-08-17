@@ -37,3 +37,10 @@ __pycache__/
 .idea/
 .vscode/
 .DS_Store
+
+# Internal measurement tools and notes: they are written in Vietnamese and are
+# not part of what this repository publishes. They live here so that the code
+# and the tools that drive it stay together on disk; git must not see them.
+# Note: `git clean -xdf` in this working copy would delete them.
+scenarios/
+analysis/
