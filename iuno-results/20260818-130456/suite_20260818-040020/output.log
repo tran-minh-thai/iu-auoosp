@@ -1,0 +1,7 @@
+run_id=ablation_20260818-110036-931
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -      1450.2±23.7    1.00x          -          153        21224
+bound=none              off      4939.5±93.7    3,41x        SEP          153        21224
+bound=candidate1       down      1685.1±23.9    1,16x        SEP          153        21224
+posdict                 off      1542.3±48.8    1,06x  below-res          153        21224
+raise                   off      1530.8±42.6    1,06x  below-res          153        21224
