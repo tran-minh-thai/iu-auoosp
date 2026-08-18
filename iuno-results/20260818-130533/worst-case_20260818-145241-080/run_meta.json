@@ -1,0 +1,21 @@
+{
+  "run_id": "worst-case_20260818-145241-080",
+  "scenario": "worst-case",
+  "java_vendor": "Microsoft",
+  "java_version": "21.0.12",
+  "jvm_args": "-Xmx8g",
+  "os_name": "Windows 11",
+  "os_version": "10.0",
+  "os_arch": "amd64",
+  "available_processors": 16,
+  "max_heap_bytes": 8589934592,
+  "gc_collectors": "G1 Young Generation, G1 Concurrent GC, G1 Old Generation",
+  "jit_tiered_compilation": "true",
+  "started_at": "2026-08-18T14:52:41.132616300+07:00[Asia/Saigon]",
+  "git_commit": "c141ecd137ac88826c9042707f54d91839ebf6c6",
+  "git_tree": "MODIFIED (1 files)",
+  "dataset": "adversarial-generated-in-runner",
+  "recipe": "alphabet=2, length=60, quantities uniform in [1,9], seed=20260811, 200 instances per span",
+  "tracked_position_cap": 24,
+  "measures": "structure sizes, refusal point, greedy fallback loss; machine-invariant"
+}

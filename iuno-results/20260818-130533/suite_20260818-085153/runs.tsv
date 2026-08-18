@@ -1,0 +1,5 @@
+experiment	database	exit_code	time
+ablation	FIFA	0	09:56:18
+ablation	ONLINE_RETAIL_II_ALL	0	10:18:40
+ablation	SIGN	0	10:21:24
+external-baseline	SDB6	0	10:21:44

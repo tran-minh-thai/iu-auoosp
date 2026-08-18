@@ -1,0 +1,21 @@
+{
+  "run_id": "correctness_20260818-145238-307",
+  "scenario": "correctness",
+  "java_vendor": "Microsoft",
+  "java_version": "21.0.12",
+  "jvm_args": "-Xmx8g",
+  "os_name": "Windows 11",
+  "os_version": "10.0",
+  "os_arch": "amd64",
+  "available_processors": 16,
+  "max_heap_bytes": 8589934592,
+  "gc_collectors": "G1 Young Generation, G1 Concurrent GC, G1 Old Generation",
+  "jit_tiered_compilation": "true",
+  "started_at": "2026-08-18T14:52:38.365785600+07:00[Asia/Saigon]",
+  "git_commit": "c141ecd137ac88826c9042707f54d91839ebf6c6",
+  "git_tree": "MODIFIED (1 files)",
+  "trials_per_setting": 4000,
+  "oracle_limit": 20,
+  "seed": 20260808,
+  "measures": "exactness against exhaustive enumeration; all figures machine-invariant"
+}

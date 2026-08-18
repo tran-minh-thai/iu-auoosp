@@ -1,0 +1,33 @@
+run_id=ablation_20260818-155212-213
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -    63598.9±821.2    1.00x          -          294       163568
+bound=none              off  238426.1±1195.5    3,75x        SEP          295       163809
+bound=candidate1       down    72258.1±437.2    1,14x        SEP          295       163809
+posdict                 off    43588.4±177.5    0,69x        SEP          294       163568
+raise                   off    64416.0±406.1    1,01x  below-res          294       163568
+SKIPPED (not measured, not to be read as measured-and-dull): patternjoin, incdp, matching2, reachable-extensions, lemmaA=endpoints, feasibility-test, parent-link, index-intersection, bitset-lemmaA, primitive-table
+raw_results=C:\iuoo-20260818\ablation_20260818-155212-213\raw_results.csv
+run_id=ablation_20260818-165636-658
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -    15130.9±366.6    1.00x          -          962        47932
+bound=none              off    97423.9±673.4    6,44x        SEP          971        48004
+bound=candidate1       down    16052.7±204.9    1,06x  below-res          970        47996
+posdict                 off    22598.1±271.0    1,49x        SEP          962        47932
+raise                   off    14943.5±213.8    0,99x  below-res          962        47932
+SKIPPED (not measured, not to be read as measured-and-dull): patternjoin, incdp, matching2, reachable-extensions, lemmaA=endpoints, feasibility-test, parent-link, index-intersection, bitset-lemmaA, primitive-table
+raw_results=C:\iuoo-20260818\ablation_20260818-165636-658\raw_results.csv
+run_id=ablation_20260818-171858-496
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -      2808.7±57.2    1.00x          -          252        11287
+bound=none              off     7454.4±143.1    2,65x        SEP          252        11287
+bound=candidate1       down      2914.1±42.8    1,04x  below-res          252        11287
+posdict                 off      2418.7±35.4    0,86x        SEP          252        11287
+raise                   off      2572.5±75.2    0,92x  below-res          252        11287
+SKIPPED (not measured, not to be read as measured-and-dull): patternjoin, incdp, matching2, reachable-extensions, lemmaA=endpoints, feasibility-test, parent-link, index-intersection, bitset-lemmaA, primitive-table
+raw_results=C:\iuoo-20260818\ablation_20260818-171858-496\raw_results.csv
+run_id=external-baseline_20260818-172141-595
+baseline=MAUE-Miner (Java port) (java)  dataset=SDB6  k=20  repetitions=5
+  ours        :     79,8 +/- 14,6 ms
+  MAUE (port) :    121,3 +/- 10,5 ms   result=3/1190
+  separation verdict: SEPARATED
+raw_results=C:\iuoo-20260818\external-baseline_20260818-172141-595\raw_results.csv
