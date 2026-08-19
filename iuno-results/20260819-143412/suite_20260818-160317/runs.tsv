@@ -1,0 +1,5 @@
+experiment	database	exit_code	time
+ablation	BMS1	0	16:06:06
+ablation	SIGN	0	16:09:33
+ablation	COV_ivtcov	0	16:13:59
+external-baseline	SDB6	0	16:14:15
