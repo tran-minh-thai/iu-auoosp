@@ -1,0 +1,18 @@
+This run already exists: /c/iuoo-abl14/ablation_20260818-214113-650
+  run_key: 79efdedd278b4f5a
+  command: ablation RPL7A_geuv --repetitions 5 --arms bound=none,bound=candidate1,posdict,raise,patternjoin,incdp,matching2,reachable-extensions,lemmaA=endpoints,feasibility-test,parent-link,index-intersection,bitset-lemmaA,primitive-table
+Set IUOO_FORCE=1 to run it again.
+This run already exists: /c/iuoo-abl14/ablation_20260818-214151-433
+  run_key: abaeb980fb0f592d
+  command: ablation DNA1_gnomad --repetitions 5 --arms bound=none,bound=candidate1,posdict,raise,patternjoin,incdp,matching2,reachable-extensions,lemmaA=endpoints,feasibility-test,parent-link,index-intersection,bitset-lemmaA,primitive-table
+Set IUOO_FORCE=1 to run it again.
+This run already exists: /c/iuoo-abl14/ablation_20260818-214251-828
+  run_key: e718a51fb6610b50
+  command: ablation baby --repetitions 5 --arms bound=none,bound=candidate1,posdict,raise,patternjoin,incdp,matching2,reachable-extensions,lemmaA=endpoints,feasibility-test,parent-link,index-intersection,bitset-lemmaA,primitive-table
+Set IUOO_FORCE=1 to run it again.
+run_id=external-baseline_20260818-225214-454
+baseline=MAUE-Miner (Java port) (java)  dataset=SDB6  k=20  repetitions=5
+  ours        :     70,3 +/- 6,9 ms
+  MAUE (port) :    114,7 +/- 7,6 ms   result=3/1190
+  separation verdict: SEPARATED
+raw_results=C:\iuoo-abl14\external-baseline_20260818-225214-454\raw_results.csv
