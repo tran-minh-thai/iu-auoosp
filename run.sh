@@ -120,7 +120,20 @@ done
 # be traced back. The dataset hash matters because a rebuilt file under the same
 # name is different data and the name hides that; the code hash is what separates
 # "this number is stale" from "the code has changed since".
-DATA_SHA="$( { $SHA "${SEQ}"; $SHA "${SEQ%.seq}.util"; } | $SHA | cut -c1-16 )"
+# Hash the CONTENT, not the lines a checksum tool prints. Both shasum and
+# sha256sum print "<digest>  <path>", so feeding those lines back into the tool
+# folds the path into the digest: the same file under a different path, or on a
+# different machine, produced a different dataset_sha256. That defeats the one
+# question this field exists to answer -- is this the same data as last time --
+# and it did: two runs of the same code on rebuilt data could not be told apart
+# from two runs on identical data, and the rebuild was found by comparing
+# measured quantities instead. Reading from stdin makes the tool print "-" in
+# place of the path, so only bytes reach the digest.
+#
+# The "c1:" prefix marks the scheme. Artifacts written before this change carry
+# a bare hex digest computed the old way, and the two are not comparable; the
+# prefix makes that visible instead of looking like the data changed.
+DATA_SHA="c1:$( { $SHA < "${SEQ}"; $SHA < "${SEQ%.seq}.util"; } | $SHA | cut -c1-16 )"
 CODE_SHA="$(find "${CLASSES}" -name '*.class' -type f -exec $SHA {} \; 2>/dev/null \
             | awk '{print $1}' | sort | $SHA | cut -c1-16)"
 CMDLINE="${EXPERIMENT} ${DATASET}${*:+ $*}"
