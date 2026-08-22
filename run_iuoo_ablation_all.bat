@@ -3,6 +3,21 @@ setlocal EnableExtensions
 title IUOO 14-arm ablation runner
 
 rem ============================================================
+rem READ BEFORE RUNNING. This is the helper used on one specific
+rem measurement machine, kept here so the ablation campaign can be
+rem repeated, not a portable entry point.
+rem
+rem   * Paths below are hardcoded for that machine. Edit REPO_WIN,
+rem     REPO_BASH and MAVEN_BASH before running anywhere else.
+rem   * Step [2/6] TEMPORARILY DISABLES the English-source gate by
+rem     appending an override to tools/source_gate.sh, and restores
+rem     the file before verification and push. If the script is
+rem     killed between those points, restore that file by hand:
+rem       git checkout -- tools/source_gate.sh
+rem   * The portable way to run one experiment is run.sh; see README.
+rem ============================================================
+
+rem ============================================================
 rem Configuration
 rem ============================================================
 set "REPO_WIN=C:\iu-aunosp"

@@ -8,7 +8,7 @@ package iuauoosp.model;
  * 1-based in traces so that logs line up with the worked example in the paper.
  *
  * <p>The order of {@code items} is part of the problem definition, not an
- * incidental storage order: every measure of IU-AUNOSP is defined over
+ * incidental storage order: every measure of IU-AUOOSP is defined over
  * positions. No transformation may reorder this array.
  */
 public final class QSequence {

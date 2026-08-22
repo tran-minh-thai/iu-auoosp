@@ -1,19 +1,23 @@
-# IU-AUNOSP
+# IU-AUOOSP
 
-Mining high average-utility one-off sequential patterns, with the average utility
-defined by a **maximum** over admissible occurrence sets.
+Sound and complete mining of one-off average-utility sequential patterns, where each
+position carries a measured quantity (an internal utility) and the average utility of a
+pattern is a **maximum** over admissible occurrence sets.
 
-Two premises come from this line of work rather than from here: the one-off
-condition, under which two occurrences conflict if they share any position, and an
-internal utility that varies by position rather than by item. What is new is asking
-for the *best* admissible occurrence set. Published measures in this line sum over
-whatever set the traversal returned -- their selection routine does not take the
-utilities as an argument, so it cannot choose by weight -- which makes occurrence
-selection a maximum-weight problem over pairwise position-disjoint sets rather than
-a traversal.
+Two premises come from this line of work rather than from here: the one-off condition,
+under which two occurrences conflict if they share any position, and an internal utility
+that varies by position rather than by item. What is new is asking for the *best*
+admissible occurrence set, and showing why that question has to be asked. Published
+measures in this line sum over whatever set the traversal returned, and their selection
+routine does not take the utilities as an argument, so it cannot choose by weight. Once
+positions carry different quantities, occurrence selection becomes a maximum-weight
+problem over pairwise position-disjoint sets rather than a traversal.
 
-The one-off condition is stronger than the *non-overlapping* condition of the same
-line, which forbids two occurrences from sharing a position only at the same index.
+The one-off condition is stronger than the *non-overlapping* condition of the same line,
+which forbids two occurrences from sharing a position only at the same index. That
+difference is not cosmetic here: with equal-valued occurrences both conditions give a
+count and the weaker one is preferable, but with per-position quantities the weaker
+condition can credit a pattern with more utility than the sequence contains.
 
 ## What is here
 
@@ -182,10 +186,19 @@ IUOO_RESULTS_DIR=/tmp/iuno-results IUOO_DEDICATED_MACHINE=1 \
     bash run_all_experiments.sh
 ```
 
-Runs every timing experiment across five databases, writes the machine, JVM,
-memory settings and load into `environment.md` next to the results, and logs the
-exit code of every run. `IUOO_DATABASES` and `IUOO_EXPERIMENTS` narrow it to a
-subset for a dry run first.
+Runs every timing experiment across the five databases named in the script, writes
+the machine, JVM, memory settings and load into `environment.md` next to the
+results, and logs the exit code of every run. `IUOO_DATABASES` and
+`IUOO_EXPERIMENTS` narrow it to a subset for a dry run first; the nine databases
+`pull.sh` fetches are all valid values.
+
+**Pin `IUOO_ABLATION_ARMS` explicitly, or leave it unset deliberately.** An empty
+value means "every arm", a list means "only these", and the runner reports which
+arms it skipped in `arms_skipped`. A value left over in the shell from an earlier
+command silently narrows the ablation, and a four-arm table looks exactly like a
+complete one until that field is read. A whole campaign was lost this way: check
+`arms_measured` against the row count of `raw_results.csv` before quoting anything
+from an ablation run.
 
 It refuses to start in seven cases, each with its own exit code: the machine has
 not been declared free (10), no JDK 17 (11), not built (12), the results

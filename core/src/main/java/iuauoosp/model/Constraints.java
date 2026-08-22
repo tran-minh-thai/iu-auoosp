@@ -1,7 +1,7 @@
 package iuauoosp.model;
 
 /**
- * Gap and span constraints of the IU-AUNOSP problem statement.
+ * Gap and span constraints of the IU-AUOOSP problem statement.
  *
  * <p>Gap is measured between consecutive matched positions as the number of
  * skipped positions: {@code gapMin <= t(j+1) - t(j) - 1 <= gapMax}. Span is
