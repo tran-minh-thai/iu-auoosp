@@ -1,0 +1,22 @@
+run_id=ablation_20260821-145813-417
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -    49874.9±524.5    1.00x          -          711        25427
+bound=none              off  191319.9±2210.8    3,84x        SEP         1006        26760
+bound=candidate1       down    51808.4±300.9    1,04x  below-res          754        25863
+posdict                 off    87388.9±137.6    1,75x        SEP          711        25427
+raise                   off     49790.0±63.3    1,00x  below-res          711        25427
+incdp                   off    47331.2±171.9    0,95x  below-res        10891       150472
+matching2                on    49946.3±486.8    1,00x  below-res          711        25427
+reachable-extensions    off  225220.4±1034.2    4,52x        SEP          711        25427
+lemmaA=endpoints       weaker    49938.9±116.5    1,00x  below-res          711        25427
+feasibility-test         on    50078.2±386.2    1,00x  below-res          711        25427
+parent-link              on    49584.3±341.8    0,99x  below-res          711        25427
+index-intersection      off  197973.1±2074.1    3,97x        SEP          711        25427
+bitset-lemmaA           off    50130.0±221.9    1,01x  below-res          711        25427
+primitive-table         off    52800.2±110.3    1,06x  below-res          711        25427
+SKIPPED (not measured, not to be read as measured-and-dull): patternjoin
+raw_results=C:\iuoo-abl14c\ablation_20260821-145813-417\raw_results.csv
+This run already exists: /c/iuoo-abl14c/external-baseline_20260821-141750-330
+  run_key: 2a619fec5d3be1a6
+  command: external-baseline SDB6 --repetitions 5 --baseline maue-java --maue-sequences /c/iu-aunosp/datasets/upstream/maue/SDB6.txt --maue-utilities /c/iu-aunosp/datasets/upstream/maue/SDB6_NoExt.txt --min-eau 1500 --max-time-seconds 10800
+Set IUOO_FORCE=1 to run it again.

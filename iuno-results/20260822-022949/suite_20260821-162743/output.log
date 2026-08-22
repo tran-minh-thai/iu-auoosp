@@ -1,0 +1,10 @@
+run_id=ablation_20260821-232800-808
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -    49457.5±107.3    1.00x          -          711        25427
+patternjoin             off 6867497.6±6868.7  138,86x        SEP          711        25427
+SKIPPED (not measured, not to be read as measured-and-dull): bound=none, bound=candidate1, posdict, raise, incdp, matching2, reachable-extensions, lemmaA=endpoints, feasibility-test, parent-link, index-intersection, bitset-lemmaA, primitive-table
+raw_results=C:\iuoo-abl14c\ablation_20260821-232800-808\raw_results.csv
+This run already exists: /c/iuoo-abl14c/external-baseline_20260821-232029-909
+  run_key: 817a82ea94163074
+  command: external-baseline SDB6 --repetitions 2 --baseline maue-java --maue-sequences /c/iu-aunosp/datasets/upstream/maue/SDB6.txt --maue-utilities /c/iu-aunosp/datasets/upstream/maue/SDB6_NoExt.txt --min-eau 1500 --max-time-seconds 10800
+Set IUOO_FORCE=1 to run it again.

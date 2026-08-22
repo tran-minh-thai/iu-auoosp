@@ -1,0 +1,24 @@
+run_id=ablation_20260821-114028-972
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -    61575.3±757.7    1.00x          -          294       163568
+bound=none              off  224886.5±1786.4    3,65x        SEP          295       163809
+bound=candidate1       down    68620.8±600.3    1,11x        SEP          295       163809
+posdict                 off    41624.5±235.4    0,68x        SEP          294       163568
+raise                   off    61042.8±264.1    0,99x  below-res          294       163568
+incdp                   off    58484.9±412.7    0,95x  below-res         2397      1316129
+matching2                on    61440.5±154.9    1,00x  below-res          294       163568
+reachable-extensions    off    95642.7±632.7    1,55x        SEP          294       163568
+lemmaA=endpoints       weaker    61071.8±263.0    0,99x  below-res          294       163568
+feasibility-test         on    61073.3±219.1    0,99x  below-res          294       163568
+parent-link              on    61173.7±162.7    0,99x  below-res          294       163568
+index-intersection      off   193710.2±846.2    3,15x        SEP          294       163568
+bitset-lemmaA           off    61963.9±634.4    1,01x  below-res          294       163568
+primitive-table         off    66306.1±464.5    1,08x  below-res          294       163568
+SKIPPED (not measured, not to be read as measured-and-dull): patternjoin
+raw_results=C:\iuoo-abl14c\ablation_20260821-114028-972\raw_results.csv
+run_id=external-baseline_20260821-141750-330
+baseline=MAUE-Miner (Java port) (java)  dataset=SDB6  k=20  repetitions=5
+  ours        :     81,5 +/- 15,0 ms
+  MAUE (port) :    142,0 +/- 12,2 ms   result=3/1190
+  separation verdict: SEPARATED
+raw_results=C:\iuoo-abl14c\external-baseline_20260821-141750-330\raw_results.csv
