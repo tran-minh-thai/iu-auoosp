@@ -1,0 +1,5 @@
+experiment	database	exit_code	time
+ablation	RPL7A_geuv	6	15:51:35
+ablation	DNA1_gnomad	6	15:51:48
+ablation	baby	6	15:52:01
+external-baseline	SDB6	0	15:52:16

@@ -1,0 +1,133 @@
+run_id=ablation_20260818-214113-650
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -        170.9±6.3    1.00x          -          335          335
+bound=none              off        165.2±5.6    0,97x  below-res          335          335
+bound=candidate1       down       163.7±11.6    0,96x  below-res          335          335
+posdict                 off        165.5±6.7    0,97x  below-res          335          335
+raise                   off        159.7±4.8    0,93x  below-res          335          335
+patternjoin             off        487.8±8.7    2,85x        SEP          335          335
+incdp                   off        161.9±6.3    0,95x  below-res          336          336
+matching2                on       303.0±18.5    1,77x        SEP          335          335
+reachable-extensions    off        155.0±7.2    0,91x  below-res          335          335
+lemmaA=endpoints       weaker        164.9±9.3    0,97x  below-res          336          336
+feasibility-test         on        162.2±3.8    0,95x  below-res          335          335
+parent-link              on        156.8±7.2    0,92x  below-res          335          335
+index-intersection      off        161.8±7.5    0,95x  below-res          335          335
+bitset-lemmaA           off        185.1±8.4    1,08x  below-res          335          335
+primitive-table         off        159.3±7.0    0,93x  below-res          335          335
+raw_results=C:\iuoo-abl14\ablation_20260818-214113-650\raw_results.csv
+run_id=ablation_20260818-214151-433
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -        255.8±5.5    1.00x          -          164          164
+bound=none              off        245.4±9.5    0,96x  below-res          173          173
+bound=candidate1       down        245.4±5.9    0,96x  below-res          167          167
+posdict                 off       256.9±14.6    1,00x  below-res          164          164
+raise                   off        238.0±8.5    0,93x  below-res          164          164
+patternjoin             off      1507.4±17.2    5,89x        SEP          164          164
+incdp                   off       280.9±14.1    1,10x  below-res          209          209
+matching2                on       808.2±12.3    3,16x        SEP          164          164
+reachable-extensions    off        234.6±7.8    0,92x  below-res          164          164
+lemmaA=endpoints       weaker        253.0±8.1    0,99x  below-res          170          170
+feasibility-test         on        250.9±7.7    0,98x  below-res          164          164
+parent-link              on        242.9±8.5    0,95x  below-res          164          164
+index-intersection      off        245.8±8.2    0,96x  below-res          164          164
+bitset-lemmaA           off        291.7±8.0    1,14x        SEP          164          164
+primitive-table         off       242.6±13.8    0,95x  below-res          164          164
+raw_results=C:\iuoo-abl14\ablation_20260818-214151-433\raw_results.csv
+run_id=ablation_20260818-214251-828
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -       381.7±15.3    1.00x          -          131        33504
+bound=none              off        464.9±8.4    1,22x        SEP          141        35597
+bound=candidate1       down       396.2±18.9    1,04x  below-res          139        35230
+posdict                 off       394.3±16.5    1,03x  below-res          131        33504
+raise                   off       363.3±14.2    0,95x  below-res          131        33504
+patternjoin             off       415.5±11.7    1,09x  below-res          131        33504
+incdp                   off       397.7±11.2    1,04x  below-res          170        42942
+matching2                on       373.2±10.9    0,98x  below-res          131        33504
+reachable-extensions    off       355.4±11.2    0,93x  below-res          131        33504
+lemmaA=endpoints       weaker        364.9±6.6    0,96x  below-res          135        34714
+feasibility-test         on       365.3±12.4    0,96x  below-res          131        33504
+parent-link              on        361.6±6.7    0,95x  below-res          131        33504
+index-intersection      off       355.8±13.5    0,93x  below-res          131        33504
+bitset-lemmaA           off        396.7±5.0    1,04x  below-res          131        33504
+primitive-table         off        367.3±8.6    0,96x  below-res          131        33504
+raw_results=C:\iuoo-abl14\ablation_20260818-214251-828\raw_results.csv
+run_id=ablation_20260818-214352-581
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -      1488.6±47.1    1.00x          -          153        21224
+bound=none              off     5019.4±111.3    3,37x        SEP          153        21224
+bound=candidate1       down      1697.3±35.8    1,14x        SEP          153        21224
+posdict                 off      1484.8±49.1    1,00x  below-res          153        21224
+raise                   off      1486.0±45.5    1,00x  below-res          153        21224
+patternjoin             off 615281.5±91787.6  413,34x        SEP          153        21224
+incdp                   off       897.3±11.8    0,60x        SEP         1391        96877
+matching2                on      1033.2±17.2    0,69x        SEP          153        21224
+reachable-extensions    off      3224.4±20.5    2,17x        SEP          153        21224
+lemmaA=endpoints       weaker      1018.7±12.8    0,68x        SEP          153        21224
+feasibility-test         on       989.5±17.8    0,66x        SEP          153        21224
+parent-link              on      1012.4±27.3    0,68x        SEP          153        21224
+index-intersection      off      4142.2±54.0    2,78x        SEP          153        21224
+bitset-lemmaA           off      1027.6±11.3    0,69x        SEP          153        21224
+primitive-table         off      1062.2±13.4    0,71x        SEP          153        21224
+raw_results=C:\iuoo-abl14\ablation_20260818-214352-581\raw_results.csv
+run_id=ablation_20260818-231232-859
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -      1644.5±21.5    1.00x          -          252        11287
+bound=none              off      5073.7±27.4    3,09x        SEP          252        11287
+bound=candidate1       down      1816.0±19.3    1,10x  below-res          252        11287
+posdict                 off      1500.5±12.9    0,91x  below-res          252        11287
+raise                   off      1786.5±39.0    1,09x  below-res          252        11287
+patternjoin             off    47252.0±352.8   28,73x        SEP          252        11287
+incdp                   off      1562.6±41.9    0,95x  below-res         7214        77435
+matching2                on      1650.8±21.4    1,00x  below-res          252        11287
+reachable-extensions    off      4017.1±20.4    2,44x        SEP          252        11287
+lemmaA=endpoints       weaker     1754.9±245.2    1,07x  below-res          252        11287
+feasibility-test         on      1644.5±16.1    1,00x  below-res          252        11287
+parent-link              on      1663.6±25.0    1,01x  below-res          252        11287
+index-intersection      off      2504.8±58.7    1,52x        SEP          252        11287
+bitset-lemmaA           off      1684.6±35.4    1,02x  below-res          252        11287
+primitive-table         off      1805.0±10.1    1,10x  below-res          252        11287
+raw_results=C:\iuoo-abl14\ablation_20260818-231232-859\raw_results.csv
+run_id=ablation_20260818-232329-957
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               - 976.0 [971.5–986.0]    1.00x          -          242          242
+bound=none              off       987.0±13.2    0,88x    not-sep          248          248
+bound=candidate1       down        968.6±4.1    0,87x    not-sep          248          248
+posdict                 off       1001.8±9.1    0,90x    not-sep          242          242
+raise                   off       972.0±11.6    0,87x    not-sep          242          242
+patternjoin             off     30599.1±57.2   27,36x        SEP          242          242
+incdp                   off      1054.0±19.6    0,94x  below-res          285          285
+matching2                on    13131.7±110.2   11,74x        SEP          242          242
+reachable-extensions    off        947.5±4.5    0,85x    not-sep          242          242
+lemmaA=endpoints       weaker        993.2±6.6    0,89x    not-sep          245          245
+feasibility-test         on        967.8±9.2    0,87x    not-sep          242          242
+parent-link              on        971.7±2.8    0,87x    not-sep          242          242
+index-intersection      off       980.7±17.2    0,88x    not-sep          242          242
+bitset-lemmaA           off      1122.0±24.4    1,00x  below-res          242          242
+primitive-table         off        981.5±8.2    0,88x    not-sep          242          242
+raw_results=C:\iuoo-abl14\ablation_20260818-232329-957\raw_results.csv
+run_id=ablation_20260818-233123-789
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -    10801.8±100.0    1.00x          -          962        47932
+bound=none              off    70047.0±373.6    6,48x        SEP          971        48004
+bound=candidate1       down     11318.5±33.8    1,05x  below-res          970        47996
+posdict                 off    14873.3±103.1    1,38x        SEP          962        47932
+raise                   off    10775.7±146.5    1,00x  below-res          962        47932
+patternjoin             off 1826651.3±13800.0  169,11x        SEP          962        47932
+incdp                   off    10632.8±225.7    0,98x  below-res        41311       216739
+matching2                on    11225.2±242.6    1,04x  below-res          962        47932
+reachable-extensions    off 1291133.3±6307.6  119,53x        SEP          962        47932
+lemmaA=endpoints       weaker    11329.7±200.5    1,05x  below-res          962        47932
+feasibility-test         on    11122.1±345.8    1,03x  below-res          962        47932
+parent-link              on    11447.3±485.7    1,06x  below-res          962        47932
+index-intersection      off   44401.5±1277.9    4,11x        SEP          962        47932
+bitset-lemmaA           off    11056.2±276.0    1,02x  below-res          962        47932
+primitive-table         off    11670.6±244.1    1,08x  below-res          962        47932
+raw_results=C:\iuoo-abl14\ablation_20260818-233123-789\raw_results.csv
+run_id=ablation_20260819-064540-822
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -    37310.4±966.4    1.00x          -          711        25427
+bound=none              off  152256.4±7055.2    4,08x        SEP         1006        26760
+bound=candidate1       down    37596.0±412.2    1,01x  below-res          754        25863
+posdict                 off    58689.2±110.7    1,57x        SEP          711        25427
+raise                   off    36542.0±118.6    0,98x  below-res          711        25427
