@@ -22,7 +22,7 @@ import sys
 import tempfile
 
 DEFAULT_A = "."
-DEFAULT_B = "../scenarios"
+DEFAULT_B = "../../paper/tools"
 
 
 def digest(path):
