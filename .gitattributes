@@ -11,3 +11,7 @@ datasets/*.util -text
 results/**      -text
 iuno-results/** -text
 results-invariant/** -text
+# Raw coverage tracks: their sha256 is recorded in manifest.sha256, so a
+# checkout rule that rewrote line endings would break the manifest that exists
+# to prove the data is unchanged.
+datasets/coverage/** -text
