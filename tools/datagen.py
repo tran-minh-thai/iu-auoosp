@@ -333,3 +333,107 @@ def verify_determinism(spec: SyntheticSpec, tmp_root: Path, master_seed: int = 2
                 f"{a.name} differs depending on what it was generated alongside. "
                 f"The stream is shared across the batch; seed per file instead."
             )
+
+
+# --------------------------------------------------------------------------
+# Two-point quantities: a spike of height M on a floor of 1
+# --------------------------------------------------------------------------
+#
+# Written 2026-08-24 after trying to regenerate an existing family that uses this
+# protocol and failing. The failure is the reason this exists, and it is worth
+# stating: those files carry a sidecar naming the protocol, the master seed, M, p
+# and the resulting spike count, and every one of those figures checks out against
+# the data. They still cannot be reproduced, because the sidecar describes the
+# QUANTITY stream and nothing else -- not the alphabet, not the sequence count or
+# length, not the seed the ITEMS were drawn from. Fifty-six seeding conventions
+# were tried against the first eight items and none matched.
+#
+# A provenance record has to cover every stream that touched the bytes. One that
+# covers most of them looks complete and is not, and the only way to find that out
+# is to try to reproduce the file. So the spec below carries the item parameters
+# too, and the sidecar it writes is the whole of what regeneration needs.
+
+
+@dataclass(frozen=True)
+class TwoPointSpec:
+    """Everything regeneration needs -- items included, which is the point."""
+
+    name: str
+    sequence_count: int
+    sequence_length: int
+    alphabet_size: int
+    spike_height: float        # M: the value a spike takes
+    spike_probability: float   # p: chance any one position is a spike
+    master_seed: int
+
+    @property
+    def positions(self) -> int:
+        return self.sequence_count * self.sequence_length
+
+    @property
+    def cv_analytic(self) -> float:
+        """Coefficient of variation of a two-point law, before sampling."""
+        m = self.spike_height
+        p = self.spike_probability
+        mean = 1 + p * (m - 1)
+        second = 1 + p * (m * m - 1)
+        return ((second - mean * mean) ** 0.5) / mean
+
+
+def generate_two_point(spec: TwoPointSpec, out_dir: Path) -> tuple[Path, Path, Path]:
+    """Writes ``<name>.seq``, ``<name>.util`` and a complete provenance sidecar."""
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    seq_path = out_dir / f"{spec.name}.seq"
+    util_path = out_dir / f"{spec.name}.util"
+    meta_path = out_dir / f"{spec.name}.quantity.json"
+
+    shape = (spec.sequence_count, spec.sequence_length)
+    rng = _stream_for(seq_path.name, spec.master_seed)
+    items = rng.integers(1, spec.alphabet_size + 1, size=shape)
+    spikes = rng.random(size=shape) < spec.spike_probability
+    quantities = np.where(spikes, spec.spike_height, 1.0)
+
+    with seq_path.open("w") as handle:
+        for row_items, row_quantities in zip(items, quantities):
+            handle.write(" ".join(f"{i}:{q:g}" for i, q in zip(row_items, row_quantities)))
+            handle.write("\n")
+
+    with util_path.open("w") as handle:
+        handle.write("# item unit_profit\n")
+        for item in range(1, spec.alphabet_size + 1):
+            handle.write(f"{item} 1\n")
+
+    flat = quantities.reshape(-1)
+    mean = float(flat.mean())
+    measured_cv = float(flat.std()) / mean
+    import json
+    meta_path.write_text(json.dumps({
+        "protocol": "two-point, spike of height M on a floor of 1",
+        **asdict(spec),
+        "positions": spec.positions,
+        "cv_analytic": spec.cv_analytic,
+        "cv_measured": measured_cv,
+        "spikes": int(spikes.sum()),
+        "regeneration": (
+            "generate_two_point(TwoPointSpec(**fields above), out_dir) reproduces "
+            "these bytes; every field the draw depends on is recorded here."
+        ),
+    }, indent=1) + "\n", encoding="utf-8")
+    return seq_path, util_path, meta_path
+
+
+def verify_two_point_reproducible(spec: TwoPointSpec, tmp_root: Path) -> None:
+    """Generates twice into different directories and compares bytes.
+
+    The check this family needed and did not have. It fails loudly rather than
+    reporting a statistic that happens to agree, because agreeing statistics were
+    exactly what made the older sidecars look sufficient.
+    """
+    first, _, _ = generate_two_point(spec, Path(tmp_root) / "a")
+    second, _, _ = generate_two_point(spec, Path(tmp_root) / "b")
+    if first.read_bytes() != second.read_bytes():
+        raise AssertionError(
+            f"{spec.name} did not reproduce byte for byte, so the spec does not "
+            f"capture everything the draw depends on."
+        )
