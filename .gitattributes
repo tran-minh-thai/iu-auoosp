@@ -18,4 +18,6 @@ datasets/coverage/** -text
 datasets/nettree/**  -text
 datasets/maue/**     -text
 datasets/tierD/**    -text
+datasets/tierB/**    -text
+datasets/uci/**      -text
 results-probe/**  -text
