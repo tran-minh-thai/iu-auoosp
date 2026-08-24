@@ -15,3 +15,4 @@ results-invariant/** -text
 # checkout rule that rewrote line endings would break the manifest that exists
 # to prove the data is unchanged.
 datasets/coverage/** -text
+results-probe/**  -text
