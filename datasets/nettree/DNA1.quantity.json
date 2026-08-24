@@ -1,0 +1,13 @@
+{
+  "protocol": "item-dependent",
+  "master_seed": 20260807,
+  "item_level_range": [
+    1.0,
+    10.0
+  ],
+  "within_item_sigma": 0.4,
+  "internal_utility_range": null,
+  "distinct_items": 4,
+  "cv_within_items_mean": 0.4228076847132881,
+  "cv_between_item_means": 0.5195571549402901
+}

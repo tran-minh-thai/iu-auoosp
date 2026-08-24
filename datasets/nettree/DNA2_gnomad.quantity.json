@@ -1,0 +1,13 @@
+{
+  "protocol": "measured",
+  "source": "same track",
+  "derived_from": "DNA2",
+  "positions": 8000,
+  "zero_positions": 0,
+  "distinct_values": 2240,
+  "quantity_min": 21.578,
+  "quantity_max": 32.485,
+  "quantity_mean": 30.323700499999998,
+  "quantity_cv": 0.046831388593459596,
+  "external_utility": "copied unchanged from DNA2.util"
+}

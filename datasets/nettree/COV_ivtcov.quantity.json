@@ -1,0 +1,13 @@
+{
+  "protocol": "measured",
+  "source": "UCSC wuhCor1 track kimIvtCov (/gbdb/wuhCor1/bbi/IVT.bw): nanopore coverage of in-vitro-transcribed RNA, Kim et al. 2020",
+  "derived_from": "COV",
+  "positions": 29903,
+  "zero_positions": 0,
+  "distinct_values": 27461,
+  "quantity_min": 5.0,
+  "quantity_max": 405369.0,
+  "quantity_mean": 153793.58990736716,
+  "quantity_cv": 0.4453704739404123,
+  "external_utility": "copied unchanged from COV.util"
+}

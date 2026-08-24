@@ -1,0 +1,14 @@
+{
+  "protocol": "measured",
+  "source": "samtools depth on 1000 Genomes NA12718 (ERR3239480) 30x WGS CRAM, GRCh38 chr9:105520547-105530546",
+  "positions": 10000,
+  "local_roughness_span8": 0.020941606986528208,
+  "quantity_cv": 0.18621785066820254,
+  "quantity_min": 17.0,
+  "quantity_max": 48.0,
+  "external_utility": "copied unchanged from COV.util",
+  "sample": "NA12718",
+  "run": "ERR3239480",
+  "assembly": "GRCh38",
+  "region": "chr9:105520547-105530546"
+}

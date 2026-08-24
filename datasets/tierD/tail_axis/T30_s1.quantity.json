@@ -1,0 +1,12 @@
+{
+ "protocol": "two-point, cv held fixed",
+ "master_seed": 20260818,
+ "cv_target": 0.5,
+ "cv_analytic": 0.5,
+ "M": 30,
+ "p": 0.00030259680280986766,
+ "max_over_median_analytic": 30,
+ "cv_measured": 0.4896625289810917,
+ "spikes": 348,
+ "positions": 1200000
+}

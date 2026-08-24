@@ -29,6 +29,12 @@ datasets/*
 # rather than outside the repository so the datasets they build can be rebuilt
 # from a clone; manifest.sha256 inside proves the tracks are unchanged.
 !datasets/coverage/
+# The genome datasets the study measures on, the baseline authors' own data, and
+# the generated probe families. Each carries a manifest.sha256 covering every
+# file, checked before and after they were brought in.
+!datasets/nettree/
+!datasets/maue/
+!datasets/tierD/
 !datasets/COVSEG*.seq
 !datasets/COVSEG*.util
 

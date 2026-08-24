@@ -1,0 +1,13 @@
+{
+  "protocol": "flat",
+  "master_seed": 20260807,
+  "item_level_range": null,
+  "within_item_sigma": null,
+  "internal_utility_range": [
+    1,
+    5
+  ],
+  "distinct_items": 4,
+  "cv_within_items_mean": 0.47032814269115775,
+  "cv_between_item_means": 0.013192000455531823
+}

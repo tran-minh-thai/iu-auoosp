@@ -1,0 +1,13 @@
+{
+  "protocol": "measured",
+  "source": "UCSC hg38 track gnomad3MeanCoverage over chr9:105520546+, mean depth across 76156 gnomAD v3 genomes",
+  "derived_from": "DNA1",
+  "positions": 6000,
+  "zero_positions": 0,
+  "distinct_values": 1173,
+  "quantity_min": 29.21,
+  "quantity_max": 32.485,
+  "quantity_mean": 30.761898666666667,
+  "quantity_cv": 0.016964687907562517,
+  "external_utility": "copied unchanged from DNA1.util"
+}

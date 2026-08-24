@@ -1,0 +1,13 @@
+{
+  "protocol": "measured",
+  "source": "same track, first 9000 bases",
+  "derived_from": "VIRUS2",
+  "positions": 9000,
+  "zero_positions": 0,
+  "distinct_values": 8692,
+  "quantity_min": 5.0,
+  "quantity_max": 405369.0,
+  "quantity_mean": 138475.136,
+  "quantity_cv": 0.5339008205263036,
+  "external_utility": "copied unchanged from VIRUS2.util"
+}

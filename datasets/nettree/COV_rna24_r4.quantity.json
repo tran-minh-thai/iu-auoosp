@@ -1,0 +1,12 @@
+{
+  "protocol": "measured, resolution-reduced",
+  "source": "UCSC wuhCor1 track mRNA-seq_24hr_1 (Vero6 mRNA-seq depth, 24 hpi, rep 1)",
+  "transform": "mean depth over a 4-base window \u2014 the same measurement read at coarser resolution",
+  "positions": 29850,
+  "window_bases": 4,
+  "local_roughness_span8": 0.33889843158597416,
+  "quantity_cv": 2.8482925686515554,
+  "quantity_min": 1.25,
+  "quantity_max": 46626.5,
+  "external_utility": "copied unchanged from COV.util"
+}

@@ -1,0 +1,13 @@
+{
+  "protocol": "measured",
+  "source": "UCSC wuhCor1 track mRNA-seq_7hr_1: Calu3 mRNA-seq read depth, 7 hpi, replicate 1",
+  "derived_from": "COV",
+  "positions": 29903,
+  "zero_positions": 4106,
+  "distinct_values": 1029,
+  "quantity_min": 0.0,
+  "quantity_max": 14723.0,
+  "quantity_mean": 51.51593485603451,
+  "quantity_cv": 4.589613378380269,
+  "external_utility": "copied unchanged from COV.util"
+}

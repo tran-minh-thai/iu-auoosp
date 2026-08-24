@@ -1,0 +1,15 @@
+{
+  "protocol": "measured",
+  "source": "samtools depth on Geuvadis HG00096 LCL RNA-seq BAM, GRCh37 chr9:136215150-136218149",
+  "positions": 3000,
+  "local_roughness_span8": 0.0903011948874296,
+  "quantity_cv": 2.300808242141158,
+  "quantity_min": 2.0,
+  "quantity_max": 6931.0,
+  "external_utility": "copied unchanged from COV.util",
+  "sample": "HG00096",
+  "study": "E-GEUV-1",
+  "assembly": "GRCh37",
+  "region": "chr9:136215150-136218149",
+  "gene": "RPL7A locus"
+}

@@ -1,0 +1,15 @@
+{
+  "protocol": "measured, resolution-reduced",
+  "source": "ENA ERR13430340, Streptococcus pyogenes M1 GAS Ribo-Seq; first 4e6 reads, bowtie2 --local to NC_002737.2",
+  "quantity_type": "read-start (5-prime) density, NOT coverage depth",
+  "transform": "mean over a 48-base window",
+  "window_on_NC_002737.2": [
+    1581513,
+    1583250
+  ],
+  "positions": 1737,
+  "window_bases": 48,
+  "local_roughness_span8": 0.07189098467826202,
+  "quantity_cv": 1.3008689045079196,
+  "external_utility": "copied unchanged from COV.util"
+}

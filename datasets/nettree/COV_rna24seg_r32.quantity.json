@@ -1,0 +1,14 @@
+{
+  "protocol": "measured, resolution-reduced",
+  "source": "UCSC wuhCor1 track mRNA-seq_24hr_1",
+  "transform": "mean depth over a 32-base window",
+  "window_on_NC_045512.2": [
+    0,
+    20000
+  ],
+  "positions": 20000,
+  "window_bases": 32,
+  "local_roughness_span8": 0.05451962330616042,
+  "quantity_cv": 2.494404939712146,
+  "external_utility": "copied unchanged from COV.util"
+}
