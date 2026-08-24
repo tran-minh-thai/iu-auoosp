@@ -49,8 +49,18 @@ __pycache__/
 
 # Internal measurement tools and notes: they are written in Vietnamese and are
 # not part of what this repository publishes. They live here so that the code
-# and the tools that drive it stay together on disk; git must not see them.
-# Note: `git clean -xdf` in this working copy would delete them.
+# Tools that PARSE THE MANUSCRIPT stay out, and the reason is not that they are
+# written in Vietnamese -- that is the symptom. Their Vietnamese sits inside
+# regular expressions that match section names, theorem words and the role column
+# of the data catalogue, so translating them breaks them, and admitting them would
+# mean exempting them from the diacritic, function-word AND paper-number checks at
+# once. The last of those is the rule that keeps manuscript content out of the
+# code, so the exemption would remove the very thing it exists to enforce.
+#
+# Tools that do not parse the manuscript belong in tools/ and are published; six
+# moved there on 2026-08-24. Anything left here should be read as "still coupled
+# to the manuscript", not "not worth publishing".
+# Note: `git clean -xdf` in this working copy would delete these.
 scenarios/
 analysis/
 
