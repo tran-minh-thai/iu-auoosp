@@ -1,0 +1,31 @@
+labels read from iuno-results/*/regime-probe_*/raw_results.csv
+database    repeated pos %   same-item pairs/seq     conflict
+COV                 100.0%           118362941.0     0.000413
+DNA1                100.0%             4663883.0     0.001282
+baby                 98.5%                 340.8     0.117406
+Retail-Q             57.2%                 201.0     0.000000
+Retail-A             43.6%                 148.5     0.000000
+SIGN                  0.0%                   0.0     0.000000
+BMS1                  0.0%                   0.0     0.000000
+FIFA                  7.0%                   7.1     0.000000
+RPL7A               100.0%             1127329.0   unlabelled
+
+acts n=3, inert n=5, unlabelled 1
+
+repeated position rate: acts 98.51-100 | inert 0-57.23
+  SEPARATES: yes, threshold in (57.23, 98.51)
+
+same-item pairs per sequence: acts 340.8-1.184e+08 | inert 0-201
+  SEPARATES: yes, threshold in (201, 340.8)
+
+untested band on the repeated-position axis, and what already fills it:
+  65 existing databases lie strictly inside (57.2%, 98.5%)
+      60.1%  pairs/seq        3.4  data/tierD/cvlen/c0p05_L8.seq
+      60.1%  pairs/seq        3.5  data/tierD/cvlen_seeds/c0p05_L8_s2.seq
+      60.2%  pairs/seq        3.4  data/tierD/cvlen_seeds/c0p05_L8_s5.seq
+      60.2%  pairs/seq        3.6  data/tierD/cvlen_seeds/c0p5_L8_s3.seq
+      60.3%  pairs/seq        3.5  data/tierD/cvlen_seeds/c0p05_L8_s3.seq
+  ...
+      97.5%  pairs/seq      160.7  data/tierD/zipf/zipf1p0.seq
+      97.9%  pairs/seq      278.9  data/tierD/zipfsmall/a6_z1p5.seq
+      98.3%  pairs/seq      132.4  data/tierD/zipf/zipf0p75.seq

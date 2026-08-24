@@ -1,0 +1,10 @@
+{
+  "question": "does local roughness separate databases where the one-off mechanism can act from those where it cannot",
+  "command": "python3 data/measure_roughness_two_class.py .",
+  "tool_sha256": "6cd0be947500b140",
+  "python": "3.14.6",
+  "machine_dependent": false,
+  "note": "counts and data properties only; no timing. Valid on any machine (rule 15a).",
+  "calibration": "COV_ivtcov roughness reproduced at 0.0527 against catalogue value 0.053",
+  "labels_from": "iuno-results/*/regime-probe_*/raw_results.csv column conflicting_pair_ratio"
+}

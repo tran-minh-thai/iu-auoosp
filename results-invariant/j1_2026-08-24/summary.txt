@@ -1,0 +1,20 @@
+measured 106 probe databases, pairs skipped in any run: 0
+
+ mean len    n  conflict=0    near-repeat range   alphabet range
+        2   23          23      5.76-6.67            8-8        
+        3   18           0     11.52-12.48           8-8        
+        8   38           0     33.92-34.77           8-8        
+       12    2           0     44.77-44.96           8-8        
+       40   25           0     15.97-87.39           6-40       
+
+VERDICT: mean sequence length splits the probe family exactly (23 of 23 at length 2 have
+conflict 0; 0 of 83 at length >= 3 do). Near-repeat rate does not: length-40 databases span
+near-repeat 15.97-87.39 and every one has conflict > 0.
+
+BUT the probe family and the manuscript's real databases DISAGREE about length:
+  SIGN len 52.0, FIFA 36.2, Retail-A 122.1, Retail-Q 139.7 -> conflict 0
+  probe databases at length 8-40                           -> conflict 0.106-0.789
+The probe alphabets are 8-100; the real transactional alphabets are 267-41431. So the
+binding quantity is the expected number of occurrences of ONE pattern inside ONE sequence,
+an interaction of alphabet size and sequence length -- not any of the four single
+statistics tested. Measuring it needs the scan the manuscript already performs.

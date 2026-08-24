@@ -1,0 +1,13 @@
+{
+  "question": "is there a cheap pre-mining data statistic that predicts whether the exact selector can differ from greedy",
+  "command": "bash run.sh regime-probe <dataset>, IUOO_DATA_DIR=../data/tierD",
+  "datasets": "121 attempted from data/tierD (65 on the repeated-position band, 56 on the near-repeat window)",
+  "measured": 106,
+  "refused_by_max_patterns_cap": 14,
+  "pairs_skipped": 0,
+  "python": "3.14.6",
+  "java": "openjdk version 26.0.1 2026-04-21",
+  "machine_dependent": false,
+  "note": "counter measurement only, no timing; valid on any machine (rule 15a). Ran on the development machine deliberately.",
+  "refusal_note": "RunProbes.java:126 refuses rather than truncating the pattern set. Raising --max-patterns would change the pattern population and break comparability with the runs at the default cap, so it was NOT raised."
+}

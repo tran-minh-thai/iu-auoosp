@@ -1,0 +1,130 @@
+database      seqs  mean len   >span   windows  roughness  repeat%  conflict
+----------------------------------------------------------------------------
+SIGN           730      52.0     730     32118     0.6765     0.0%    0.0000
+BMS1         59601       2.5    2098     19052     0.6749     0.0%    0.0000
+FIFA         20450      36.2   20450    577492     0.6727    35.4%    0.0000
+Retail-A      4383     122.1    4187    500219     0.6722    77.1%    0.0000
+Retail-Q      5767     139.7    5296    760611     0.6674    73.7%    0.0000
+baby           359      43.5     355     12737     0.4463   100.0%    0.1174
+RPL7A            1    3000.0       1      2992     0.0903   100.0%         -
+COV              1   29903.0       1     29895     0.0527   100.0%    0.0004
+DNA1             1    6000.0       1      5992     0.0002   100.0%    0.0013
+
+labelled: 3 where the mechanism acts, 5 where it cannot, 1 unlabelled
+
+roughness:
+  acts  n=3 (not computable 0) range 0.0002-0.4463
+  inert n=5 (not computable 0) range 0.6674-0.6765
+  SEPARATES: yes
+
+repeated_item_sequence_rate:
+  acts  n=3 (not computable 0) range 1.0000-1.0000
+  inert n=5 (not computable 0) range 0.0000-0.7712
+  SEPARATES: yes, threshold anywhere in (0.7712, 1.0000)
+
+mean_length:
+  acts  n=3 (not computable 0) range 43.4596-29903.0000
+  inert n=5 (not computable 0) range 2.5107-139.6633
+  SEPARATES: NO
+
+{
+ "BMS1": {
+  "conflict_pair_ratio": 0.0,
+  "mean_length": 2.5106625727756247,
+  "repeated_item_sequence_rate": 0.0,
+  "roughness": 0.6749116585751279,
+  "sequences": 59601,
+  "sequences_contributing": 2098,
+  "sequences_longer_than_span": 2098,
+  "source": "IU-AUOOSP Code/datasets/BMS1.seq",
+  "windows": 19052
+ },
+ "COV_ivtcov": {
+  "conflict_pair_ratio": 0.0004,
+  "mean_length": 29903,
+  "repeated_item_sequence_rate": 1.0,
+  "roughness": 0.05273538212395183,
+  "sequences": 1,
+  "sequences_contributing": 1,
+  "sequences_longer_than_span": 1,
+  "source": "IU-AUOOSP Code/datasets/COV_ivtcov.seq",
+  "windows": 29895
+ },
+ "DNA1_gnomad": {
+  "conflict_pair_ratio": 0.0013,
+  "mean_length": 6000,
+  "repeated_item_sequence_rate": 1.0,
+  "roughness": 0.0001752429925319144,
+  "sequences": 1,
+  "sequences_contributing": 1,
+  "sequences_longer_than_span": 1,
+  "source": "IU-AUOOSP Code/datasets/DNA1_gnomad.seq",
+  "windows": 5992
+ },
+ "FIFA": {
+  "conflict_pair_ratio": 0.0,
+  "mean_length": 36.23921760391198,
+  "repeated_item_sequence_rate": 0.3538875305623472,
+  "roughness": 0.6727055720254941,
+  "sequences": 20450,
+  "sequences_contributing": 20450,
+  "sequences_longer_than_span": 20450,
+  "source": "IU-AUOOSP Code/datasets/FIFA.seq",
+  "windows": 577492
+ },
+ "ONLINE_RETAIL_II_ALL": {
+  "conflict_pair_ratio": 0.0,
+  "mean_length": 122.05772302076204,
+  "repeated_item_sequence_rate": 0.7711613050422085,
+  "roughness": 0.6721600229952611,
+  "sequences": 4383,
+  "sequences_contributing": 4187,
+  "sequences_longer_than_span": 4187,
+  "source": "IU-AUOOSP Code/datasets/ONLINE_RETAIL_II_ALL.seq",
+  "windows": 500219
+ },
+ "ONLINE_RETAIL_II_QTY": {
+  "conflict_pair_ratio": 0.0,
+  "mean_length": 139.66325645916422,
+  "repeated_item_sequence_rate": 0.736778220912086,
+  "roughness": 0.6673815172678519,
+  "sequences": 5767,
+  "sequences_contributing": 5296,
+  "sequences_longer_than_span": 5296,
+  "source": "IU-AUOOSP Code/datasets/ONLINE_RETAIL_II_QTY.seq",
+  "windows": 760611
+ },
+ "RPL7A_geuv": {
+  "conflict_pair_ratio": null,
+  "mean_length": 3000,
+  "repeated_item_sequence_rate": 1.0,
+  "roughness": 0.0903011948874296,
+  "sequences": 1,
+  "sequences_contributing": 1,
+  "sequences_longer_than_span": 1,
+  "source": "IU-AUOOSP Code/datasets/RPL7A_geuv.seq",
+  "windows": 2992
+ },
+ "SIGN": {
+  "conflict_pair_ratio": 0.0,
+  "mean_length": 51.9972602739726,
+  "repeated_item_sequence_rate": 0.0,
+  "roughness": 0.6765240786625382,
+  "sequences": 730,
+  "sequences_contributing": 730,
+  "sequences_longer_than_span": 730,
+  "source": "IU-AUOOSP Code/datasets/SIGN.seq",
+  "windows": 32118
+ },
+ "baby": {
+  "conflict_pair_ratio": 0.1174,
+  "mean_length": 43.459610027855156,
+  "repeated_item_sequence_rate": 1.0,
+  "roughness": 0.44631296491143574,
+  "sequences": 359,
+  "sequences_contributing": 355,
+  "sequences_longer_than_span": 355,
+  "source": "IU-AUOOSP Code/datasets/baby.seq",
+  "windows": 12737
+ }
+}
