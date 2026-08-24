@@ -63,7 +63,11 @@ import tempfile
 import tokenize
 from pathlib import Path
 
-SOURCE_EXTENSIONS = {".java", ".py", ".sh", ".xml", ".md"}
+# ".txt" is here because a runbook is source too: it is read by whoever runs the
+# experiments, and it was the one extension a Vietnamese file could enter through.
+# An exclusion list written by extension goes stale at exactly the moment someone
+# adds a kind of file nobody thought of, so widen it rather than trust the gap.
+SOURCE_EXTENSIONS = {".java", ".py", ".sh", ".xml", ".md", ".txt"}
 
 # A directory holding any of these is a directory some run wrote into.
 RUN_MARKERS = ("run_meta.json", "runs.tsv", "environment.md")
