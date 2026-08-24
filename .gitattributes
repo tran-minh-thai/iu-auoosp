@@ -10,3 +10,4 @@ datasets/*.seq  -text
 datasets/*.util -text
 results/**      -text
 iuno-results/** -text
+results-invariant/** -text
