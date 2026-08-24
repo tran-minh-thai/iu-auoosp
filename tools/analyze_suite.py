@@ -3,7 +3,7 @@
 
 Point it at a results tree from the dedicated machine:
 
-    python3 scenarios/analyze_suite.py path/to/iuno-results
+    python3 tools/analyze_suite.py path/to/iuno-results
 
 The order is deliberate. Provenance and failures come first, because a number
 from a run that exited non-zero, or from code nobody can identify, is not a

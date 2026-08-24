@@ -248,10 +248,26 @@ public final class RunMetadata {
             return head == null ? "git-unavailable" : head;
         }
 
+        /** How many changed paths to name before switching to a count. */
+        private static final int NAMED_FILE_LIMIT = 6;
+
         /**
-         * {@code clean}, {@code MODIFIED (n files)}, or a reason. Made visible in
-         * the artifact rather than only checked at a gate, so that a run started
-         * from a dirty tree stays legible after the fact.
+         * {@code clean}, {@code MODIFIED (...)}, or a reason. Made visible in the
+         * artifact rather than only checked at a gate, so that a run started from
+         * a dirty tree stays legible after the fact.
+         *
+         * <p>The changed paths are named, not merely counted. A bare count says
+         * only that something differed from the commit the artifact also records,
+         * which leaves the reader unable to tell an edit to a run script from an
+         * edit to the measured algorithm -- and unable to tell two runs apart when
+         * both say the same number.
+         *
+         * <p>The fingerprint covers the porcelain status and the diff against
+         * HEAD, so two dirty trees that differ produce different values. It does
+         * NOT cover the contents of untracked files: those appear in the status by
+         * name only, so an untracked file edited between two runs leaves the
+         * fingerprint unchanged. Anything that must be reproducible belongs in a
+         * commit, which is what the clean state exists to record.
          */
         static String treeState() {
             Path repository = repositoryRoot();
@@ -265,8 +281,39 @@ public final class RunMetadata {
             if (status.isBlank()) {
                 return "clean";
             }
-            long changed = status.lines().filter(l -> !l.isBlank()).count();
-            return "MODIFIED (" + changed + " files)";
+            java.util.List<String> names = status.lines()
+                    .filter(line -> !line.isBlank())
+                    // Strip the status field by SHAPE, not by a fixed offset. The
+                    // helper that runs git trims the whole output, which removes the
+                    // leading space of the first porcelain line and only that one, so
+                    // a substring(3) here silently ate the first character of exactly
+                    // one path -- and the artifact still looked well formed.
+                    .map(line -> line.replaceFirst("^\\s*\\S{1,2}\\s+", ""))
+                    .sorted()
+                    .toList();
+            String shown = names.size() <= NAMED_FILE_LIMIT
+                    ? String.join(", ", names)
+                    : String.join(", ", names.subList(0, NAMED_FILE_LIMIT))
+                            + ", and " + (names.size() - NAMED_FILE_LIMIT) + " more";
+            String diff = git(repository, "diff", "HEAD");
+            String fingerprint = shortDigest(status + (diff == null ? "" : diff));
+            return "MODIFIED (" + names.size() + " files: " + shown
+                    + "; fingerprint " + fingerprint + ")";
+        }
+
+        /** First sixteen hex characters of the SHA-256 of the given text. */
+        private static String shortDigest(String text) {
+            try {
+                byte[] hash = java.security.MessageDigest.getInstance("SHA-256")
+                        .digest(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                StringBuilder out = new StringBuilder();
+                for (int i = 0; i < 8; i++) {
+                    out.append(String.format("%02x", hash[i]));
+                }
+                return out.toString();
+            } catch (java.security.NoSuchAlgorithmException impossible) {
+                return "digest-unavailable";
+            }
         }
 
         /**

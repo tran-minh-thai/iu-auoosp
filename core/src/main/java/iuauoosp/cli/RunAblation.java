@@ -157,6 +157,26 @@ public final class RunAblation {
                 () -> run(db, reference, referenceCounters), TopKHeap::checksum);
         String referenceChecksum = referenceMeasured.value().checksum();
 
+        // A slow arm changes the JVM state -- compiled code, heap size -- for
+        // every arm measured after it, while the reference is measured once,
+        // before all of them. Order and elapsed time are what make that visible
+        // in the artifact; without them the effect has to be found by comparing
+        // separate runs by hand, which is how it was found the first time.
+        long armPhaseStartNanos = System.nanoTime();
+        int armOrder = 0;
+
+        // A budget expressed as a MULTIPLE of the measured reference, never as an
+        // absolute number of seconds: disabling pattern join legitimately costs
+        // several hundred times the reference on some databases, so any fixed
+        // ceiling either cuts a real measurement or fails to bound a broken one.
+        // The multiplier is written into every row, because a ceiling that is not
+        // in the artifact cannot be checked by whoever reads the table later.
+        double budgetMultiplier = Double.parseDouble(
+                parsed.get("arm-budget-multiplier", "1000"));
+        double armBudgetMillis = budgetMultiplier > 0
+                ? budgetMultiplier * referenceMeasured.meanMillis()
+                : 0;
+
         System.out.println("run_id=" + metadata.runId());
         System.out.printf("%-22s %4s %16s %8s %10s %12s %12s%n",
                 "flag", "dir", "wall ms", "ratio", "separation", "candidates", "selectorCalls");
@@ -167,12 +187,17 @@ public final class RunAblation {
 
         try (ResultWriter out = new ResultWriter(runDir.resolve("raw_results.csv"), metadata)) {
             for (Arm arm : selected) {
+                armOrder++;
+                // Marked before the arm runs, so the column says when this arm
+                // STARTED relative to the reference, not how long it took.
+                long armStartMillis = (System.nanoTime() - armPhaseStartNanos) / 1_000_000L;
                 MinerConfig armConfig = reference.copy();
                 arm.apply().accept(armConfig);
 
                 Counters[] armCounters = new Counters[1];
                 TimingProtocol.Measured<TopKHeap> measured = protocol.measure(
-                        () -> run(db, armConfig, armCounters), TopKHeap::checksum);
+                        () -> run(db, armConfig, armCounters), TopKHeap::checksum,
+                        armBudgetMillis);
 
                 // The defining assertion of the table. A flag that moves the
                 // result is a different method, and no timing comparison between
@@ -195,11 +220,15 @@ public final class RunAblation {
                 // Printed as three values, not a boolean: "below resolution" and
                 // "not separated" call for different conclusions and reading one as
                 // the other is the mistake this column exists to prevent.
-                String verdict = switch (separation) {
+                // An abandoned arm is printed and written as OT, never as one of the
+                // three separation verdicts: its timing is a lower bound, and reading
+                // a lower bound as a measurement is the error the column prevents.
+                String verdict = measured.overTime() ? "OT" : switch (separation) {
                     case SEPARATED -> "SEP";
                     case NOT_SEPARATED -> "not-sep";
                     case BELOW_RESOLUTION -> "below-res";
                 };
+                String separationColumn = measured.overTime() ? "OVER_TIME" : separation.name();
                 System.out.printf("%-22s %4s %16s %7.2fx %10s %12s %12s%n",
                         arm.flag(), arm.direction(), measured.cell(), ratio, verdict,
                         invariant(armCounters[0], "candidates_generated"),
@@ -209,6 +238,12 @@ public final class RunAblation {
                 configuration.put("dataset", datasetName);
                 configuration.put("flag", arm.flag());
                 configuration.put("direction", arm.direction());
+                // Kept next to the string columns on purpose: a row that slips by
+                // one position then puts a number under a name that takes text, or
+                // text under a name that takes a number, instead of a wrong value
+                // that still looks plausible.
+                configuration.put("arm_order", armOrder);
+                configuration.put("arm_elapsed_since_run_start_ms", armStartMillis);
                 configuration.put("k", reference.k);
                 configuration.put("gap_min", constraints.gapMin());
                 configuration.put("gap_max", constraints.gapMax());
@@ -217,12 +252,17 @@ public final class RunAblation {
                 configuration.put("max_pattern_length", reference.maxPatternLength);
                 configuration.put("matching2_min_span", reference.matchingFastPathMinSpan);
                 configuration.put("alphabet_size", db.characteristics().alphabetSize());
+                configuration.put("arm_budget_multiplier", budgetMultiplier);
+                configuration.put("arm_budget_ms", armBudgetMillis);
 
                 Map<String, Object> measuredColumns = new LinkedHashMap<>();
                 measuredColumns.put("result_preserved", true);
                 measuredColumns.put("topk_checksum", armChecksum);
                 measuredColumns.put("wall_ratio_arm_over_reference", ratio);
-                measuredColumns.put("separation", separation.name());
+                measuredColumns.put("separation", separationColumn);
+                // Kept beside the verdict so a row that slipped one position shows a
+                // boolean under a name that takes text, instead of a plausible value.
+                measuredColumns.put("arm_over_time", measured.overTime());
                 // Both kinds of column, on every row. The invariant counters are
                 // the fallback conclusion whenever the timings cannot separate
                 // the arms, and they are recorded whether or not that happens.

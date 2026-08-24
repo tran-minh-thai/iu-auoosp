@@ -141,12 +141,52 @@ public final class TimingProtocol {
      *                 it does is not reportable however plausible its timings
      */
     public <T> Measured<T> measure(Supplier<T> action, Function<T, String> identity) {
+        return measure(action, identity, 0);
+    }
+
+    /**
+     * As {@link #measure(Supplier, Function)}, but abandons the configuration once
+     * it has consumed {@code budgetMillis} of wall time. A budget of zero or less
+     * means no limit.
+     *
+     * <p>The budget is checked after the FIRST warm-up invocation, because that is
+     * where a pathological configuration announces itself: the protocol otherwise
+     * commits to several warm-ups plus several repetitions before anything can
+     * object, so one slow configuration costs many times its own runtime. Cutting
+     * after the first invocation bounds that to roughly one.
+     *
+     * <p>An abandoned configuration is still returned, carrying the timings it did
+     * produce and {@link Measured#overTime()} set, so the caller can record it.
+     * Dropping the row instead would make an unfinished cell look exactly like a
+     * cell nobody asked for.
+     *
+     * <p>What this does NOT do: interrupt an invocation already running. A
+     * configuration that never returns still hangs the run, because stopping
+     * arbitrary computation in mid-flight is not safe and abandoning the thread
+     * would leave it burning CPU underneath every later measurement -- corrupting
+     * exactly the timings the run exists to collect. Bounding that case needs
+     * cooperative cancellation inside the search itself.
+     */
+    public <T> Measured<T> measure(Supplier<T> action, Function<T, String> identity,
+                                   double budgetMillis) {
+        long started = System.nanoTime();
         long lastWarmupNanos = 0;
         T value = null;
+        boolean overTime = false;
         for (int i = 0; i < warmupRuns; i++) {
             long t0 = System.nanoTime();
             value = action.get();
             lastWarmupNanos = System.nanoTime() - t0;
+            if (spent(started) > budgetMillis && budgetMillis > 0) {
+                overTime = true;
+                break;
+            }
+        }
+        if (overTime) {
+            // The warm-up timing is the only measurement there is, and it is a
+            // LOWER bound on what a full repetition would have cost.
+            return new Measured<>(value, new double[] {lastWarmupNanos / 1e6},
+                    warmupRuns, lastWarmupNanos / 1e6, collectGarbageBetweenRepetitions, true);
         }
 
         int repetitions = repetitionsOverride > 0
@@ -154,6 +194,7 @@ public final class TimingProtocol {
                 : repetitionsFor(lastWarmupNanos / 1e9);
 
         double[] millis = new double[repetitions];
+        int completed = 0;
         String reference = null;
         for (int rep = 0; rep < repetitions; rep++) {
             if (collectGarbageBetweenRepetitions) {
@@ -162,6 +203,7 @@ public final class TimingProtocol {
             long t0 = System.nanoTime();
             value = action.get();
             millis[rep] = (System.nanoTime() - t0) / 1e6;
+            completed = rep + 1;
 
             String fingerprint = identity.apply(value);
             if (reference == null) {
@@ -173,9 +215,21 @@ public final class TimingProtocol {
                                 + "deterministic, so its timings measure two different "
                                 + "computations and cannot be reported.");
             }
+            if (spent(started) > budgetMillis && budgetMillis > 0
+                    && completed < repetitions) {
+                overTime = true;
+                break;
+            }
         }
-        return new Measured<>(value, millis, warmupRuns,
-                lastWarmupNanos / 1e6, collectGarbageBetweenRepetitions);
+        double[] kept = completed == repetitions
+                ? millis
+                : java.util.Arrays.copyOf(millis, Math.max(completed, 1));
+        return new Measured<>(value, kept, warmupRuns,
+                lastWarmupNanos / 1e6, collectGarbageBetweenRepetitions, overTime);
+    }
+
+    private static double spent(long startedNanos) {
+        return (System.nanoTime() - startedNanos) / 1e6;
     }
 
     /**
@@ -205,9 +259,17 @@ public final class TimingProtocol {
         private final int warmupRuns;
         private final double lastWarmupMillis;
         private final boolean gcBetweenRepetitions;
+        private final boolean overTime;
 
         private Measured(T value, double[] millis, int warmupRuns,
                          double lastWarmupMillis, boolean gcBetweenRepetitions) {
+            this(value, millis, warmupRuns, lastWarmupMillis, gcBetweenRepetitions, false);
+        }
+
+        private Measured(T value, double[] millis, int warmupRuns,
+                         double lastWarmupMillis, boolean gcBetweenRepetitions,
+                         boolean overTime) {
+            this.overTime = overTime;
             this.value = value;
             this.millisInOrder = millis.clone();
             this.sortedMillis = millis.clone();
@@ -233,6 +295,15 @@ public final class TimingProtocol {
 
         public T value() {
             return value;
+        }
+
+        /**
+         * True when the configuration was abandoned for exceeding its budget. Its
+         * timings are then a LOWER bound, not a measurement, and must never be
+         * compared against a configuration that ran to completion.
+         */
+        public boolean overTime() {
+            return overTime;
         }
 
         public int repetitions() {
