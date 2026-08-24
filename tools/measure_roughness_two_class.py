@@ -79,10 +79,25 @@ def read_items(path):
 
 
 def roughness_windows(values, span=SPAN):
-    """The catalogue's per-window scores, confined to one sequence."""
+    """Per-window scores for one sequence, matching ExactSelectionPolicy.
+
+    Two faults lived here and both are corrected. The loop ran to
+    ``len(values) - span``, dropping the LAST window of every sequence; the Java
+    condition is ``start + width <= length``, which is one window more. On a long
+    track that is a rounding difference, which is exactly why it survived four
+    databases agreeing to four decimals.
+
+    Sequences shorter than the window were skipped outright. The reference
+    narrows the window to ``min(span, length)`` instead and only skips sequences
+    below two positions. Skipping them turned the reported figure for a database
+    of short sequences into a statistic of its longest few percent.
+    """
+    if len(values) < 2:
+        return []
+    width = min(span, len(values))
     scores = []
-    for i in range(len(values) - span):
-        window = values[i:i + span]
+    for i in range(len(values) - width + 1):
+        window = values[i:i + width]
         mean = st.mean(window)
         if mean > 0:
             scores.append(st.pstdev(window) / mean)

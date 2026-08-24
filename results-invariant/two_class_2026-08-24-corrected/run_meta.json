@@ -1,0 +1,11 @@
+{
+  "question": "does local roughness separate databases where the one-off mechanism can act from those where it cannot",
+  "command": "python3 tools/measure_roughness_two_class.py <project-root>",
+  "supersedes": "two_class_2026-08-24",
+  "why": "the earlier run used a tool with two faults: it dropped the last window of every sequence, and it skipped sequences shorter than the window instead of narrowing the window to min(span, length). Both are corrected against ExactSelectionPolicy.localRoughness, which is the function that adjudicates in assess() and therefore the reference.",
+  "verification": "all nine databases now reproduce the manuscript column exactly, checked by scenarios/kiem_cot_go_ghe.py",
+  "tool_sha256": "086bd85f387482ec",
+  "reference_java_sha256": "d6b38f2a700f8a41",
+  "python": "3.14.6",
+  "machine_dependent": false
+}

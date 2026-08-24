@@ -11,6 +11,9 @@ quote a runtime from it, because there is none to quote.
 
 ## What is here
 
+`two_class_2026-08-24-corrected/`
+: The roughness figures. Supersedes the run below, whose tool had two faults.
+
 `two_class_2026-08-24/`
 : Does a cheap data statistic predict whether the exact selector can differ from
   greedy? Roughness, repeated-position rate, near-repeat rate and mean sequence
