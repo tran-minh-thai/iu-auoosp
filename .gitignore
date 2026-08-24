@@ -13,18 +13,12 @@ datasets/*
 !datasets/pull.sh
 !datasets/fetch_upstream.sh
 !datasets/README.md
-!datasets/COV_ivtcov.*
 !datasets/VIRUS1_ivtcov.*
-!datasets/DNA1_gnomad.*
 !datasets/DNA2_gnomad.*
 !datasets/DNA3_gnomad.*
-!datasets/RPL7A_geuv.*
-!datasets/baby.*
-# Measured mRNA-seq quantity over the same genome as COV_ivtcov. The catalogue
-# gives these two the role COV_ivtcov cannot fill: quantity that is rough at the
-# scale where two occurrences contend, rather than smoothed flat.
-!datasets/COV_rna24w.*
-!datasets/COV_rna07w.*
+# The genome databases used to be whitelisted one name at a time here. They are
+# all inside datasets/nettree/, which is whitelisted whole, so the individual
+# entries were duplicates of files already published -- and duplicates drift.
 # Raw coverage tracks and the scripts that turn them into datasets. Kept here
 # rather than outside the repository so the datasets they build can be rebuilt
 # from a clone; manifest.sha256 inside proves the tracks are unchanged.

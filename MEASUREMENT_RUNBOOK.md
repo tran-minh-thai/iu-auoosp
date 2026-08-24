@@ -35,7 +35,7 @@ cd /c/iu-auoosp && git pull && PATH="/c/iu-auoosp/apache-maven-3.9.16/bin:$PATH"
 Confirm the pull actually arrived:
 
 ```bash
-cd /c/iu-auoosp && git log --oneline -1 && ls datasets/COV_rna24w.seq datasets/COV_rna07w.seq
+cd /c/iu-auoosp && git log --oneline -1 && ls datasets/nettree/COV_rna24w.seq datasets/nettree/COV_rna07w.seq
 ```
 
 Both dataset files must be listed. If they are not, stop and report — the pull
