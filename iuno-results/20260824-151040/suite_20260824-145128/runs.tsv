@@ -1,0 +1,4 @@
+experiment	database	exit_code	time
+ablation	COV_rna24w	0	14:53:02
+ablation	COV_rna07w	0	14:53:42
+external-baseline	SDB6	6	14:53:58

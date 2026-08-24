@@ -1,0 +1,4 @@
+experiment	database	exit_code	time
+internal-utility-gate,regime-probe,support-ranking	COV_rna24w	2	14:50:56
+internal-utility-gate,regime-probe,support-ranking	COV_rna07w	2	14:51:08
+external-baseline	SDB6	0	14:51:28
