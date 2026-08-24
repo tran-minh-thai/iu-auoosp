@@ -1,0 +1,32 @@
+Does closing the ladder's off-by-one move any catalogue figure?
+
+The ladder builders under data/coverage/ counted windows to len(values) - span,
+dropping the last window of the track. The reference is
+ExactSelectionPolicy.localRoughness, which runs to start + width <= length.
+Both builders now match it. This run asks what that changed.
+
+database         catalogue   old rule  corrected     vs cat.  positions
+------------------------------------------------------------------------
+COV_rna24w          0.6720   0.671870   0.671901   -0.000099       9692
+COV_rna07w          0.7000   0.699779   0.699740   -0.000260       3225
+DNA1                0.6120   0.611755   0.611728   -0.000272       6000
+DNA2                0.6060   0.605841   0.605813   -0.000187       8000
+DNA3                0.7230   0.723244   0.723265   +0.000265      10000
+VIRUS1              0.5560   0.556300   0.556320   +0.000320       7000
+VIRUS2              0.4750   0.475134   0.475159   +0.000159       9000
+COV                 0.4430   0.443271   0.443277   +0.000277      29903
+VIRUS1_ivtcov       0.0530   0.053319   0.053314   +0.000314       7000
+COV_ivtcov          0.0530   0.052735   0.052746   -0.000254      29903
+VIRUS2_ivtcov       0.0530   0.053230   0.053229   +0.000229       9000
+DNA1_gnomad         0.0002   0.000175   0.000175   -0.000025       6000
+DNA2_gnomad         0.0005   0.000464   0.000464   -0.000036       8000
+DNA3_gnomad         0.0005   0.000453   0.000453   -0.000047      10000
+
+14 databases, 0 move away from the catalogue by 0.0005 or more.
+
+VERDICT: no catalogue figure changes. Every one of these is a single track of
+3225 to 29903 positions, so one missing window shifts the sixth decimal; the
+catalogue records three. The correction matters because the same code, copied
+to short sequences, moved a figure by 0.13 -- not because these numbers were
+wrong. What it buys is one definition instead of two, so nobody later adjusts
+the Java to agree with a ladder that disagreed with it.

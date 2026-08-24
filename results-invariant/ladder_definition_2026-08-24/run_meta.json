@@ -1,0 +1,10 @@
+{
+  "question": "does correcting the ladder builders' window count change any catalogue roughness figure",
+  "command": "see catalogue_recheck.txt header",
+  "reference": "ExactSelectionPolicy.localRoughness",
+  "reference_java_sha256": "d6b38f2a700f8a41",
+  "tool_sha256": "086bd85f387482ec",
+  "files_corrected": "data/coverage/build_ladder.py, data/coverage/build_spyo_ladder.py -- both OUTSIDE this repository, so the correction is not versioned here",
+  "machine_dependent": false,
+  "python": "3.14.6"
+}
