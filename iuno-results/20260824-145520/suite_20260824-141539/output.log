@@ -1,0 +1,12 @@
+run_id=ablation_20260824-211556-085
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -      1650.2±27.0    1.00x          -          153        21224
+patternjoin             off     677296.9±0.0  410,43x         OT          153        21224
+SKIPPED (not measured, not to be read as measured-and-dull): bound=none, bound=candidate1, posdict, raise, incdp, matching2, reachable-extensions, lemmaA=endpoints, feasibility-test, parent-link, index-intersection, bitset-lemmaA, primitive-table
+raw_results=C:\iuoo-bms1\ablation_20260824-211556-085\raw_results.csv
+run_id=external-baseline_20260824-215037-532
+baseline=MAUE-Miner (Java port) (java)  dataset=SDB6  k=20  repetitions=5
+  ours        :     72,0 +/- 9,0 ms
+  MAUE (port) :    112,3 +/- 3,2 ms   result=3/1190
+  separation verdict: SEPARATED
+raw_results=C:\iuoo-bms1\external-baseline_20260824-215037-532\raw_results.csv
