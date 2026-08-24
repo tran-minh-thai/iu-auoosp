@@ -25,6 +25,10 @@ datasets/*
 # scale where two occurrences contend, rather than smoothed flat.
 !datasets/COV_rna24w.*
 !datasets/COV_rna07w.*
+# Raw coverage tracks and the scripts that turn them into datasets. Kept here
+# rather than outside the repository so the datasets they build can be rebuilt
+# from a clone; manifest.sha256 inside proves the tracks are unchanged.
+!datasets/coverage/
 !datasets/COVSEG*.seq
 !datasets/COVSEG*.util
 
