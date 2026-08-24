@@ -61,7 +61,10 @@ __pycache__/
 # moved there on 2026-08-24. Anything left here should be read as "still coupled
 # to the manuscript", not "not worth publishing".
 # Note: `git clean -xdf` in this working copy would delete these.
-scenarios/
+# `scenarios/` is published: after the 2026-08-24 split it holds only what a
+# machine reads -- the registry's dispatch fields and the run scripts. The
+# per-scenario prose and the mapping to the paper's experiment numbers moved to
+# paper/DANH_SO.md, and the tools that parse the draft moved to paper/tools/.
 analysis/
 
 # OS and editor droppings

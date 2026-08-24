@@ -1,0 +1,206 @@
+  SC1:
+    runner: iuauoosp.cli.RunCorrectness
+    question: Does the implementation compute what the paper defines?
+    varies: [selector]
+    datasets: [synthetic_tiny, worked_examples]
+    outputs: [tab_correctness]
+  SC2:
+    runner: iuauoosp.cli.RunProbes
+    question: Do the datasets actually sit where the contribution is observable?
+    varies: [dataset, gap, span]
+    datasets: [foodmart, yoochoose_buys, online_retail, tier_c_all, tier_d_sweep]
+    outputs: [tab_regime_probe, Figure1_SelectionGapDistribution.pdf]
+  SC3:
+    runner: iuauoosp.cli.RunGate
+    question: Does position-dependent quantity change the top-k set?
+    varies: [quantities_forced_to_one, k]
+    datasets: [yoochoose_buys, online_retail, tier_c_all]
+    outputs: [tab_internal_utility_effect, Figure2_JaccardVersusK.pdf]
+    decision_rule: >
+      Jaccard below 0.7 with Kendall tau away from 1 on real-quantity data means
+      continue on the algorithmic track. Near-identical sets mean the emphasis
+      moves to the complexity and bound contributions, reported honestly. Under
+      no outcome are datasets swapped.
+
+  SC4:
+    runner: iuauoosp.cli.RunNonOverlapBaselines
+    varies: [algorithm]
+    algorithms: [IUNO-exact, HANP+IU-greedy, HANP-Miner, HUP-Miner, HAOP-Miner, IUNO-q1]
+    datasets: [tier_c_all, foodmart, yoochoose_buys]
+    outputs: [tab_baseline_nonoverlap, Figure3_RuntimeVersusK.pdf]
+
+  SC5:
+    runner: iuauoosp.cli.RunDegeneracy
+    algorithms: [EHAUSM, TKUS, TKAUS, HAUSP-PG]
+    outputs: [tab_semantic_gap_huspm]
+  SC6:
+    runner: iuauoosp.cli.RunSupportRanking
+    algorithms: [NOSEP, TNOSP]
+    outputs: [tab_support_vs_utility]
+
+  SC7:
+    runner: iuauoosp.cli.RunBoundTightness
+    varies: [bound]
+    bounds: [no-auub-1, no-auub-2, remaining-utility-control, none]
+    outputs: [tab_bound_tightness, tab_pruning_power, Figure4_OverestimationByBound.pdf]
+    decision_rule: >
+      Drop Candidate 2 unless its median over-estimation ratio improves on
+      Candidate 1 by at least 15 to 20 percent.
+
+  SC8:
+    runner: iuauoosp.cli.RunAblation
+    varies: [bound, use_position_dictionary, use_threshold_raising, use_incremental_dp]
+    invariant: result_checksum
+    outputs: [tab_ablation]
+  SC9:
+    runner: iuauoosp.cli.RunMethodComparison
+    varies: [selector, normalization]
+    outputs: [tab_method_comparison, tab_normalization_ab]
+  SC10:
+    runner: iuauoosp.cli.RunParameterSensitivity
+    varies: [k, gap_min, gap_max, span_min, span_max, cv_q, external_utility_skew, tiebreak_rule]
+    outputs:
+      - Figure5_SensitivityK.pdf
+      - Figure6_SensitivityGapSpan.pdf
+      - Figure7_SelectionGapVersusQuantityVariation.pdf
+      - tab_sensitivity_tiebreak
+
+  SC11:
+    runner: iuauoosp.cli.RunScalability
+    varies: [sequence_count, sequence_length, alphabet_size, max_pattern_length]
+    outputs: [Figure8_ScalabilityDatabaseSize.pdf, Figure9_ScalabilitySequenceLength.pdf, tab_scalability_dims]
+  SC12:
+    runner: iuauoosp.cli.RunWorstCase
+    datasets: [tier_d_adversarial]
+    outputs: [tab_worst_case_memory]
+  SC13:
+    runner: iuauoosp.cli.RunPhaseBreakdown
+    outputs: [Figure10_PhaseBreakdown.pdf]
+  # --------------------------------------------------------------------------
+  # SC14-SC37, registered 2026-08-11.
+  #
+  # Before that date the registry stopped at SC13 while the documents cited SC14
+  # through SC37 heavily -- and run_scenario.sh ran the TIMING runner for any name
+  # it did not know, then stamped that name onto the result. A command that looked
+  # right produced a mislabelled artifact, with nothing in the artifact to show it.
+  #
+  # The `runner` field is the ONLY source of truth for dispatch: run_scenario.sh
+  # reads it directly. `runner: none` means the scenario has no Java runner -- the
+  # `where` field says where it lives -- and the script refuses rather than guessing.
+  # --------------------------------------------------------------------------
+
+  SC14:
+    runner: none
+    where: results/haop-comparison/ (probe Python + third_party/HAOP-Miner)
+  SC15:
+    runner: none
+    where: results/maue-comparison/ (Python probe, with their code and quantities)
+  SC16:
+    runner: iuauoosp.cli.RunRankingMargin
+  SC17:
+    runner: iuauoosp.cli.RunAdaptiveSelector
+  SC34:
+    stamps: SC8
+    stamp_note: >
+      WARNING: running SC34 produces a directory named SC8_*, not SC34_*, because
+      RunAblation stamps SC8. That follows from SC34 being a MEASURING ROUND of SC8
+      (see DANH_SO.md). Do not look for an SC34_* directory -- there is none.
+    runner: iuauoosp.cli.RunAblation
+  SC35:
+    runner: iuauoosp.cli.RunThresholdMiss
+    defaults: {pool: 500, thresholds: 10}
+  SC36:
+    runner: none
+    where: paper/withdrawn-runners/RunSelectionPolicy.java (OUTSIDE the code repository)
+  SC37:
+    runner: none
+    where: paper/withdrawn-runners/RunSmoothBound.java (OUTSIDE the code repository)
+    defaults: {pool: 500}
+# ============================================================================
+# NUMBERING CONVENTION -- settled 2026-08-11 after a full audit
+#
+# Diagnosis: one number space was carrying TWO different kinds of thing --
+#   (a) SCENARIO       = one runner plus one question. Only this reaches the paper.
+#   (b) MEASURING ROUND = one round of measurement, usually the same scenario
+#                        measured again under a new rule or on other data.
+# Kind (b) had been given SC numbers of its own, and that is the whole cause of the
+# confusion: four of those directories all hold runs of ONE scenario, and five more
+# all hold runs of ANOTHER. Nine numbers, two runners.
+#
+# THE RULE FROM NOW ON:
+#   * An SC number is given to a SCENARIO only, and is NEVER changed -- it appears
+#     in artifact directory names and in dozens of citations, so renumbering would
+#     destroy the audit trail the project rules exist to protect.
+#   * A MEASURING ROUND is named results/SC<n>-<slug>/ and gets NO new number.
+#   * Numbers already spent on rounds are kept as HISTORICAL ALIASES, declared in
+#     `round_of` below, so older citations still resolve.
+# ============================================================================
+
+  # SC41 and SC42 had classes from 2026-08-13 but were only registered on
+  # 2026-08-14, when giving out SC43 exposed the gap. This is the failure the
+  # numbering rule warns about: every scenario must declare whether it reaches the
+  # paper AT CREATION. The numbers already given stand -- artifacts and citations
+  # carry them.
+  SC41:
+    runner: iuauoosp.cli.RunRankShift
+  SC42:
+    runner: iuauoosp.cli.RunBoundCriterion
+  SC47:
+    runner: tools/audit_complexity_claims.py
+  SC46:
+    runner: iuauoosp.cli.RunRepeatedItemReach
+  SC45:
+    runner: iuauoosp.cli.RunConditionRanking
+  SC44:
+    runner: tools/measure_soundness.py
+  SC43:
+    runner: tools/measure_condition_separation.py
+  SC40:
+    runner: iuauoosp.cli.RunExternalBaseline
+  SC39:
+    runner: iuauoosp.cli.RunRankingInvariance
+  SC38:
+    runner: none
+    where: paper/withdrawn-runners/RunSelectorCost.java (OUTSIDE the code repository)
+# --- Historical aliases: numbers spent on MEASURING ROUNDS, not scenarios ----
+# Kept so older citations still resolve. No further numbers are given this way.
+
+  SC18:
+    round_of: SC17
+    where: results/SC18-carrier-index-intersection/ (holds SC17 runs)
+
+  SC19:
+    round_of: SC8
+    where: no directory of its own -- results sit inside the SC8 ablation runs
+  SC20:
+    round_of: SC8
+    where: no directory of its own -- as SC19
+  SC21:
+    round_of: SC17
+    where: results/SC21-lemma-a-bitset/ (holds SC17 runs)
+
+  SC22:
+    round_of: SC17
+    where: results/SC22-primitive-count-table/ (holds SC17 runs)
+  SC25:
+    round_of: SC8
+    where: results/SC25-threshold-raising-sweep/ (holds SC8 runs)
+
+  SC26:
+    round_of: SC17
+    where: results/SC17-round-final/ -- once named SC26-final, renamed 2026-08-11
+      because it holds only SC17 runs and no document cited SC26.
+
+  SC30:
+    round_of: SC8
+    where: results/SC30-signtest-sweep/ (holds SC8 runs)
+
+  SC32:
+    round_of: SC8
+    where: results/SC32-ablation-5rep/ (holds SC8 runs)
+
+  SC33:
+    round_of: SC8
+    where: results/SC33-one-arm-per-jvm/ (holds SC8 runs)
+
+# SC23, SC24: never used -- no document cites them and no artifact carries them.
