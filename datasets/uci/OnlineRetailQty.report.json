@@ -1,0 +1,39 @@
+{
+  "name": "ONLINE_RETAIL_II_QTY",
+  "source": "<scratch>/uci/online_retail_II.xlsx",
+  "source_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+  "quantity_protocol": "measured (UCI Quantity column, unmodified)",
+  "external_utility_protocol": "measured (UCI Price column, median per StockCode)",
+  "role_assignment": {
+    "sequence": "Customer ID",
+    "order": "InvoiceDate, Invoice, row order",
+    "item": "StockCode",
+    "internal_utility": "Quantity",
+    "external_utility": "Price (median per item)"
+  },
+  "row_counts": {
+    "rows_read": 1067371,
+    "dropped_no_customer": 243007,
+    "dropped_cancellation": 18744,
+    "dropped_quantity_not_positive": 0,
+    "dropped_price_not_positive": 71,
+    "rows_kept": 805549
+  },
+  "sequences": 5767,
+  "positions": 805438,
+  "alphabet": 4631,
+  "quantity_min": 1.0,
+  "quantity_max": 80995.0,
+  "quantity_median": 5.0,
+  "quantity_mean": 13.27559911501568,
+  "quantity_cv_global": 10.816926744769459,
+  "quantity_max_over_median": 16199.0,
+  "items_with_ge2_occurrences": 4509,
+  "items_with_varying_quantity": 4442,
+  "fraction_items_varying": 0.9851408294522067,
+  "price_spread_median": 0.3333333333333333,
+  "price_spread_p90": 1.656,
+  "price_spread_max": 6638.448484848485,
+  "seq_sha256": "ff5ae79c6f3726b774de1e665c23f454a0ba235e777f91a9ee329a3936596137",
+  "eui_sha256": "4444fd001352ecfd7a45b8d768a350b7c697832127558ffe44bf1373a989ec1f"
+}

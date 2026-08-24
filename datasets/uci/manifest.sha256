@@ -1,0 +1,4 @@
+# Data files only. The manifest exists to say whether the data changed.
+260c14321746f66b1ee852df205f1107970a999d7c6907a0998b46cfe473c281  OnlineRetailQty.report.json
+ff5ae79c6f3726b774de1e665c23f454a0ba235e777f91a9ee329a3936596137  OnlineRetailQty.seq
+4444fd001352ecfd7a45b8d768a350b7c697832127558ffe44bf1373a989ec1f  OnlineRetailQty.util

@@ -1,0 +1,15 @@
+{
+  "source": "<home>/My Drive/Researching/Project_HUSPM/ETK-HSPM/datasets/OnlineRetail_II_all.txt",
+  "source_sha256": "f2f4e6da191d10e857f89490d60632d43b2edefe64faf4de5dac27f9affc7f36",
+  "sequences": 4383,
+  "positions": 534979,
+  "distinct_items": 41431,
+  "itemsets": 23489,
+  "multi_item_itemsets": 23489,
+  "multi_item_ratio": 1.0,
+  "tie_break": "utility-desc",
+  "items_with_exact_split": 37096,
+  "exact_split_ratio": 0.8953682025536434,
+  "sequence_file": "<scratch>/or-utility-desc/OnlineRetail_II_all.seq",
+  "utility_file": "<scratch>/or-utility-desc/OnlineRetail_II_all.util"
+}

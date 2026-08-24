@@ -1,0 +1,15 @@
+{
+  "source": "<home>/My Drive/Researching/Project_HUSPM/ETK-HSPM/datasets/Yoochoose.txt",
+  "source_sha256": "4ff6681dbbecc0077aa218ecc75d7b1af4d76cf9681a23ec2606ecd640211cf7",
+  "sequences": 234300,
+  "positions": 527903,
+  "distinct_items": 16004,
+  "itemsets": 266790,
+  "multi_item_itemsets": 123278,
+  "multi_item_ratio": 0.4620787885602909,
+  "tie_break": "utility-desc",
+  "items_with_exact_split": 12529,
+  "exact_split_ratio": 0.7828667833041739,
+  "sequence_file": "data/tierB/utility-desc/Yoochoose.seq",
+  "utility_file": "data/tierB/utility-desc/Yoochoose.util"
+}

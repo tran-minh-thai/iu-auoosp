@@ -35,6 +35,8 @@ datasets/*
 !datasets/nettree/
 !datasets/maue/
 !datasets/tierD/
+!datasets/tierB/
+!datasets/uci/
 !datasets/COVSEG*.seq
 !datasets/COVSEG*.util
 
