@@ -8,6 +8,21 @@ saying which version a run used.
 The runbook lives in the repository for the same reason the code does. Sessions
 already completed are not repeated here; the run log records them.
 
+## One command runs all of it
+
+```bash
+cd /c/iu-auoosp && git pull && bash run_pending_sessions.sh
+```
+
+That script does the pull, the build, all five sessions in order, the column
+check after the first one, the idle check and the publish. It runs them one after
+another rather than at once, logs everything to `run-pending-<timestamp>.log`
+beside itself, and stops at the first failure instead of carrying on into hours
+of work whose output would be unusable.
+
+The steps below are what it does, written out. Follow them by hand only when a
+session has to be repeated on its own.
+
 ## The rule that matters most: one session at a time
 
 Two commands once overlapped for their whole duration. The second run's
