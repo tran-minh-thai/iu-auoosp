@@ -20,6 +20,11 @@ datasets/*
 !datasets/DNA3_gnomad.*
 !datasets/RPL7A_geuv.*
 !datasets/baby.*
+# Measured mRNA-seq quantity over the same genome as COV_ivtcov. The catalogue
+# gives these two the role COV_ivtcov cannot fill: quantity that is rough at the
+# scale where two occurrences contend, rather than smoothed flat.
+!datasets/COV_rna24w.*
+!datasets/COV_rna07w.*
 !datasets/COVSEG*.seq
 !datasets/COVSEG*.util
 

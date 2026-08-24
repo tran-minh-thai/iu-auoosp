@@ -1,0 +1,12 @@
+{
+  "protocol": "measured",
+  "source": "UCSC wuhCor1 track mRNA-seq_7hr_1, longest zero-free window",
+  "window_on_NC_045512.2": [
+    26584,
+    29809
+  ],
+  "positions": 3225,
+  "quantity_cv": 1.4352576491029787,
+  "lag1_autocorrelation": 0.43127785567417154,
+  "external_utility": "copied unchanged from COV.util"
+}
