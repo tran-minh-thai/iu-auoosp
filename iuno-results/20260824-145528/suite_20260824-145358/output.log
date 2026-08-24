@@ -1,0 +1,18 @@
+run_id=ablation_20260824-215418-253
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -        561.1±0.3    1.00x          -          331          331
+patternjoin             off       2903.3±4.0    5,17x        SEP          331          331
+SKIPPED (not measured, not to be read as measured-and-dull): bound=none, bound=candidate1, posdict, raise, incdp, matching2, reachable-extensions, lemmaA=endpoints, feasibility-test, parent-link, index-intersection, bitset-lemmaA, primitive-table
+raw_results=C:\iuoo-rna\ablation_20260824-215418-253\raw_results.csv
+run_id=ablation_20260824-215453-171
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -       199.7±25.4    1.00x          -          309          309
+patternjoin             off        551.5±6.4    2,76x        SEP          309          309
+SKIPPED (not measured, not to be read as measured-and-dull): bound=none, bound=candidate1, posdict, raise, incdp, matching2, reachable-extensions, lemmaA=endpoints, feasibility-test, parent-link, index-intersection, bitset-lemmaA, primitive-table
+raw_results=C:\iuoo-rna\ablation_20260824-215453-171\raw_results.csv
+run_id=external-baseline_20260824-215514-668
+baseline=MAUE-Miner (Java port) (java)  dataset=SDB6  k=20  repetitions=5
+  ours        :     88,8 +/- 27,1 ms
+  MAUE (port) :    111,5 +/- 7,5 ms   result=3/1190
+  separation verdict: NOT_SEPARATED
+raw_results=C:\iuoo-rna\external-baseline_20260824-215514-668\raw_results.csv

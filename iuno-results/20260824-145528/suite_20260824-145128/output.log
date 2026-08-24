@@ -1,0 +1,40 @@
+run_id=ablation_20260824-215147-592
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -       564.4±13.5    1.00x          -          331          331
+bound=none              off       537.0±20.6    0,95x  below-res          331          331
+bound=candidate1       down       521.1±10.6    0,92x  below-res          331          331
+posdict                 off        547.4±8.3    0,97x  below-res          331          331
+raise                   off        517.1±5.3    0,92x  below-res          331          331
+incdp                   off       535.2±18.2    0,95x  below-res          336          336
+matching2                on      2182.3±14.7    3,87x        SEP          331          331
+reachable-extensions    off        509.9±7.3    0,90x  below-res          331          331
+lemmaA=endpoints       weaker        524.6±9.0    0,93x  below-res          331          331
+feasibility-test         on        529.5±7.8    0,94x  below-res          331          331
+parent-link              on       538.5±11.7    0,95x  below-res          331          331
+index-intersection      off       540.5±12.3    0,96x  below-res          331          331
+bitset-lemmaA           off       624.8±14.5    1,11x  below-res          331          331
+primitive-table         off        533.8±6.9    0,95x  below-res          331          331
+SKIPPED (not measured, not to be read as measured-and-dull): patternjoin
+raw_results=C:\iuoo-rna\ablation_20260824-215147-592\raw_results.csv
+run_id=ablation_20260824-215318-880
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -       199.3±16.6    1.00x          -          309          309
+bound=none              off       186.7±13.0    0,94x  below-res          309          309
+bound=candidate1       down       182.6±27.6    0,92x  below-res          309          309
+posdict                 off        173.7±5.5    0,87x        SEP          309          309
+raise                   off       177.2±13.8    0,89x        SEP          309          309
+incdp                   off       185.2±16.4    0,93x  below-res          336          336
+matching2                on       421.3±35.0    2,11x        SEP          309          309
+reachable-extensions    off        169.8±9.7    0,85x        SEP          309          309
+lemmaA=endpoints       weaker        169.0±5.5    0,85x        SEP          310          310
+feasibility-test         on        171.3±7.2    0,86x        SEP          309          309
+parent-link              on       172.2±10.0    0,86x        SEP          309          309
+index-intersection      off       177.7±10.0    0,89x        SEP          309          309
+bitset-lemmaA           off       204.4±10.3    1,03x  below-res          309          309
+primitive-table         off       176.1±11.5    0,88x        SEP          309          309
+SKIPPED (not measured, not to be read as measured-and-dull): patternjoin
+raw_results=C:\iuoo-rna\ablation_20260824-215318-880\raw_results.csv
+This run already exists: /c/iuoo-rna/external-baseline_20260824-215124-546
+  run_key: ea286a35b6bb016c
+  command: external-baseline SDB6 --repetitions 5 --baseline maue-java --maue-sequences /c/iu-aunosp/datasets/upstream/maue/SDB6.txt --maue-utilities /c/iu-aunosp/datasets/upstream/maue/SDB6_NoExt.txt --min-eau 1500 --max-time-seconds 10800
+Set IUOO_FORCE=1 to run it again.
