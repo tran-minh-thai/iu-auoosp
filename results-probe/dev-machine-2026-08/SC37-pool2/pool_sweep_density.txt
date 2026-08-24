@@ -1,0 +1,32 @@
+### DNA3_gnomad pool=20
+  HỆ QUẢ 2: tỉ lệ chặn beta = 138/19165 = 0.0072
+  ĐỊNH LÝ 13: |B|=138 <= Z=3134 ?  vi phạm=0   cận beta <= 0.1635 (thực 0.0072)
+  ĐỊNH LÝ 14: Z=3134 <= Ẑ=7025 ?  vi phạm=0   (A1 riêng=23832, A3 riêng=9171)
+### DNA3_gnomad pool=40
+  HỆ QUẢ 2: tỉ lệ chặn beta = 359/32254 = 0.0111
+  ĐỊNH LÝ 13: |B|=359 <= Z=5070 ?  vi phạm=0   cận beta <= 0.1572 (thực 0.0111)
+  ĐỊNH LÝ 14: Z=5070 <= Ẑ=12850 ?  vi phạm=0   (A1 riêng=41698, A3 riêng=16412)
+### DNA3_gnomad pool=100
+  HỆ QUẢ 2: tỉ lệ chặn beta = 579/60132 = 0.0096
+  ĐỊNH LÝ 13: |B|=579 <= Z=7695 ?  vi phạm=0   cận beta <= 0.1280 (thực 0.0096)
+  ĐỊNH LÝ 14: Z=7695 <= Ẑ=24115 ?  vi phạm=0   (A1 riêng=81781, A3 riêng=31309)
+### DNA3_gnomad pool=500
+  HỆ QUẢ 2: tỉ lệ chặn beta = 1131/128936 = 0.0088
+  ĐỊNH LÝ 13: |B|=1131 <= Z=12138 ?  vi phạm=0   cận beta <= 0.0941 (thực 0.0088)
+  ĐỊNH LÝ 14: Z=12138 <= Ẑ=47410 ?  vi phạm=0   (A1 riêng=179308, A3 riêng=63797)
+### DNA2 pool=20
+  HỆ QUẢ 2: tỉ lệ chặn beta = 32/15274 = 0.0021
+  ĐỊNH LÝ 13: |B|=32 <= Z=2438 ?  vi phạm=0   cận beta <= 0.1596 (thực 0.0021)
+  ĐỊNH LÝ 14: Z=2438 <= Ẑ=5613 ?  vi phạm=0   (A1 riêng=19120, A3 riêng=7424)
+### DNA2 pool=40
+  HỆ QUẢ 2: tỉ lệ chặn beta = 108/24702 = 0.0044
+  ĐỊNH LÝ 13: |B|=108 <= Z=3618 ?  vi phạm=0   cận beta <= 0.1465 (thực 0.0044)
+  ĐỊNH LÝ 14: Z=3618 <= Ẑ=9501 ?  vi phạm=0   (A1 riêng=31959, A3 riêng=12247)
+### DNA2 pool=100
+  HỆ QUẢ 2: tỉ lệ chặn beta = 280/45688 = 0.0061
+  ĐỊNH LÝ 13: |B|=280 <= Z=5748 ?  vi phạm=0   cận beta <= 0.1258 (thực 0.0061)
+  ĐỊNH LÝ 14: Z=5748 <= Ẑ=18879 ?  vi phạm=0   (A1 riêng=63012, A3 riêng=24293)
+### DNA2 pool=500
+  HỆ QUẢ 2: tỉ lệ chặn beta = 524/104295 = 0.0050
+  ĐỊNH LÝ 13: |B|=524 <= Z=9756 ?  vi phạm=0   cận beta <= 0.0935 (thực 0.0050)
+  ĐỊNH LÝ 14: Z=9756 <= Ẑ=37988 ?  vi phạm=0   (A1 riêng=144489, A3 riêng=51093)

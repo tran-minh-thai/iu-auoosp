@@ -72,6 +72,10 @@ SOURCE_EXTENSIONS = {".java", ".py", ".sh", ".xml", ".md", ".txt"}
 # A directory holding any of these is a directory some run wrote into.
 RUN_MARKERS = ("run_meta.json", "runs.tsv", "environment.md")
 
+# Placed at the root of a directory that holds measurement artifacts. Everything
+# beneath it is data, not source, and is not read for language.
+ARTIFACT_TREE_MARKER = ".artifact-tree"
+
 DIACRITICS = re.compile(
     "[àáâãèéêìíòóôõùúýăđĩũơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ"
     "ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝĂĐĨŨƠƯẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼẾỀỂỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪỬỮỰỲỴỶỸ]"
@@ -205,11 +209,25 @@ def files_in_scope(tree: Tree) -> list[str]:
     marker_directories = {
         str(Path(p).parent) for p in paths if Path(p).name in RUN_MARKERS
     }
+    # A run marker names the directory that one run wrote. An artifact TREE is
+    # wider than that: it holds a README describing the tree, and sometimes an
+    # archive directory with no run inside it at all, both of which sit ABOVE the
+    # run directories and were therefore still being scanned as source.
+    #
+    # The boundary is declared by a file at the root of the tree rather than
+    # inferred, because inferring it from "some descendant holds a run" makes the
+    # repository root itself qualify, and the check would then exclude everything.
+    # A declared marker also cannot creep: adding a tree means adding the file to
+    # it, which is visible in a diff.
+    tree_roots = tuple(
+        str(Path(p).parent) + "/" for p in paths if Path(p).name == ARTIFACT_TREE_MARKER
+    )
     return [
         p
         for p in paths
         if Path(p).suffix in SOURCE_EXTENSIONS
         and not written_by_a_run(p, marker_directories)
+        and not p.startswith(tree_roots)
         and p != self_relative
     ]
 

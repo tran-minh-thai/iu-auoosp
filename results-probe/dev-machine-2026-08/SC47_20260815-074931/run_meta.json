@@ -1,0 +1,13 @@
+{
+  "run_id": "SC47_20260815-074931",
+  "scenario": "SC47",
+  "title": "Audit of the complexity claims about the three conditions",
+  "measurement_class": "proposition check; machine-invariant, no timing",
+  "tool": "<home>/My Drive/Researching/Project_HUSPM/Project_IU-AUNOSP/scenarios/audit_complexity_claims.py",
+  "tool_sha256": "8e40b3792acd6346",
+  "python_version": "3.14.6",
+  "cmdline": "scenarios/audit_complexity_claims.py --inject-fault",
+  "seed": 20260814,
+  "fault_injected": true,
+  "started_at": "2026-08-15T07:49:31.168221+00:00"
+}

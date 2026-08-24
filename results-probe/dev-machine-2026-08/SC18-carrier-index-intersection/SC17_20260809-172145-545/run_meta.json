@@ -1,0 +1,19 @@
+{
+  "run_id": "SC17_20260809-172145-545",
+  "scenario": "SC17",
+  "java_vendor": "Oracle Corporation",
+  "java_version": "26.0.1",
+  "jvm_args": "-Xmx8g",
+  "os_name": "Mac OS X",
+  "os_version": "26.6",
+  "os_arch": "aarch64",
+  "available_processors": 10,
+  "max_heap_bytes": 8589934592,
+  "gc_collectors": "G1 Young Generation, G1 Concurrent GC, G1 Old Generation",
+  "jit_tiered_compilation": "true",
+  "started_at": "2026-08-09T17:21:45.555424+07:00[Asia/Ho_Chi_Minh]",
+  "git_commit": "unknown",
+  "dataset": "baby",
+  "sequence_file": "<home>/My Drive/Researching/Project_HUSPM/Project_IU-AUNOSP/data/nettree/baby.seq",
+  "comparison": "adaptive selector versus window DP; both exact, so the top-k set must be identical and only the time may differ"
+}

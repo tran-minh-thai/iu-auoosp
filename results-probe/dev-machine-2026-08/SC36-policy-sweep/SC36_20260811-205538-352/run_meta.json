@@ -1,0 +1,23 @@
+{
+  "run_id": "SC36_20260811-205538-352",
+  "scenario": "SC36",
+  "java_vendor": "Oracle Corporation",
+  "java_version": "26.0.1",
+  "jvm_args": "-Xmx8g -Xms8g -XX:+UseG1GC -Diuno.run_key=5ff1112f7c1e252a -Diuno.dataset_sha256=22c869c98169bfc2 -Diuno.code_sha256=2f543b12e9b7ffcc -Diuno.cmdline=SC36_SDB8",
+  "os_name": "Mac OS X",
+  "os_version": "26.6.1",
+  "os_arch": "aarch64",
+  "available_processors": 10,
+  "max_heap_bytes": 8589934592,
+  "gc_collectors": "G1 Young Generation, G1 Concurrent GC, G1 Old Generation",
+  "jit_tiered_compilation": "true",
+  "started_at": "2026-08-11T20:55:38.362052+07:00[Asia/Ho_Chi_Minh]",
+  "git_commit": "unknown",
+  "cmdline": "SC36_SDB8",
+  "dataset_sha256": "22c869c98169bfc2",
+  "code_sha256": "2f543b12e9b7ffcc",
+  "run_key": "5ff1112f7c1e252a",
+  "dataset": "SDB8",
+  "sequence_file": "<home>/My Drive/Researching/Project_HUSPM/Project_IU-AUNOSP/data/maue/SDB8.seq",
+  "measures": "data properties and policy verdict; no timing, machine-invariant"
+}

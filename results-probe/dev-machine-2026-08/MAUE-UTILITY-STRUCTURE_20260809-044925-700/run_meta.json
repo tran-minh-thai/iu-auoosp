@@ -1,0 +1,26 @@
+{
+  "run_id": "MAUE-UTILITY-STRUCTURE_20260809-044925-700",
+  "scenario": "MAUE-UTILITY-STRUCTURE",
+  "measures": "distinct utility values per (sequence, event type) in MAUE-Miner's own data; machine-invariant",
+  "why": "Đ20 — their worked examples hold utility constant per event type within a sequence, the degenerate case; their experimental data does not. This is the second half of that contrast.",
+  "source": "MAUE-Miner DataSets, wuc567/Pattern-Mining, downloaded 2026-08-09",
+  "source_sha256": {
+    "SDB2.txt": "57c78399ad7b4a8dcffa80011c0d13c8f081bd0b3ebec7aded550929844560f9",
+    "SDB2_NoExt.txt": "b0c3087ff9f672131422a574078623831539949af16db9ce804d12a6fbd8dcd2",
+    "SDB3.txt": "c86da0472956a5d55be20e7bf395094fccdbabc34e008238594dbca24f9060ae",
+    "SDB3_NoExt.txt": "e6cf067ea588086d77e18f4b580d1a96cf34084047d12537652dd9798aec0f93",
+    "SDB4.txt": "cb7cd3418dc00ae895f939f24c30c3dee365ae4320df63febc9b604ea8affe94",
+    "SDB4_NoExt.txt": "62f5999c6fe69bc7de4312e8ee2002be67fdb21ee27d2d77d7cb275e5526694c",
+    "SDB5.txt": "5032d756fa832d6f316eedad204a55459401b45ce12de878977d43d7b2a5fbaf",
+    "SDB5_NoExt.txt": "6fa662cd748fbbea3618efb6120cc8c6f9dc7101d510bb68fffc8e52a553abd1",
+    "SDB6.txt": "e681a17a116ab4c9d02175f7617f41ae9e23152c458e65f9eeaca7283db343c9",
+    "SDB6_NoExt.txt": "a911a2ee098c0e7379e8d81f784e16c47856f252772f9db803dfac55314e7146",
+    "SDB7.txt": "cd71b218d1aabce66b8d069ed8fc112ff69c7e5346ea8199bdb4411cd31c6f8e",
+    "SDB7_NoExt.txt": "ee8be149cf6e1af1b6aa427df996019a72b4a536e076ec210a18f30960bdafd1",
+    "SDB8.txt": "2cebf6093b148f7780ba1a5a8ea92ad1aadeaab7b1dc6c7e515f2e1c9a15aa20",
+    "SDB8_NoExt.txt": "039e580d0775ae42babc0e7aefa5d40419d368ff1ddcaecb960689c1d49e20f6"
+  },
+  "python_version": "3.14.6",
+  "os_name": "Darwin",
+  "started_at": "2026-08-09T04:49:25.701357+00:00"
+}

@@ -1,0 +1,14 @@
+{
+  "a_compared": 1319,
+  "a_mismatch": 0,
+  "b_compared": 1319,
+  "b_mismatch": 0,
+  "b_compared_with_gap": 1072,
+  "b_mismatch_with_gap": 0,
+  "b_compared_repeated_item": 811,
+  "b_mismatch_repeated_item": 0,
+  "instances_generated": 4000,
+  "instances_with_two_or_more_occurrences": 1319,
+  "max_occurrences_seen": 12,
+  "examples": []
+}

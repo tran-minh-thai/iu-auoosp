@@ -1,0 +1,2 @@
+run_id,scenario,dataset,k,pool_factor,pool_size_returned,gap_min,gap_max,span_min,span_max,max_pattern_length,alphabet_size,quantity_cv,sequence_count,jaccard_topk,intersection_size,baseline_score_at_k,baseline_score_after_k,relative_margin_at_k,crowding_at_k_1pct,crowding_at_k_5pct,top_k_spread,machine_invariant
+SC16_20260809-163824-010_a41431_cvb0p0_z1p0,SC16,a41431_cvb0p0_z1p0,50,4,200,0,2,2,8,4,36398,0.34975269580641705,13250,1.0,50,417618.6666666667,417560.0,1.4047903350429596E-4,3,9,18.412237320170874,true

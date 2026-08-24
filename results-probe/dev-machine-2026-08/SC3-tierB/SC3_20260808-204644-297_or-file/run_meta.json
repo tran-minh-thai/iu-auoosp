@@ -1,0 +1,23 @@
+{
+  "run_id": "SC3_20260808-204644-297_or-file",
+  "scenario": "SC3",
+  "java_vendor": "Oracle Corporation",
+  "java_version": "26.0.1",
+  "jvm_args": "-Xmx6g",
+  "os_name": "Mac OS X",
+  "os_version": "26.6",
+  "os_arch": "aarch64",
+  "available_processors": 10,
+  "max_heap_bytes": 6442450944,
+  "gc_collectors": "G1 Young Generation, G1 Concurrent GC, G1 Old Generation",
+  "jit_tiered_compilation": "true",
+  "started_at": "2026-08-08T20:46:44.307437+07:00[Asia/Ho_Chi_Minh]",
+  "git_commit": "unknown",
+  "comparison": "model: with quantities versus quantities forced to one",
+  "dataset": "OnlineRetail",
+  "sequence_file": "<home>/My Drive/Researching/Project_HUSPM/Project_IU-AUNOSP/data/tierB/file/OnlineRetail.seq",
+  "utility_file": "<home>/My Drive/Researching/Project_HUSPM/Project_IU-AUNOSP/data/tierB/file/OnlineRetail.util",
+  "quantities_are_real": true,
+  "warmup_runs": 3,
+  "repetitions_override": 0
+}

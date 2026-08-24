@@ -1,0 +1,18 @@
+### DNA3_gnomad gmax=0  (Định lý 12 dự đoán c(g) <= 1)
+  ĐỊNH LÝ 11: c(g) lớn nhất đo được=1  (cận min(m, (2W-1)/m) <= 3)
+  HỆ QUẢ 2: tỉ lệ chặn beta = 0/16980 = 0.0000
+### COV gmax=0  (Định lý 12 dự đoán c(g) <= 1)
+  ĐỊNH LÝ 11: c(g) lớn nhất đo được=1  (cận min(m, (2W-1)/m) <= 3)
+  HỆ QUẢ 2: tỉ lệ chặn beta = 0/51899 = 0.0000
+### DNA3_gnomad gmax=1  (Định lý 12 dự đoán c(g) <= 2)
+  ĐỊNH LÝ 11: c(g) lớn nhất đo được=2  (cận min(m, (2W-1)/m) <= 3)
+  HỆ QUẢ 2: tỉ lệ chặn beta = 90/31991 = 0.0028
+### COV gmax=1  (Định lý 12 dự đoán c(g) <= 2)
+  ĐỊNH LÝ 11: c(g) lớn nhất đo được=2  (cận min(m, (2W-1)/m) <= 3)
+  HỆ QUẢ 2: tỉ lệ chặn beta = 145/98097 = 0.0015
+### DNA3_gnomad gmax=2  (Định lý 12 dự đoán c(g) <= 3)
+  ĐỊNH LÝ 11: c(g) lớn nhất đo được=2  (cận min(m, (2W-1)/m) <= 3)
+  HỆ QUẢ 2: tỉ lệ chặn beta = 472/41739 = 0.0113
+### COV gmax=2  (Định lý 12 dự đoán c(g) <= 3)
+  ĐỊNH LÝ 11: c(g) lớn nhất đo được=2  (cận min(m, (2W-1)/m) <= 3)
+  HỆ QUẢ 2: tỉ lệ chặn beta = 553/131507 = 0.0042

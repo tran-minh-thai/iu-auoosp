@@ -1,0 +1,23 @@
+{
+  "run_id": "SC4_20260807-201250-263_narrow",
+  "scenario": "SC4",
+  "java_vendor": "Oracle Corporation",
+  "java_version": "26.0.1",
+  "jvm_args": "",
+  "os_name": "Mac OS X",
+  "os_version": "26.6",
+  "os_arch": "aarch64",
+  "available_processors": 10,
+  "max_heap_bytes": 8589934592,
+  "gc_collectors": "G1 Young Generation, G1 Concurrent GC, G1 Old Generation",
+  "jit_tiered_compilation": "true",
+  "started_at": "2026-08-07T20:12:50.272070+07:00[Asia/Ho_Chi_Minh]",
+  "git_commit": "unknown",
+  "comparison": "selection rule: exact versus GREEDY_EARLIEST_FINISH",
+  "dataset": "DNA1",
+  "sequence_file": "<home>/My Drive/Researching/Project_HUSPM/Project_IU-AUNOSP/data/nettree/DNA1.seq",
+  "utility_file": "<home>/My Drive/Researching/Project_HUSPM/Project_IU-AUNOSP/data/nettree/DNA1.util",
+  "quantities_are_real": false,
+  "warmup_runs": 3,
+  "repetitions_override": 0
+}

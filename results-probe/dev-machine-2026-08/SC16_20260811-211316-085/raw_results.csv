@@ -1,0 +1,3 @@
+run_id,scenario,dataset,k,pool_factor,pool_size_returned,gap_min,gap_max,span_min,span_max,max_pattern_length,sequence_count,quantity_cv,alphabet_size,jaccard_topk,intersection_size,baseline_score_at_k,baseline_score_after_k,relative_margin_at_k,crowding_at_k_1pct,crowding_at_k_5pct,top_k_spread,machine_invariant
+SC16_20260811-211316-085,SC16,baby,20,4,80,0,2,2,8,3,359,0.504981119042009,6,1.0,20,6040.0,5856.0,0.030463576158940398,1,5,2.433774834437086,true
+SC16_20260811-211316-085,SC16,baby,50,4,200,0,2,2,8,3,359,0.504981119042009,6,0.8518518518518519,46,3304.0,3226.6666666666665,0.023405972558514978,1,6,4.4491525423728815,true

@@ -1,0 +1,12 @@
+{
+  "run_id": "DANHMUC_20260813-033644",
+  "scenario": "DANH_MUC_DU_LIEU",
+  "measurement_class": "do tinh chat du lieu",
+  "validity": "giu nguyen hieu luc — khong phu thuoc may hay ngon ngu",
+  "tool": "<home>/My Drive/Researching/Project_HUSPM/Project_IU-AUNOSP/scenarios/do_danh_muc_du_lieu.py",
+  "tool_sha256": "1051f6205a51b737",
+  "python_version": "3.14.6",
+  "cmdline": "scenarios/do_danh_muc_du_lieu.py data/nettree/COV_rna07 data/nettree/COV_rna24 data/nettree/COV_ivtcov data/nettree/RPL7A_geuv",
+  "started_at": "2026-08-13T03:36:44.515284+00:00",
+  "datasets_measured": 4
+}

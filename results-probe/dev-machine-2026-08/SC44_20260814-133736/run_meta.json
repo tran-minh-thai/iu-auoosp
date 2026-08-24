@@ -1,0 +1,13 @@
+{
+  "run_id": "SC44_20260814-133736",
+  "scenario": "SC44",
+  "title": "Soundness of the measure under each compatibility condition",
+  "measurement_class": "data property and proposition check; machine-invariant",
+  "validity": "no timing measured; keeps validity outside an independent run",
+  "tool": "<home>/My Drive/Researching/Project_HUSPM/Project_IU-AUNOSP/scenarios/measure_soundness.py",
+  "tool_sha256": "4baac3dbca5bf2c2",
+  "python_version": "3.14.6",
+  "cmdline": "scenarios/measure_soundness.py",
+  "fault_injected": false,
+  "started_at": "2026-08-14T13:37:36.016332+00:00"
+}

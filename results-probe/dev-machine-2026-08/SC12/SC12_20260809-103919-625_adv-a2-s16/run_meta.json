@@ -1,0 +1,21 @@
+{
+  "run_id": "SC12_20260809-103919-625_adv-a2-s16",
+  "scenario": "SC12",
+  "java_vendor": "Oracle Corporation",
+  "java_version": "26.0.1",
+  "jvm_args": "-Xmx6g",
+  "os_name": "Mac OS X",
+  "os_version": "26.6",
+  "os_arch": "aarch64",
+  "available_processors": 10,
+  "max_heap_bytes": 6442450944,
+  "gc_collectors": "G1 Young Generation, G1 Concurrent GC, G1 Old Generation",
+  "jit_tiered_compilation": "true",
+  "started_at": "2026-08-09T10:39:19.637081+07:00[Asia/Ho_Chi_Minh]",
+  "git_commit": "unknown",
+  "dataset": "adv-a2",
+  "sequence_file": "<scratch>/sc12data/adv-a2.seq",
+  "utility_file": "<scratch>/sc12data/adv-a2.util",
+  "warmup_runs": 1,
+  "repetitions_override": 3
+}

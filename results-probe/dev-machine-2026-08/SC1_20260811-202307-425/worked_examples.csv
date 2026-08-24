@@ -1,0 +1,3 @@
+run_id,scenario,claim_name,instance,claim,workload,size,expected_primary,observed_primary,expected_secondary,observed_secondary,claim_holds,machine_invariant
+SC1_20260811-202307-425,SC1,worked-example-S2,"A B B, q=(1,1,9), pattern AB, gap[0,1] span[2,3]","chính xác 10, greedy 2 — cực đại lực lượng KHÔNG phân biệt được hai lựa chọn",worked-example,2,10.0,10.0,2.0,2.0,true,true
+SC1_20260811-202307-425,SC1,retracted-example-S3,"A B A B, 2000 bộ quantity ngẫu nhiên, pattern AB, gap[0,2] span[2,4]",greedy tối ưu với MỌI quantity (cộng tính) — nên S3 của bản trước không tồn tại,worked-example,2000,0.0,0.0,0.0,0.0,true,true

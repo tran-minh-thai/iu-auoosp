@@ -1,0 +1,7 @@
+run_id,scenario,setting,pattern_length,alphabet,gap_min,gap_max,span_min,span_max,oracle_limit,workload,instances,occurrences_per_instance,window_dp_disagreements,window_dp_certificate_failures,endpoint_dp_below_optimum,endpoint_dp_above_optimum,greedy_below_optimum,greedy_above_optimum,endpoint_dp_mean_ratio,greedy_mean_ratio,machine_invariant
+SC1_20260811-202000-638,SC1,m2-g02-s28,2,2,0,2,2,8,20,synthetic-random,191,5.994764397905759,191,191,39,0,90,0,0.944503720103957,0.916753653489643,true
+SC1_20260811-202000-638,SC1,m2-g01-s23,2,2,0,1,2,3,20,synthetic-random,193,4.316062176165803,193,193,41,0,69,0,0.9485083226972275,0.9406486273739872,true
+SC1_20260811-202000-638,SC1,m3-g02-s38,3,2,0,2,3,8,20,synthetic-random,163,7.6503067484662575,163,163,45,0,106,0,0.9149931140384742,0.8757403170243121,true
+SC1_20260811-202000-638,SC1,m3-g00-s34,3,2,0,0,3,4,20,synthetic-random,134,1.3880597014925373,134,134,0,0,5,0,1.0,0.9948820389309802,true
+SC1_20260811-202000-638,SC1,m3-g05-s312,3,3,0,5,3,12,20,synthetic-random,144,7.6875,144,144,31,0,83,0,0.9317751885610834,0.9002481780290089,true
+SC1_20260811-202000-638,SC1,m4-g02-s410,4,2,0,2,4,10,20,synthetic-random,131,8.763358778625955,131,131,20,0,83,0,0.9536342195450142,0.885342809944254,true

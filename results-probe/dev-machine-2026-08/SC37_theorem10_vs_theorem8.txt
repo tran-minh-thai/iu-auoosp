@@ -1,0 +1,30 @@
+############ DNA3_gnomad
+  vi phạm Định lý 8            : 0 / 100
+  cận KHÔNG rỗng nghĩa         : 100 / 100  (100.0%)
+  ĐỊNH LÝ 10: vi phạm=0  không rỗng nghĩa=100/100 (100.0%)  độ chặt=0.0899
+  độ chặt trung bình (hiệu/cận): 0.0444
+############ COV_ivtcov
+  vi phạm Định lý 8            : 0 / 100
+  cận KHÔNG rỗng nghĩa         : 75 / 100  (75.0%)
+  ĐỊNH LÝ 10: vi phạm=0  không rỗng nghĩa=98/100 (98.0%)  độ chặt=0.0239
+  độ chặt trung bình (hiệu/cận): 0.0206
+############ RPL7A_geuv
+  vi phạm Định lý 8            : 0 / 100
+  cận KHÔNG rỗng nghĩa         : 71 / 100  (71.0%)
+  ĐỊNH LÝ 10: vi phạm=0  không rỗng nghĩa=78/100 (78.0%)  độ chặt=0.0152
+  độ chặt trung bình (hiệu/cận): 0.0130
+############ COV
+  vi phạm Định lý 8            : 0 / 100
+  cận KHÔNG rỗng nghĩa         : 14 / 100  (14.0%)
+  ĐỊNH LÝ 10: vi phạm=0  không rỗng nghĩa=16/100 (16.0%)  độ chặt=0.0451
+  độ chặt trung bình (hiệu/cận): 0.0428
+############ DNA2
+  vi phạm Định lý 8            : 0 / 100
+  cận KHÔNG rỗng nghĩa         : 10 / 100  (10.0%)
+  ĐỊNH LÝ 10: vi phạm=0  không rỗng nghĩa=12/100 (12.0%)  độ chặt=0.0412
+  độ chặt trung bình (hiệu/cận): 0.0386
+############ COV_rna24w
+  vi phạm Định lý 8            : 0 / 100
+  cận KHÔNG rỗng nghĩa         : 0 / 100  (0.0%)
+  ĐỊNH LÝ 10: vi phạm=0  không rỗng nghĩa=0/100 (0.0%)  độ chặt=0.0116
+  độ chặt trung bình (hiệu/cận): 0.0113

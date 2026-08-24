@@ -1,0 +1,36 @@
+### DNA3_gnomad
+dataset=DNA3_gnomad  k=100  lặp=15
+  chính xác (lần 1) :    133.6 ± 2.5 ms
+  tham lam          :    201.8 ± 0.6 ms
+  chính xác (lần 2) :    134.5 ± 5.2 ms
+  trôi giữa hai lần chính xác: 0.7%  (dưới sàn 10%, thứ tự không chi phối)
+  tiết kiệm tối đa của chính sách: -67.7 ms = -50.50% thời gian
+  phán quyết tách (chính xác lần 1 vs tham lam): SEPARATED
+  phán quyết tách (chính xác lần 2 vs tham lam): SEPARATED
+### COV_ivtcov
+dataset=COV_ivtcov  k=100  lặp=15
+  chính xác (lần 1) :    497.8 ± 7.2 ms
+  tham lam          :   2031.2 ± 12.8 ms
+  chính xác (lần 2) :    504.1 ± 7.7 ms
+  trôi giữa hai lần chính xác: 1.2%  (dưới sàn 10%, thứ tự không chi phối)
+  tiết kiệm tối đa của chính sách: -1530.3 ms = -305.49% thời gian
+  phán quyết tách (chính xác lần 1 vs tham lam): SEPARATED
+  phán quyết tách (chính xác lần 2 vs tham lam): SEPARATED
+### DNA2
+dataset=DNA2  k=100  lặp=15
+  chính xác (lần 1) :    112.5 ± 6.6 ms
+  tham lam          :    157.5 ± 2.0 ms
+  chính xác (lần 2) :    109.3 ± 1.2 ms
+  trôi giữa hai lần chính xác: 2.9%  (dưới sàn 10%, thứ tự không chi phối)
+  tiết kiệm tối đa của chính sách: -46.6 ms = -41.99% thời gian
+  phán quyết tách (chính xác lần 1 vs tham lam): SEPARATED
+  phán quyết tách (chính xác lần 2 vs tham lam): SEPARATED
+### COV
+dataset=COV  k=100  lặp=15
+  chính xác (lần 1) :    508.9 ± 3.4 ms
+  tham lam          :   1978.9 ± 3.6 ms
+  chính xác (lần 2) :    505.3 ± 1.9 ms
+  trôi giữa hai lần chính xác: 0.7%  (dưới sàn 10%, thứ tự không chi phối)
+  tiết kiệm tối đa của chính sách: -1471.9 ms = -290.26% thời gian
+  phán quyết tách (chính xác lần 1 vs tham lam): SEPARATED
+  phán quyết tách (chính xác lần 2 vs tham lam): SEPARATED

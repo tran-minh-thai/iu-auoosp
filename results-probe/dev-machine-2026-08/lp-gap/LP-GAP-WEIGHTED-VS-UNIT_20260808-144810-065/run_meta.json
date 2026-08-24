@@ -1,0 +1,9 @@
+{
+  "run_id": "LP-GAP-WEIGHTED-VS-UNIT_20260808-144810-065",
+  "scenario": "LP-GAP",
+  "measures": "integrality gap of the LP relaxation under real versus unit weights, same instances",
+  "hypothesis_tested": "gap appears only with varying weights (counting vs weighting separate in hardness)",
+  "source_instances": "<home>/My Drive/Researching/Project_HUSPM/Project_IU-AUNOSP/results/SC1/SC1_20260808-155314-548/ilp_instances.jsonl",
+  "python_version": "3.14.6",
+  "started_at": "2026-08-08T14:48:48.534777+00:00"
+}

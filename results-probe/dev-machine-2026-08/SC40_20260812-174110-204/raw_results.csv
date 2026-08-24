@@ -1,0 +1,16 @@
+run_id,scenario,dataset,baseline,baseline_language,k,gap_min,gap_max,span_min,span_max,repetitions,sequence_count,ours_patterns,ours_mean_ms,ours_sd_ms,external_ran,external_failure,ratio_admissible,ratio_blocked_because,same_jvm,timing_class,machine_invariant
+SC40_20260812-174110-204,SC40,SDB2,TKUS,java,20,0,2,2,8,5,5,20,21.523225,1.3247644060256527,false,"exit=1 timedOut=false stderr=Exception in thread ""main"" java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOf(Arrays.java:3509)
+	at java.base/java.util.Arrays.copyOf(Arrays.java:3478)
+	at java.base/java.util.ArrayList.grow(ArrayList.java:238)
+	at java.base/java.util.ArrayList.grow(ArrayList.java:245)
+	at java.base/java.util.ArrayList.add(ArrayList.java:484)
+	at java.base/java.util.ArrayList.add(ArrayList.java:497)
+	at UtilityChainEntry.addElement(UtilityChain.java:157)
+	at AlgoTKUS.tkusProject(AlgoTKUS.java:483)
+	at AlgoTKUS.tkusProject(AlgoTKUS.java:544)
+	at AlgoTKUS.tkusProject(AlgoTKUS.java:544)
+	at AlgoTKUS.tkusProject(AlgoTKUS.java:544)
+	at AlgoTKUS.tkusFirstTime(AlgoTKUS.java:303)
+	at AlgoTKUS.runAlgorithm(AlgoTKUS.java:171)
+	at TkusRunner.main(TkusRunner.java:19)",false,TKUS has no non-overlap constraint: it enumerates a different object,false,feasibility-probe,false

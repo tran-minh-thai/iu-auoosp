@@ -1,0 +1,3 @@
+run_id,scenario,dataset,k,arm,isolates,reference,block,gap_min,gap_max,span_min,span_max,max_pattern_length,pool_factor,sequence_count,pool_size,topk_size,jaccard_topk,kendall_tau_b_over_pool,intersection_size,reference_patterns_missed_by_arm,same_top1_pattern,machine_invariant
+SC4_20260811-203125-781,SC4,SDB2,20,IUNO-q1,internal utility,IUNO-exact,common-pool-rerank,0,2,2,8,4,10,5,200,20,0.9047619047619048,0.9315693727701546,19,1,true,true
+SC4_20260811-203125-781,SC4,SDB2,20,HANP+IU-greedy,quy tắc chọn,IUNO-exact,common-pool-rerank,0,2,2,8,4,10,5,200,20,0.9047619047619048,0.954304267484728,19,1,true,true

@@ -1,0 +1,7 @@
+run_id,scenario,dataset,k,max_pattern_length,gap_max,is_control,jaccard_topk,kendall_tau_b_over_union,union_size,inflation_median,inflation_p90,patterns_with_repeated_item_fraction,patterns_compared,same_top1
+SC45_20260814-204948-738,SC45,DNA3_gnomad,10,1,0,true,1.0,1.0,4,1.0,1.0,0.0,4,true
+SC45_20260814-204948-738,SC45,DNA3_gnomad,20,1,0,true,1.0,1.0,4,1.0,1.0,0.0,4,true
+SC45_20260814-204948-738,SC45,DNA3_gnomad,50,1,0,true,1.0,1.0,4,1.0,1.0,0.0,4,true
+SC45_20260814-204948-738,SC45,DNA3_gnomad,10,4,0,false,1.0,0.9111111111111111,10,1.0,1.163983159657878,0.2,10,true
+SC45_20260814-204948-738,SC45,DNA3_gnomad,20,4,0,false,1.0,0.8736842105263158,20,1.0,1.3405054973577444,0.3,20,true
+SC45_20260814-204948-738,SC45,DNA3_gnomad,50,4,0,false,0.8867924528301887,0.9114658925979681,53,1.0,1.163983159657878,0.5094339622641509,53,true

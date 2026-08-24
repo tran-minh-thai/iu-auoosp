@@ -1,0 +1,290 @@
+{
+  "instance": {
+    "sequence": "AAAABB",
+    "quantity": [
+      1,
+      1,
+      2,
+      1,
+      1,
+      1
+    ],
+    "pattern": "AAB",
+    "total_utility_of_sequence": 7.0,
+    "credited_by_nonoverlapping": 8.0,
+    "selected": [
+      [
+        1,
+        3,
+        5
+      ],
+      [
+        3,
+        4,
+        6
+      ]
+    ],
+    "exceeds_universe": true
+  },
+  "growth": [
+    {
+      "sequence_length": 8,
+      "pattern_length": 4,
+      "occurrences": 5,
+      "total_utility": 8.0,
+      "nonoverlapping": 20.0,
+      "one_off": 8.0,
+      "overcharge_ratio": 2.5
+    },
+    {
+      "sequence_length": 16,
+      "pattern_length": 4,
+      "occurrences": 13,
+      "total_utility": 16.0,
+      "nonoverlapping": 52.0,
+      "one_off": 16.0,
+      "overcharge_ratio": 3.25
+    },
+    {
+      "sequence_length": 32,
+      "pattern_length": 4,
+      "occurrences": 29,
+      "total_utility": 32.0,
+      "nonoverlapping": 116.0,
+      "one_off": 32.0,
+      "overcharge_ratio": 3.625
+    },
+    {
+      "sequence_length": 64,
+      "pattern_length": 4,
+      "occurrences": 61,
+      "total_utility": 64.0,
+      "nonoverlapping": 244.0,
+      "one_off": 64.0,
+      "overcharge_ratio": 3.8125
+    },
+    {
+      "sequence_length": 128,
+      "pattern_length": 4,
+      "occurrences": 125,
+      "total_utility": 128.0,
+      "nonoverlapping": 500.0,
+      "one_off": 128.0,
+      "overcharge_ratio": 3.90625
+    },
+    {
+      "sequence_length": 256,
+      "pattern_length": 4,
+      "occurrences": 253,
+      "total_utility": 256.0,
+      "nonoverlapping": 1012.0,
+      "one_off": 256.0,
+      "overcharge_ratio": 3.953125
+    },
+    {
+      "sequence_length": 512,
+      "pattern_length": 4,
+      "occurrences": 509,
+      "total_utility": 512.0,
+      "nonoverlapping": 2036.0,
+      "one_off": 512.0,
+      "overcharge_ratio": 3.9765625
+    },
+    {
+      "sequence_length": 1024,
+      "pattern_length": 4,
+      "occurrences": 1021,
+      "total_utility": 1024.0,
+      "nonoverlapping": 4084.0,
+      "one_off": 1024.0,
+      "overcharge_ratio": 3.98828125
+    }
+  ],
+  "real": [
+    {
+      "dataset": "COV_ivtcov",
+      "pattern": "11",
+      "pattern_length": 2,
+      "occurrences": 2880,
+      "total_utility": 22306439972.0,
+      "nonoverlapping": 2710277949.0,
+      "one_off": 2054252778.0,
+      "inflation_vs_one_off": 1.3193497791633508,
+      "share_of_universe_nonoverlapping": 0.1215020394290643,
+      "share_of_universe_one_off": 0.09209236348689374
+    },
+    {
+      "dataset": "COV_ivtcov",
+      "pattern": "111",
+      "pattern_length": 3,
+      "occurrences": 923,
+      "total_utility": 22306439972.0,
+      "nonoverlapping": 1278807570.0,
+      "one_off": 931665861.0,
+      "inflation_vs_one_off": 1.3726032299041169,
+      "share_of_universe_nonoverlapping": 0.057329074993823045,
+      "share_of_universe_one_off": 0.041766676447226314
+    },
+    {
+      "dataset": "COV_ivtcov",
+      "pattern": "1111",
+      "pattern_length": 4,
+      "occurrences": 281,
+      "total_utility": 22306439972.0,
+      "nonoverlapping": 480363888.0,
+      "one_off": 371379069.0,
+      "inflation_vs_one_off": 1.2934597776160617,
+      "share_of_universe_nonoverlapping": 0.02153476254404438,
+      "share_of_universe_one_off": 0.016648961890206187
+    },
+    {
+      "dataset": "DNA1_gnomad",
+      "pattern": "11",
+      "pattern_length": 2,
+      "occurrences": 602,
+      "total_utility": 1084213.703,
+      "nonoverlapping": 148412.504,
+      "one_off": 110654.36000000004,
+      "inflation_vs_one_off": 1.3412259941677844,
+      "share_of_universe_nonoverlapping": 0.13688491815713566,
+      "share_of_universe_one_off": 0.10205954757242175
+    },
+    {
+      "dataset": "DNA1_gnomad",
+      "pattern": "111",
+      "pattern_length": 3,
+      "occurrences": 208,
+      "total_utility": 1084213.703,
+      "nonoverlapping": 76999.204,
+      "one_off": 51094.39599999999,
+      "inflation_vs_one_off": 1.5069990063098115,
+      "share_of_universe_nonoverlapping": 0.07101847522028598,
+      "share_of_universe_one_off": 0.04712576114710846
+    },
+    {
+      "dataset": "DNA1_gnomad",
+      "pattern": "1111",
+      "pattern_length": 4,
+      "occurrences": 78,
+      "total_utility": 1084213.703,
+      "nonoverlapping": 38494.392,
+      "one_off": 23194.120000000003,
+      "inflation_vs_one_off": 1.6596616728722622,
+      "share_of_universe_nonoverlapping": 0.035504432284416534,
+      "share_of_universe_one_off": 0.02139257227225803
+    },
+    {
+      "dataset": "RPL7A_geuv",
+      "pattern": "22",
+      "pattern_length": 2,
+      "occurrences": 195,
+      "total_utility": 8605372.0,
+      "nonoverlapping": 2308344.0,
+      "one_off": 1806544.0,
+      "inflation_vs_one_off": 1.2777679370112214,
+      "share_of_universe_nonoverlapping": 0.2682445337633283,
+      "share_of_universe_one_off": 0.20993212147017004
+    },
+    {
+      "dataset": "RPL7A_geuv",
+      "pattern": "333",
+      "pattern_length": 3,
+      "occurrences": 60,
+      "total_utility": 8605372.0,
+      "nonoverlapping": 341508.0,
+      "one_off": 227640.0,
+      "inflation_vs_one_off": 1.5002108592514496,
+      "share_of_universe_nonoverlapping": 0.039685443000023704,
+      "share_of_universe_one_off": 0.02645324339261568
+    },
+    {
+      "dataset": "RPL7A_geuv",
+      "pattern": "3333",
+      "pattern_length": 4,
+      "occurrences": 21,
+      "total_utility": 8605372.0,
+      "nonoverlapping": 153672.0,
+      "one_off": 117681.0,
+      "inflation_vs_one_off": 1.3058352665256074,
+      "share_of_universe_nonoverlapping": 0.017857682387234394,
+      "share_of_universe_one_off": 0.013675294920428774
+    },
+    {
+      "dataset": "VIRUS1_ivtcov",
+      "pattern": "11",
+      "pattern_length": 2,
+      "occurrences": 780,
+      "total_utility": 5166413369.0,
+      "nonoverlapping": 501339740.0,
+      "one_off": 363101668.0,
+      "inflation_vs_one_off": 1.3807145055582615,
+      "share_of_universe_nonoverlapping": 0.09703825539942001,
+      "share_of_universe_one_off": 0.0702811877537165
+    },
+    {
+      "dataset": "VIRUS1_ivtcov",
+      "pattern": "444",
+      "pattern_length": 3,
+      "occurrences": 186,
+      "total_utility": 5166413369.0,
+      "nonoverlapping": 587908748.0,
+      "one_off": 446911416.0,
+      "inflation_vs_one_off": 1.3154927955566031,
+      "share_of_universe_nonoverlapping": 0.11379436874479024,
+      "share_of_universe_one_off": 0.08650322459321585
+    },
+    {
+      "dataset": "VIRUS1_ivtcov",
+      "pattern": "1111",
+      "pattern_length": 4,
+      "occurrences": 69,
+      "total_utility": 5166413369.0,
+      "nonoverlapping": 86123692.0,
+      "one_off": 68017286.0,
+      "inflation_vs_one_off": 1.2662030061005374,
+      "share_of_universe_nonoverlapping": 0.01666991892610984,
+      "share_of_universe_one_off": 0.013165281432593785
+    },
+    {
+      "dataset": "baby",
+      "pattern": "33",
+      "pattern_length": 2,
+      "occurrences": 2572,
+      "total_utility": 786605.0,
+      "nonoverlapping": 128100.0,
+      "one_off": 92577.0,
+      "inflation_vs_one_off": 1.3837130172721086,
+      "share_of_universe_nonoverlapping": 0.16285174897184737,
+      "share_of_universe_one_off": 0.11769185296305007
+    },
+    {
+      "dataset": "baby",
+      "pattern": "333",
+      "pattern_length": 3,
+      "occurrences": 1089,
+      "total_utility": 786605.0,
+      "nonoverlapping": 80865.0,
+      "one_off": 52425.0,
+      "inflation_vs_one_off": 1.542489270386266,
+      "share_of_universe_nonoverlapping": 0.10280255019990973,
+      "share_of_universe_one_off": 0.06664717361318578
+    },
+    {
+      "dataset": "baby",
+      "pattern": "3333",
+      "pattern_length": 4,
+      "occurrences": 464,
+      "total_utility": 786605.0,
+      "nonoverlapping": 45495.0,
+      "one_off": 26850.0,
+      "inflation_vs_one_off": 1.694413407821229,
+      "share_of_universe_nonoverlapping": 0.05783716096388912,
+      "share_of_universe_one_off": 0.03413403169316239
+    },
+    {
+      "dataset": "SDB6",
+      "alphabet": 14,
+      "skipped": "alphabet too large for a homopolymer probe"
+    }
+  ]
+}

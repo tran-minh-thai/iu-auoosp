@@ -1,0 +1,14 @@
+{
+  "run_id": "MAUE-PORT-VERIFICATION_20260812-122440",
+  "scenario": "MAUE-PORT-VERIFICATION",
+  "what": "Cong doi chung: ban chuyen Java co tai lap DUNG hai con so ma mainfun cua ho in ra khong",
+  "verdict": "7/7 bo khop chinh xac",
+  "upstream_sha256_16": "b3654919e822554a",
+  "port_sha256_16": "86dffa17d3ce3de0",
+  "python_version": "3.14.6",
+  "java_version": "openjdk version \"26.0.1\" 2026-04-21",
+  "os": "macOS-26.6.1-arm64-arm-64bit-Mach-O",
+  "validity_counts": "MAY MAN INVARIANT — cung dau vao, cung thuat toan thi cung so dem tren moi may, moi ngon ngu",
+  "validity_timings": "KHONG CO GIA TRI — cot java_millis la THAM DO KHA THI (§8), khong duoc trich",
+  "gate": "third_party/maue/PORT_NOTICE.md"
+}

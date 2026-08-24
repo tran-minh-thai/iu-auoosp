@@ -1,0 +1,12 @@
+### DNA3_gnomad gmax=0
+  ĐỊNH LÝ 13: |B|=0 <= Z=0 ?  vi phạm=0   cận beta <= 0.0000 (thực 0.0000)
+### COV gmax=0
+  ĐỊNH LÝ 13: |B|=0 <= Z=0 ?  vi phạm=0   cận beta <= 0.0000 (thực 0.0000)
+### DNA3_gnomad gmax=1
+  ĐỊNH LÝ 13: |B|=90 <= Z=1424 ?  vi phạm=0   cận beta <= 0.0445 (thực 0.0028)
+### COV gmax=1
+  ĐỊNH LÝ 13: |B|=145 <= Z=3886 ?  vi phạm=0   cận beta <= 0.0396 (thực 0.0015)
+### DNA3_gnomad gmax=2
+  ĐỊNH LÝ 13: |B|=472 <= Z=5998 ?  vi phạm=0   cận beta <= 0.1437 (thực 0.0113)
+### COV gmax=2
+  ĐỊNH LÝ 13: |B|=553 <= Z=17971 ?  vi phạm=0   cận beta <= 0.1367 (thực 0.0042)

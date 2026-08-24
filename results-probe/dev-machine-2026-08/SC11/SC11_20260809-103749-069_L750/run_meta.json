@@ -1,0 +1,21 @@
+{
+  "run_id": "SC11_20260809-103749-069_L750",
+  "scenario": "SC11",
+  "java_vendor": "Oracle Corporation",
+  "java_version": "26.0.1",
+  "jvm_args": "-Xmx6g",
+  "os_name": "Mac OS X",
+  "os_version": "26.6",
+  "os_arch": "aarch64",
+  "available_processors": 10,
+  "max_heap_bytes": 6442450944,
+  "gc_collectors": "G1 Young Generation, G1 Concurrent GC, G1 Old Generation",
+  "jit_tiered_compilation": "true",
+  "started_at": "2026-08-09T10:37:49.080161+07:00[Asia/Ho_Chi_Minh]",
+  "git_commit": "unknown",
+  "dataset": "dnaL750",
+  "sequence_file": "<scratch>/sc11data/L750.seq",
+  "utility_file": "<scratch>/sc11data/L750.util",
+  "warmup_runs": 3,
+  "repetitions_override": 0
+}

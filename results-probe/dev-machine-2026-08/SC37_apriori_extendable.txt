@@ -1,0 +1,9 @@
+### DNA3_gnomad gmax=0
+  ĐỊNH LÝ 13: |B|=0 <= Z=0 ?  vi phạm=0   cận beta <= 0.0000 (thực 0.0000)
+  ĐỊNH LÝ 14: Z=0 <= Ẑ=0 ?  vi phạm=0   (A1 riêng=0, A3 riêng=0)
+### DNA3_gnomad gmax=1
+  ĐỊNH LÝ 13: |B|=73 <= Z=1195 ?  vi phạm=0   cận beta <= 0.0495 (thực 0.0030)
+  ĐỊNH LÝ 14: Z=1195 <= Ẑ=7141 ?  vi phạm=0   (A1 riêng=131363, A3 riêng=13222)
+### DNA3_gnomad gmax=2
+  ĐỊNH LÝ 13: |B|=359 <= Z=5070 ?  vi phạm=0   cận beta <= 0.1572 (thực 0.0111)
+  ĐỊNH LÝ 14: Z=5070 <= Ẑ=30062 ?  vi phạm=0   (A1 riêng=225339, A3 riêng=38607)

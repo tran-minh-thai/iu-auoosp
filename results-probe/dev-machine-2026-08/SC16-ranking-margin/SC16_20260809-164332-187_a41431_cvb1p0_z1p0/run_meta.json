@@ -1,0 +1,20 @@
+{
+  "run_id": "SC16_20260809-164332-187_a41431_cvb1p0_z1p0",
+  "scenario": "SC16",
+  "java_vendor": "Oracle Corporation",
+  "java_version": "26.0.1",
+  "jvm_args": "-Xmx8g",
+  "os_name": "Mac OS X",
+  "os_version": "26.6",
+  "os_arch": "aarch64",
+  "available_processors": 10,
+  "max_heap_bytes": 8589934592,
+  "gc_collectors": "G1 Young Generation, G1 Concurrent GC, G1 Old Generation",
+  "jit_tiered_compilation": "true",
+  "started_at": "2026-08-09T16:43:32.200661+07:00[Asia/Ho_Chi_Minh]",
+  "git_commit": "unknown",
+  "dataset": "a41431_cvb1p0_z1p0",
+  "sequence_file": "<scratch>/cvbsweep_zipf/a41431_cvb1p0_z1p0.seq",
+  "margin_measured_on": "baseline arm (quantities forced to one), so the criterion is available before paying for the exact model",
+  "pool_factor": 4
+}

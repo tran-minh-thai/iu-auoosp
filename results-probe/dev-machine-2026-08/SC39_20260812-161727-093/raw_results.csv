@@ -1,0 +1,2 @@
+run_id,scenario,dataset,pool_k,gap_min,gap_max,span_min,span_max,max_pattern_length,sequence_count,alphabet_size,patterns_with_occurrences,omega_min_global,omega_max_global,rho,identity_violations,sandwich_violations,pairs_total,pairs_decided_pairwise,violations_pairwise,pairs_decided_global_rho,violations_global_rho,rho_bar_realised,pairs_decided_if_rho_bar,violations_if_rho_bar,coverage_pairwise_percent,machine_invariant
+SC39_20260812-161727-093,SC39,SDB2,50,0,2,2,8,4,5,14,50,1.0,9.0,9.0,0,0,1225,0,0,0,0,1.1786031084885649,865,0,0.0,true

@@ -1,0 +1,14 @@
+{
+  "run_id": "SC43_20260814-133118",
+  "scenario": "SC43",
+  "title": "Separation between nonoverlapping, one-off and disjoint",
+  "measurement_class": "data property and proposition check; machine-invariant",
+  "validity": "keeps its validity outside an independent-machine run; no timing is measured here",
+  "tool": "<home>/My Drive/Researching/Project_HUSPM/Project_IU-AUNOSP/scenarios/measure_condition_separation.py",
+  "tool_sha256": "22598c19b8d909a0",
+  "python_version": "3.14.6",
+  "cmdline": "scenarios/measure_condition_separation.py",
+  "fault_injected": false,
+  "span_window": 8,
+  "started_at": "2026-08-14T13:31:18.270246+00:00"
+}

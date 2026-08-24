@@ -1,0 +1,12 @@
+{
+  "run_id": "DANHMUC_20260814-055438",
+  "scenario": "DANH_MUC_DU_LIEU",
+  "measurement_class": "do tinh chat du lieu",
+  "validity": "giu nguyen hieu luc — khong phu thuoc may hay ngon ngu",
+  "tool": "<home>/My Drive/Researching/Project_HUSPM/Project_IU-AUNOSP/scenarios/do_danh_muc_du_lieu.py",
+  "tool_sha256": "467bef2af5a4526d",
+  "python_version": "3.14.6",
+  "cmdline": "scenarios/do_danh_muc_du_lieu.py data/tierB/Yoochoose data/tierB/OnlineRetail data/uci/OnlineRetailQty",
+  "started_at": "2026-08-14T05:54:38.011937+00:00",
+  "datasets_measured": 3
+}

@@ -1,0 +1,20 @@
+############ DNA3_gnomad
+  ĐỊNH LÝ 11: c(g) lớn nhất đo được=2  (cận min(m, (2W-1)/m) <= 3)
+  HỆ QUẢ 2: tỉ lệ chặn beta = 579/60132 = 0.0096
+  mẫu item phân biệt: thể hiện= 33  beta=72/26264=0.00274  c(g) lớn nhất=2
+  mẫu có item lặp   : thể hiện= 67  beta=507/33868=0.01497  c(g) lớn nhất=2
+############ COV_ivtcov
+  ĐỊNH LÝ 11: c(g) lớn nhất đo được=2  (cận min(m, (2W-1)/m) <= 3)
+  HỆ QUẢ 2: tỉ lệ chặn beta = 866/191772 = 0.0045
+  mẫu item phân biệt: thể hiện= 34  beta=0/83602=0.00000  c(g) lớn nhất=1
+  mẫu có item lặp   : thể hiện= 66  beta=866/108170=0.00801  c(g) lớn nhất=2
+############ COV
+  ĐỊNH LÝ 11: c(g) lớn nhất đo được=2  (cận min(m, (2W-1)/m) <= 3)
+  HỆ QUẢ 2: tỉ lệ chặn beta = 905/189646 = 0.0048
+  mẫu item phân biệt: thể hiện= 30  beta=0/77297=0.00000  c(g) lớn nhất=1
+  mẫu có item lặp   : thể hiện= 70  beta=905/112349=0.00806  c(g) lớn nhất=2
+############ DNA2
+  ĐỊNH LÝ 11: c(g) lớn nhất đo được=2  (cận min(m, (2W-1)/m) <= 3)
+  HỆ QUẢ 2: tỉ lệ chặn beta = 280/45688 = 0.0061
+  mẫu item phân biệt: thể hiện= 25  beta=0/16879=0.00000  c(g) lớn nhất=1
+  mẫu có item lặp   : thể hiện= 75  beta=280/28809=0.00972  c(g) lớn nhất=2

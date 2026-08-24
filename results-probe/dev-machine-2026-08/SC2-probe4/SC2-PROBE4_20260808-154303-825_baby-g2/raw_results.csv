@@ -1,0 +1,5 @@
+run_id,scenario,dataset,gap_min,gap_max,span_min,span_max,k,max_pattern_length,alphabet_size,sequence_count,windows_built,b_min,b_median,b_mean,b_p90,b_max,w_span_max,b_max_over_w,states_2_pow_b_median,states_2_pow_b_max,states_2_pow_w,saving_2w_over_2b_median,total_state_transitions,occurrences_at_windows,machine_invariant
+SC2-PROBE4_20260808-154303-825_baby-g2,SC2-PROBE4,baby,0,2,2,4,20,4,6,359,81546,2,3,2.7996222990704633,4,4,4,1.0,8.0,16.0,16.0,2.0,1599192,106832,true
+SC2-PROBE4_20260808-154303-825_baby-g2,SC2-PROBE4,baby,0,2,2,8,20,4,6,359,136536,2,4,4.384660455850471,7,8,8,1.0,16.0,256.0,256.0,16.0,17640608,232151,true
+SC2-PROBE4_20260808-154303-825_baby-g2,SC2-PROBE4,baby,0,2,2,12,20,4,6,359,141053,2,5,5.343594251806059,9,12,12,1.0,32.0,4096.0,4096.0,128.0,75657728,246207,true
+SC2-PROBE4_20260808-154303-825_baby-g2,SC2-PROBE4,baby,0,2,2,16,20,4,6,359,141053,2,6,6.146668273627643,10,16,16,1.0,64.0,65536.0,65536.0,1024.0,323394552,246207,true

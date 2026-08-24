@@ -1,0 +1,5 @@
+run_id,scenario,dataset,bound,gap_min,gap_max,span_min,span_max,max_pattern_length,alphabet_size,sequence_count,candidates_scored,over_ratio_p10,over_ratio_median,over_ratio_p90,over_ratio_max,self_safety_violations,subtree_safe,candidates_generated,selector_calls,nodes_visited,pruning_events
+SC7_20260807-182407-374,SC7,DNA1,no-auub-1,0,2,2,8,3,4,1,80,3.9002757352941178,4.930693069306931,6.953752095454097,10.321329639889196,0,true,100,96,84,0
+SC7_20260807-182407-374,SC7,DNA1,no-auub-1-lemmaB,0,2,2,8,3,4,1,80,6.431443144314431,10.04607291855614,13.266584227532011,20.300311298297014,0,true,100,96,84,0
+SC7_20260807-182407-374,SC7,DNA1,no-auub-2,0,2,2,8,3,4,1,80,1.6672569057978346,2.1655703580349708,3.0009442401351754,4.226421316449017,0,true,100,96,84,0
+SC7_20260807-182407-374,SC7,DNA1,remaining-utility-control,0,2,2,8,3,4,1,80,1.5357961992136304,2.08480930833872,2.590685231349182,4.480464836706071,0,false,,,,

@@ -1,0 +1,247 @@
+{
+  "separating_instance": {
+    "spec": {
+      "sequence": "AAAABB",
+      "quantity": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "pattern": "AAB",
+      "gap_min": 0,
+      "gap_max": 1,
+      "external_utility": 1
+    },
+    "occurrences": [
+      [
+        1,
+        3,
+        5
+      ],
+      [
+        2,
+        3,
+        5
+      ],
+      [
+        2,
+        4,
+        5
+      ],
+      [
+        2,
+        4,
+        6
+      ],
+      [
+        3,
+        4,
+        5
+      ],
+      [
+        3,
+        4,
+        6
+      ]
+    ],
+    "values": {
+      "nonoverlapping": 8,
+      "one-off": 7,
+      "disjoint": 4
+    },
+    "selections": {
+      "nonoverlapping": [
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          3,
+          4,
+          6
+        ]
+      ],
+      "one-off": [
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          2,
+          4,
+          6
+        ]
+      ],
+      "disjoint": [
+        [
+          1,
+          3,
+          5
+        ]
+      ]
+    },
+    "separating_pairs": [
+      {
+        "pair": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            2,
+            4,
+            6
+          ]
+        ],
+        "nonoverlapping": true,
+        "one_off": true,
+        "disjoint": false,
+        "shared_positions": [],
+        "reason": "position-disjoint but intervals cross"
+      },
+      {
+        "pair": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            3,
+            4,
+            6
+          ]
+        ],
+        "nonoverlapping": true,
+        "one_off": false,
+        "disjoint": false,
+        "shared_positions": [
+          3
+        ],
+        "reason": "shares position [3] at different pattern indices"
+      },
+      {
+        "pair": [
+          [
+            2,
+            3,
+            5
+          ],
+          [
+            3,
+            4,
+            6
+          ]
+        ],
+        "nonoverlapping": true,
+        "one_off": false,
+        "disjoint": false,
+        "shared_positions": [
+          3
+        ],
+        "reason": "shares position [3] at different pattern indices"
+      }
+    ],
+    "strictly_decreasing": true
+  },
+  "characterisation": {
+    "cases_no_repeated_item": 978,
+    "disagreeing_no_repeated_item": 0,
+    "cases_repeated_item": 2048,
+    "disagreeing_repeated_item": 0,
+    "pairs_no_repeated_item": 3772,
+    "pairs_repeated_item": 16680,
+    "examples": [],
+    "necessary_direction_holds": true,
+    "non_vacuous": false
+  },
+  "repeat_rates": {
+    "OnlineRetail": {
+      "sequences": 4383,
+      "positions": 534979,
+      "positions_with_repeat": 18030,
+      "fraction_positions": 0.033702257471788614,
+      "sequences_with_repeat": 2308,
+      "fraction_sequences": 0.5265799680584075,
+      "sha256_prefix": "b67d767e052b71a3"
+    },
+    "OnlineRetailQty": {
+      "sequences": 5767,
+      "positions": 805438,
+      "positions_with_repeat": 21207,
+      "fraction_positions": 0.02632977336554769,
+      "sequences_with_repeat": 3275,
+      "fraction_sequences": 0.5678862493497485,
+      "sha256_prefix": "ff5ae79c6f3726b7"
+    },
+    "Yoochoose": {
+      "sequences": 234300,
+      "positions": 527903,
+      "positions_with_repeat": 31505,
+      "fraction_positions": 0.059679524458091736,
+      "sequences_with_repeat": 15601,
+      "fraction_sequences": 0.06658557405036278,
+      "sha256_prefix": "2c54ce2d5bbd4d67"
+    },
+    "COV_ivtcov": {
+      "sequences": 1,
+      "positions": 29903,
+      "positions_with_repeat": 25824,
+      "fraction_positions": 0.8635922817108651,
+      "sequences_with_repeat": 1,
+      "fraction_sequences": 1.0,
+      "sha256_prefix": "814f7ae18cbd94a3"
+    },
+    "DNA1_gnomad": {
+      "sequences": 1,
+      "positions": 6000,
+      "positions_with_repeat": 5170,
+      "fraction_positions": 0.8616666666666667,
+      "sequences_with_repeat": 1,
+      "fraction_sequences": 1.0,
+      "sha256_prefix": "18eced8bef4659e1"
+    },
+    "RPL7A_geuv": {
+      "sequences": 1,
+      "positions": 3000,
+      "positions_with_repeat": 2607,
+      "fraction_positions": 0.869,
+      "sequences_with_repeat": 1,
+      "fraction_sequences": 1.0,
+      "sha256_prefix": "82e7af0f4b9d5247"
+    },
+    "VIRUS1_ivtcov": {
+      "sequences": 1,
+      "positions": 7000,
+      "positions_with_repeat": 5989,
+      "fraction_positions": 0.8555714285714285,
+      "sequences_with_repeat": 1,
+      "fraction_sequences": 1.0,
+      "sha256_prefix": "3de966d7d5234858"
+    },
+    "baby": {
+      "sequences": 359,
+      "positions": 15602,
+      "positions_with_repeat": 11604,
+      "fraction_positions": 0.743750801179336,
+      "sequences_with_repeat": 359,
+      "fraction_sequences": 1.0,
+      "sha256_prefix": "539c7465725447b2"
+    },
+    "SDB6": {
+      "sequences": 6,
+      "positions": 2407,
+      "positions_with_repeat": 1507,
+      "fraction_positions": 0.6260905691732447,
+      "sequences_with_repeat": 6,
+      "fraction_sequences": 1.0,
+      "sha256_prefix": "3b9cd090e6051f7f"
+    }
+  }
+}
