@@ -1,0 +1,8 @@
+{
+  "question": "does the conflicting-pair ratio hold over the patterns the miner returns, rather than over every tuple of items",
+  "command": "bash run.sh regime-probe <dataset> --pattern-source mined",
+  "why": "the ratio in the manuscript was measured over an exhaustive cross-product of items at a fixed length. That population is not the one the method's claims are about, and its size depends on the alphabet: sixteen patterns on a four-item genome, 1.7 billion on the largest transactional set, which is why the two families had been probed at different lengths.",
+  "code_sha256": "18172eb5b4c8a021",
+  "machine_dependent": false,
+  "k": 20
+}

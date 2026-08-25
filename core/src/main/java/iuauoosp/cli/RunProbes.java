@@ -1,9 +1,13 @@
 package iuauoosp.cli;
 
+import iuauoosp.instrument.Counters;
 import iuauoosp.instrument.PhaseTimer;
 import iuauoosp.instrument.ResultWriter;
 import iuauoosp.instrument.RunMetadata;
 import iuauoosp.io.DatabaseLoader;
+import iuauoosp.miner.IuooMiner;
+import iuauoosp.miner.MinerConfig;
+import iuauoosp.miner.TopKHeap;
 import iuauoosp.model.Constraints;
 import iuauoosp.model.Pattern;
 import iuauoosp.model.QDatabase;
@@ -51,13 +55,56 @@ public final class RunProbes {
                 iuauoosp.probe.RegimeProbes.DEFAULT_PAIR_COUNT_LIMIT);
 
         QDatabase db = DatabaseLoader.load(datasetName, sequenceFile, utilityFile);
-        List<Pattern> patterns = patternsOfLength(db, patternLength, maxPatterns);
+
+        // Which patterns the ratio is measured over is a modelling choice, not a
+        // detail, and the two available choices answer different questions.
+        //
+        //   tuples -- every tuple of items of the given length. Exhaustive, and on
+        //             a four-item genome that is sixteen patterns at length two,
+        //             which is complete but tiny. On a large alphabet it is not
+        //             reachable at all: one database here would need 1.7 billion.
+        //   mined  -- the patterns the miner returns. This is the population the
+        //             method's claims are about, and it is the same size whatever
+        //             the alphabet, so databases stay comparable.
+        //
+        // The default stays `tuples` so older artifacts keep their meaning, and
+        // the choice is written into every row: two populations under one column
+        // is how a ratio measured at length one ended up beside one measured at
+        // length two with nothing to tell them apart.
+        String patternSource = parsed.get("pattern-source", "tuples");
+        List<Pattern> patterns;
+        int minedK = parsed.getInt("k", 20);
+        if ("mined".equals(patternSource)) {
+            MinerConfig mining = new MinerConfig();
+            mining.constraints = constraints;
+            mining.k = minedK;
+            mining.maxPatternLength = parsed.getInt("max-pattern-length", 4);
+            patterns = new ArrayList<>();
+            for (TopKHeap.Entry entry
+                    : new IuooMiner(db, mining, new Counters(), new PhaseTimer()).mine()
+                            .sortedDescending()) {
+                patterns.add(entry.pattern());
+            }
+            if (patterns.isEmpty()) {
+                throw new IllegalStateException(
+                        "The miner returned nothing, so there is no population to measure. "
+                        + "A ratio over an empty set would be reported as zero and read as "
+                        + "an absence of conflict.");
+            }
+        } else if ("tuples".equals(patternSource)) {
+            patterns = patternsOfLength(db, patternLength, maxPatterns);
+        } else {
+            throw new IllegalArgumentException(
+                    "--pattern-source must be 'tuples' or 'mined', got: " + patternSource);
+        }
 
         RunMetadata metadata = RunMetadata.create("regime-probe", parsed.get("label", ""));
         metadata.put("dataset", datasetName);
         metadata.put("sequence_file", sequenceFile.toAbsolutePath().toString());
         metadata.put("utility_file", utilityFile.toAbsolutePath().toString());
-        metadata.put("probe_pattern_length", patternLength);
+        metadata.put("probe_pattern_source", patternSource);
+        metadata.put("probe_pattern_length",
+                "mined".equals(patternSource) ? "varies (mined)" : String.valueOf(patternLength));
         metadata.put("probe_patterns_examined", patterns.size());
         metadata.put("oracle_limit_occurrences", oracleLimit);
         Path runDir = outputDir.resolve(metadata.runId());
@@ -77,6 +124,9 @@ public final class RunProbes {
         configuration.put("span_min", constraints.spanMin());
         configuration.put("span_max", constraints.spanMax());
         configuration.put("pattern_length", patternLength);
+        // Beside the count, never replacing it: a count alone cannot say whether
+        // sixteen patterns are all there are or the first sixteen of many.
+        configuration.put("pattern_source", patternSource);
         configuration.put("patterns_examined", patterns.size());
         configuration.put("oracle_limit", oracleLimit);
         configuration.put("pair_limit", pairLimit);
