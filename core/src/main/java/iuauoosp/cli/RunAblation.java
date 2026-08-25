@@ -140,12 +140,39 @@ public final class RunAblation {
         List<String> wanted = requested.isBlank()
                 ? List.of()
                 : List.of(requested.split(","));
-        for (Arm arm : ARMS) {
-            boolean include = wanted.isEmpty() || wanted.contains(arm.flag());
-            if (include) {
+        // When arms are named, they run IN THE ORDER NAMED. The order matters and
+        // is not cosmetic: an arm that runs far longer than the rest changes the
+        // virtual machine state for everything measured after it, and the
+        // reference was measured once, before all of them. Putting the slow arm
+        // last leaves nothing behind it to disturb, which is the only way to have
+        // one run carry the whole column -- splitting it into two runs gives two
+        // references, and here they came out 17% apart, too far to combine.
+        //
+        // Before this, the order followed the declaration below whatever the
+        // operator asked for, so that arrangement could not be expressed.
+        if (wanted.isEmpty()) {
+            selected.addAll(ARMS);
+        } else {
+            Map<String, Arm> byFlag = new LinkedHashMap<>();
+            for (Arm arm : ARMS) {
+                byFlag.put(arm.flag(), arm);
+            }
+            for (String flag : wanted) {
+                Arm arm = byFlag.get(flag.trim());
+                if (arm == null) {
+                    // Silently dropping it would measure fewer arms than asked for
+                    // and say so nowhere; the table would then be short by one with
+                    // nothing to show why.
+                    throw new IllegalArgumentException(
+                            "No such arm: '" + flag.trim() + "'. Known arms: "
+                            + String.join(", ", byFlag.keySet()));
+                }
                 selected.add(arm);
-            } else {
-                skipped.add(arm.flag());
+            }
+            for (Arm arm : ARMS) {
+                if (!wanted.contains(arm.flag())) {
+                    skipped.add(arm.flag());
+                }
             }
         }
         metadata.put("arms_measured", String.join(",",
