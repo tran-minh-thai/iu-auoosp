@@ -95,7 +95,7 @@ run_step "SESSION 6 -- BMS1, pattern join alone, 2 repetitions (1-1.5 h)" \
 # ---------------------------------------------------------------- rna pair
 run_step "SESSION 7 -- the two measured-quantity genomes, table and regime (10-20 min)" \
   env IUOO_RESULTS_DIR=/c/iuoo-rna IUOO_DEDICATED_MACHINE=1 \
-      IUOO_EXPERIMENTS="internal-utility-gate,regime-probe,support-ranking" \
+      IUOO_EXPERIMENTS="internal-utility-gate regime-probe support-ranking" \
       IUOO_DATABASES="COV_rna24w COV_rna07w" bash run_all_experiments.sh
 
 run_step "SESSION 8 -- the two genomes, 13 arms (1-2 h, extrapolated not measured)" \

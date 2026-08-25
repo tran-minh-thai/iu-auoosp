@@ -94,7 +94,7 @@ which is the case the method is about.
 **Session 7** — database table and regime, roughly 10-20 minutes:
 
 ```bash
-cd /c/iu-auoosp && IUOO_RESULTS_DIR=/c/iuoo-rna IUOO_DEDICATED_MACHINE=1 IUOO_EXPERIMENTS="internal-utility-gate,regime-probe,support-ranking" IUOO_DATABASES="COV_rna24w COV_rna07w" bash run_all_experiments.sh
+cd /c/iu-auoosp && IUOO_RESULTS_DIR=/c/iuoo-rna IUOO_DEDICATED_MACHINE=1 IUOO_EXPERIMENTS="internal-utility-gate regime-probe support-ranking" IUOO_DATABASES="COV_rna24w COV_rna07w" bash run_all_experiments.sh
 ```
 
 **Session 8** — 13 arms, roughly 1-2 hours:

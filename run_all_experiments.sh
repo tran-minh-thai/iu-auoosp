@@ -201,10 +201,42 @@ record () {
   local experiment="$1" database="$2"; shift 2
   echo "--- ${experiment} / ${database} ---"
   local code=0
+  # PIPESTATUS[0], not $?. After a pipeline $? is the exit of the LAST command,
+  # which here is tee and is always zero -- so every failure run.sh reported was
+  # swallowed. That is how a whole session once produced nothing and said nothing:
+  # the experiment names had been passed comma-separated, run.sh refused the
+  # unknown name with exit 2, and the suite recorded a 0 and carried on.
   IUOO_RESULTS_DIR="${RESULTS}" bash run.sh "${experiment}" "${database}" \
-      --repetitions "${REPETITIONS}" "$@" 2>&1 | tee -a "${OUT}/output.log" || code=$?
+      --repetitions "${REPETITIONS}" "$@" 2>&1 | tee -a "${OUT}/output.log"
+  code=${PIPESTATUS[0]}
+  if [ "${code}" -ne 0 ]; then
+    echo "--- ${experiment} / ${database} FAILED with exit ${code} ---" \
+      | tee -a "${OUT}/output.log"
+  fi
   printf "%s\t%s\t%s\t%s\n" "${experiment}" "${database}" "${code}" "$(date -u +%H:%M:%S)" >> "${LOG}"
 }
+
+# Refuse an unknown experiment name before running anything. Without this the
+# suite walks the list, fails on each, and leaves a results tree that looks like a
+# run nobody asked for. The names are whitespace-separated; a comma-separated list
+# arrives here as one name that matches nothing, which is how a whole session once
+# produced nothing and said nothing.
+# `run.sh` with no arguments prints its usage and exits 2, which is correct of it.
+# Under `set -o pipefail` that status propagates and `set -e` would kill this
+# script without a word -- the same silent death this guard exists to prevent.
+KNOWN="$(cd "${ROOT}" && { bash run.sh 2>&1 || true; } \
+  | awk '/^datasets/ {f=0} f && NF {print $1} /^experiments:/ {f=1}')"
+for experiment in ${EXPERIMENTS}; do
+  if ! printf '%s\n' "${KNOWN}" | grep -qx -- "${experiment}"; then
+    {
+      echo "REFUSED: '${experiment}' is not an experiment."
+      echo "IUOO_EXPERIMENTS is separated by SPACES, not commas."
+      echo "Known names:"
+      printf '%s\n' "${KNOWN}" | sed 's/^/  /'
+    } >&2
+    exit 2
+  fi
+done
 
 for experiment in ${EXPERIMENTS}; do
   for database in ${DATABASES}; do
