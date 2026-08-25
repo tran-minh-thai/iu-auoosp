@@ -1,0 +1,92 @@
+run_id=internal-utility-gate_20260825-115123-252
+    k    jaccard  kendall_tau    |union|  auErrMedian     auErrP90          msExact           msBase
+   10     0,6667       0,5758         12       0,9993       0,9994       525.2±18.2       307.3±11.3
+   20     0,6000       0,4067         25       0,9993       0,9994       515.0±13.2        387.8±9.7
+   50     0,6949       0,5663         59       0,9993       0,9995       512.7±11.4        462.9±2.8
+  100     0,6667       0,5053        120       0,9993       0,9995        515.9±8.8        491.5±4.2
+run_id=internal-utility-gate_20260825-115206-773
+    k    jaccard  kendall_tau    |union|  auErrMedian     auErrP90          msExact           msBase
+   10     0,6667       0,6565         12       0,9978       0,9981       176.9±11.8       112.6±10.6
+   20     0,5385       0,4352         26       0,9978       0,9981       170.9±11.3        127.8±5.7
+   50     0,7241       0,5930         58       0,9978       0,9982        165.6±5.8        154.4±4.5
+  100     0,6949       0,5631        118       0,9978       0,9982        165.9±6.5        162.4±7.1
+run_id=regime-probe_20260825-115230-507
+  occurrences_span_only                      67816
+  occurrences_gap_and_maxspan                29070
+  occurrences_all_constraints                29070
+  removed_by_gap_ratio                       0.5713400967323345
+  removed_by_minspan_ratio                   0.0
+  conflicting_pair_ratio                     7.097799987416981E-4
+  pair_counted_instances                     15
+  pair_skipped_instances                     1
+  pair_count_limit                           3000
+  patterns_measured                          16
+  occurrence_utility_cv_median               1.6914341382294125
+  occurrence_utility_cv_p90                  1.838068594442311
+  instances_seen                             16
+  occurrences_per_instance_mean              1816.875
+  occurrences_per_instance_max               3113
+  interleaving_instance_ratio                1.0
+  interleaving_checked_instances             15
+  oracle_checked_instances                   0
+  oracle_disagreements                       0
+  delta_exact_vs_greedy_positive_ratio       1.0
+  delta_exact_vs_greedy_median               0.04439329337920896
+  delta_exact_vs_greedy_p90                  0.07574123658884678
+  delta_exact_vs_greedy_max                  0.07669441341307834
+  delta_exact_vs_endpoint_dp_positive_ratio  0.75
+  delta_exact_vs_endpoint_dp_median          0.05176452345297715
+  span_max_parameter                         8
+  tracked_positions_median                   8.0
+  tracked_positions_p90                      8.0
+  tracked_positions_max                      8
+run_id=regime-probe_20260825-115245-153
+  occurrences_span_only                      22547
+  occurrences_gap_and_maxspan                9669
+  occurrences_all_constraints                9669
+  removed_by_gap_ratio                       0.5711624606377789
+  removed_by_minspan_ratio                   0.0
+  conflicting_pair_ratio                     0.0023012350241251736
+  pair_counted_instances                     16
+  pair_skipped_instances                     0
+  pair_count_limit                           3000
+  patterns_measured                          16
+  occurrence_utility_cv_median               1.1073026842784064
+  occurrence_utility_cv_p90                  1.297040533756533
+  instances_seen                             16
+  occurrences_per_instance_mean              604.3125
+  occurrences_per_instance_max               906
+  interleaving_instance_ratio                1.0
+  interleaving_checked_instances             16
+  oracle_checked_instances                   0
+  oracle_disagreements                       0
+  delta_exact_vs_greedy_positive_ratio       1.0
+  delta_exact_vs_greedy_median               0.044990045142714645
+  delta_exact_vs_greedy_p90                  0.0671808048264256
+  delta_exact_vs_greedy_max                  0.08078550895789946
+  delta_exact_vs_endpoint_dp_positive_ratio  0.75
+  delta_exact_vs_endpoint_dp_median          0.05213702864948416
+  span_max_parameter                         8
+  tracked_positions_median                   8.0
+  tracked_positions_p90                      8.0
+  tracked_positions_max                      8
+run_id=support-ranking_20260825-115258-472
+     k    jaccard        tau      median AU median support    same top1
+    10     0,5385     0,4601     3779767,00         464,00        false
+    20     0,3333     0,4191     2998867,50         401,00        false
+    50     0,5385     0,5031     2323699,75         329,00        false
+   100     0,5267     0,5031     2323699,75         329,00        false
+raw_results=C:\iuoo-rna7\support-ranking_20260825-115258-472\raw_results.csv
+run_id=support-ranking_20260825-115327-101
+     k    jaccard        tau      median AU median support    same top1
+    10     0,5385     0,4887      407144,00         176,00        false
+    20     0,4286     0,4592      324926,75         128,00        false
+    50     0,4925     0,5474      249311,75         115,00        false
+   100     0,5625     0,5474      249311,75         115,00        false
+raw_results=C:\iuoo-rna7\support-ranking_20260825-115327-101\raw_results.csv
+run_id=external-baseline_20260825-115343-199
+baseline=MAUE-Miner (Java port) (java)  dataset=SDB6  k=20  repetitions=5
+  ours        :     68,3 +/- 10,6 ms
+  MAUE (port) :    110,4 +/- 3,3 ms   result=3/1190
+  separation verdict: SEPARATED
+raw_results=C:\iuoo-rna7\external-baseline_20260825-115343-199\raw_results.csv
