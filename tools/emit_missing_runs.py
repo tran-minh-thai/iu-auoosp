@@ -144,7 +144,7 @@ def scenario_aliases(class_of):
     alias = {}
     every_code = set()
     text = path.read_text(encoding="utf-8")
-    for block in re.finditer(r"^  ([A-Za-z0-9_-]+):\n((?:    .*\n|\n)*)", text, re.M):
+    for block in re.finditer(r"^  ([A-Za-z0-9_.-]+):\n((?:    .*\n|\n)*)", text, re.M):
         code, body = block.group(1), block.group(2)
         every_code.add(code)
         runner = re.search(r"runner:\s*(\S+)", body)

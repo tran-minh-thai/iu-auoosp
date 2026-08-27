@@ -21,3 +21,8 @@ datasets/tierD/**    -text
 datasets/tierB/**    -text
 datasets/uci/**      -text
 results-probe/**  -text
+# The index and the exemption list are compared against freshly computed text,
+# so a checkout rule that rewrote their line endings would make the drift check
+# fire on a clean clone -- on the Windows machine, every time.
+RESULTS_INDEX.tsv    -text
+UNTRACEABLE_RUNS.tsv -text

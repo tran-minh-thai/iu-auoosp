@@ -18,8 +18,8 @@
   "code_sha256": "6f4015a993701452",
   "run_key": "898dcf4520cfbf44",
   "dataset": "FIFA",
-  "sequence_file": "<home>\OneDrive\Desktop\iu-aunosp-main\iu-aunosp-main\datasets\FIFA.seq",
-  "utility_file": "<home>\OneDrive\Desktop\iu-aunosp-main\iu-aunosp-main\datasets\FIFA.util",
+  "sequence_file": "<home>\\OneDrive\\Desktop\\iu-aunosp-main\\iu-aunosp-main\\datasets\\FIFA.seq",
+  "utility_file": "<home>\\OneDrive\\Desktop\\iu-aunosp-main\\iu-aunosp-main\\datasets\\FIFA.util",
   "warmup_runs": 3,
   "alphabet_size": 2990
 }

@@ -204,3 +204,65 @@
     where: results/SC33-one-arm-per-jvm/ (holds SC8 runs)
 
 # SC23, SC24: never used -- no document cites them and no artifact carries them.
+
+# ============================================================================
+# EARLY PROBE SCENARIOS -- named before the runner registry existed
+#
+# Six names appear in results-probe/ and in no registry, so nothing explained
+# what they measured or how to run them again. They are declared here from what
+# their artifacts actually contain: the columns each one writes, read off the
+# files, not recalled. None has a runner, none records a command line, and every
+# one predates the run.sh dispatch table, so none can be reproduced as it stands.
+#
+# They are probe runs and stay probe runs. Two of them carry timing columns,
+# which is exactly why they must never be quoted: a duration measured on a
+# development machine answers "is this worth implementing", never "how fast".
+# ============================================================================
+  JOIN-DEPTH:
+    runner: none
+    question: How does the selector behave as the join depth grows?
+    where: results-probe/ (8 runs, 2026-08-07)
+    columns: [k, gap_min, gap_max, span_min, span_max, selector, normalization,
+              quantities_forced_to_one, use_bound1]
+    note: carries timing columns, so probe only; no command line recorded
+  MATCHING-CROSSOVER:
+    runner: none
+    question: Where does dynamic programming overtake matching as span grows?
+    where: results-probe/ (10 runs, 2026-08-07)
+    columns: [span_max, gap_max, instances, sequence_length, workload,
+              occurrences_per_instance, selected_utility_total,
+              ratio_dp_over_matching, separated_beyond_noise]
+    note: carries timing columns, so probe only; no command line recorded
+  LP-GAP:
+    runner: none
+    question: How far above one is the integrality gap, weighted against unit?
+    where: results-probe/ (1 run, 2026-08-08)
+    columns: [instance, setting, occurrences, source, weighted_optimum,
+              weighted_lp_relaxation, weighted_integrality_gap,
+              weighted_gap_above_one, weighted_solver]
+    note: counts only, no timing; superseded by tools/oracle_ilp.py
+  QUANTITY-STRUCTURE:
+    runner: none
+    question: What quantity structure does each candidate database have?
+    where: results-probe/ (2 runs, 2026-08-08)
+    columns: [source, source_sha256, sequences, total_positions, avg_length,
+              alphabet_size, distinct_items_with_quantities,
+              repeated_position_ratio, same_item_pairs_per_sequence]
+    note: counts only, no timing; the same ground the dataset catalogue now covers
+  SC2-PROBE4:
+    runner: none
+    question: What does the regime probe report on the fourth candidate family?
+    where: results-probe/ (4 runs, 2026-08-08)
+    columns: [gap_min, gap_max, span_min, span_max, k, max_pattern_length,
+              sequence_count, alphabet_size, windows_built]
+    note: a measuring round of SC2 given a name of its own, which the numbering
+          convention below now forbids; kept under its original name because
+          renaming an artifact breaks the audit trail
+  TABLE-1.4:
+    runner: none
+    question: What are the size and shape statistics of the candidate databases?
+    where: results-probe/ (1 run, 2026-08-08)
+    columns: [gap_min, gap_max, span_min, span_max, candidate_sample, source,
+              sequences, total_positions, avg_length]
+    note: counts only, no timing; named after a draft table number that no
+          longer exists, which is why a paper number must never name an artifact

@@ -18,7 +18,7 @@
   "code_sha256": "6f4015a993701452",
   "run_key": "af8fd7fa1a6f76a8",
   "dataset": "BMS1",
-  "sequence_file": "<home>\OneDrive\Desktop\iu-aunosp-main\iu-aunosp-main\datasets\BMS1.seq",
+  "sequence_file": "<home>\\OneDrive\\Desktop\\iu-aunosp-main\\iu-aunosp-main\\datasets\\BMS1.seq",
   "subsetting": "order-preserving prefixes; never random samples",
   "sequence_count_axis": "run",
   "sequence_length_axis": "SKIPPED: shortest sequence under 8 positions",

@@ -18,8 +18,8 @@
   "code_sha256": "6f4015a993701452",
   "run_key": "e3647005053ff116",
   "dataset": "SIGN",
-  "sequence_file": "<home>\OneDrive\Desktop\iu-aunosp-main\iu-aunosp-main\datasets\SIGN.seq",
-  "utility_file": "<home>\OneDrive\Desktop\iu-aunosp-main\iu-aunosp-main\datasets\SIGN.util",
+  "sequence_file": "<home>\\OneDrive\\Desktop\\iu-aunosp-main\\iu-aunosp-main\\datasets\\SIGN.seq",
+  "utility_file": "<home>\\OneDrive\\Desktop\\iu-aunosp-main\\iu-aunosp-main\\datasets\\SIGN.util",
   "warmup_runs": 3,
   "alphabet_size": 267
 }

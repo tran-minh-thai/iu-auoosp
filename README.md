@@ -81,6 +81,45 @@ that names no tree writes to `results-probe/`, and the script says so on the way
 past: a destination nobody chose is a probe, not a measurement. Counts that do
 not depend on the machine live in `results-invariant/`.
 
+Each tree declares its role in its own `.artifact-tree` marker, and the tools
+read that line rather than inferring anything from the directory name. A tree
+with no declared role is refused, because guessing is how a probe number reaches
+a timing table.
+
+### Reading the results without walking the trees
+
+`RESULTS_INDEX.tsv` has one row per run across all three trees: which tree and
+role, the scenario and databases it touched, how many rows it wrote, whether any
+column is a timing, and the commit, code digest, data digest, JVM and heap it
+ran under. It is generated, not edited:
+
+```
+python3 tools/inventory_results.py --out RESULTS_INDEX.tsv
+```
+
+Running the same tool with no arguments checks the trees instead of writing, and
+exits non-zero on any of seven findings: a run stored twice, a `run_meta.json`
+no reader parses, a run with no provenance that is not declared in
+`UNTRACEABLE_RUNS.tsv`, an index that has drifted from the trees, an exemption
+matching no run, a timing column in a tree whose role forbids one, and a
+scenario name in neither registry. Each finding prints its denominator, so a
+count of zero can be told apart from a count over nothing.
+
+`UNTRACEABLE_RUNS.tsv` declares the runs written before the runner recorded a
+commit or a code digest. They are named by content digest rather than by run id,
+so a new run cannot inherit an old exemption, and none of them carries a timing
+column -- which is why they cannot be the source of any number in a paper.
+
+`tools/consolidate_results.py` repairs the two faults that are mechanical: the
+same run stored under several results-push parents, and metadata written on
+Windows with unescaped backslashes. It writes nothing without `--apply`, only
+touches duplicate groups whose copies are byte-identical, and verifies each
+metadata repair changed backslashes and nothing else.
+
+Both checkers have fault-injection suites next to them, `tools/test_*.py`.
+Breaking either checker turns its suite red; that is the only evidence they
+check anything.
+
 Repeating a run that has already been done -- same experiment, same flags, same
 data, same code -- is refused with exit code 6, because it only produces a second
 number for a question already answered. Set `IUOO_FORCE=1` when the repetition is

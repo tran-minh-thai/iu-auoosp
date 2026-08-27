@@ -18,7 +18,7 @@
   "code_sha256": "6f4015a993701452",
   "run_key": "844e4291b2083d10",
   "dataset": "ONLINE_RETAIL_II_QTY",
-  "sequence_file": "<home>\OneDrive\Desktop\iu-aunosp-main\iu-aunosp-main\datasets\ONLINE_RETAIL_II_QTY.seq",
+  "sequence_file": "<home>\\OneDrive\\Desktop\\iu-aunosp-main\\iu-aunosp-main\\datasets\\ONLINE_RETAIL_II_QTY.seq",
   "subsetting": "order-preserving prefixes; never random samples",
   "sequence_count_axis": "run",
   "sequence_length_axis": "SKIPPED: shortest sequence under 8 positions",
