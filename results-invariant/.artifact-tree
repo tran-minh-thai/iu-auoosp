@@ -1,2 +1,6 @@
 Everything beneath this file is measurement data, not source.
 The language check does not read it; see tools/check_source_english.py.
+
+role: invariant
+Counts and data properties, so the machine that produced them does not matter.
+The same code over the same data gives the same numbers anywhere.

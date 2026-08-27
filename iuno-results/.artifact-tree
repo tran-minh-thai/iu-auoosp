@@ -1,2 +1,7 @@
 Everything beneath this file is measurement data, not source.
 The language check does not read it; see tools/check_source_english.py.
+
+role: measurement
+A timing here is valid because it came from the measurement machine.
+Nothing else may write into this tree; run.sh reaches it only when the run names
+it through IUOO_RESULTS_DIR.
