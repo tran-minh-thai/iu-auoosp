@@ -70,10 +70,16 @@ bash run.sh internal-utility-gate ONLINE_RETAIL_II_QTY
 bash run.sh ranking-invariance SIGN --k 40
 ```
 
-Each run writes `results/<run_id>/` containing `raw_results.csv` and a
+Each run writes `<tree>/<run_id>/` containing `raw_results.csv` and a
 `run_meta.json` that records the command line, the JVM, the machine, and SHA-256
 hashes of both the input data and the compiled classes. The hashes are what let you
 tell "this number is stale" apart from "the code has changed since".
+
+Which tree depends on who is running. The measurement machine names its own with
+`IUOO_RESULTS_DIR`, and its timings are collected under `iuno-results/`. A run
+that names no tree writes to `results-probe/`, and the script says so on the way
+past: a destination nobody chose is a probe, not a measurement. Counts that do
+not depend on the machine live in `results-invariant/`.
 
 Repeating a run that has already been done -- same experiment, same flags, same
 data, same code -- is refused with exit code 6, because it only produces a second

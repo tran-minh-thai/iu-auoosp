@@ -31,7 +31,30 @@ done
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CLASSES="${ROOT}/core/target/classes"
 DATA="${IUOO_DATA_DIR:-${ROOT}/datasets}"
-OUT="${IUOO_RESULTS_DIR:-${ROOT}/results}"
+# Where the artifact goes. This used to default to results/, a directory that has
+# no role: the timings from the measurement machine live in iuno-results/, the
+# machine-independent counts in results-invariant/, and everything measured while
+# writing code in results-probe/. A forgotten variable therefore wrote a timing
+# into a fourth tree that no reader looks in and no schema constrains, and
+# run_all_experiments.sh refusing to run off the measurement machine did not stop
+# it, because this script can be called directly.
+#
+# So the default is now the probe tree, which is the safe direction: a run whose
+# destination nobody chose is a run nobody promised was measured. The measurement
+# machine names its own destination, as the runbook shows, and is unaffected.
+if [ -n "${IUOO_RESULTS_DIR:-}" ]; then
+  OUT="${IUOO_RESULTS_DIR}"
+elif [ "${IUOO_DEDICATED_MACHINE:-}" = "1" ]; then
+  echo "REFUSED: this run declares a measurement machine (IUOO_DEDICATED_MACHINE=1)" >&2
+  echo "         but names no destination, so it would fall back to the probe tree" >&2
+  echo "         and its timings would read as a probe. Set IUOO_RESULTS_DIR to the" >&2
+  echo "         directory this session should write, then run again." >&2
+  exit 12
+else
+  OUT="${ROOT}/results-probe"
+  echo "note: no IUOO_RESULTS_DIR set, so this run writes to ${OUT}" >&2
+  echo "      (timings from there are probes, not measurements)" >&2
+fi
 
 EXPERIMENTS="
 correctness            RunCorrectness           generates its own inputs
