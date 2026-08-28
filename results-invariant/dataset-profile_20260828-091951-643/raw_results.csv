@@ -1,0 +1,2 @@
+run_id,scenario,dataset,gap_min,gap_max,span_min,span_max,candidate_sample,source,sequences,total_positions,avg_length,max_length,alphabet_size,quantity_mean,quantity_cv_pooled,local_roughness,roughness_span,occurrences_per_length2_candidate,occurrences_per_length3_candidate,machine_invariant
+dataset-profile_20260828-091951-643,dataset-profile,baby,0,2,2,8,400,datasets/nettree/baby,359,15602,43.459610027855156,454,6,8.262081784386616,0.504981119042009,0.44581014605456953,8,2947.575,2432.1425,true

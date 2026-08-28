@@ -76,6 +76,7 @@ bound-criterion        RunBoundCriterion        is the a priori bound usable
 regime-probe           RunProbes                which regime makes the gap large
 adaptive-selector      RunAdaptiveSelector      adaptive selector, three exact routes
 external-baseline      RunExternalBaseline      comparison against MAUE-Miner
+dataset-profile        RunDatasetTable          size, alphabet, quantity spread, roughness
 "
 
 class_for () {

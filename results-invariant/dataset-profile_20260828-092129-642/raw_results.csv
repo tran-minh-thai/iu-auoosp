@@ -1,0 +1,2 @@
+run_id,scenario,dataset,gap_min,gap_max,span_min,span_max,candidate_sample,source,sequences,total_positions,avg_length,max_length,alphabet_size,quantity_mean,quantity_cv_pooled,local_roughness,roughness_span,occurrences_per_length2_candidate,occurrences_per_length3_candidate,machine_invariant
+dataset-profile_20260828-092129-642,dataset-profile,COV_ivtcov,0,2,2,8,400,datasets/nettree/COV_ivtcov,1,29903,29903.0,29903,4,153793.58990736716,0.4453704739404122,0.05274616314793005,8,6212.885,4901.955,true

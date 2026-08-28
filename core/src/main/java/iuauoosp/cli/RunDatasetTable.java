@@ -10,6 +10,7 @@ import iuauoosp.model.Pattern;
 import iuauoosp.model.QDatabase;
 import iuauoosp.model.QSequence;
 import iuauoosp.occurrence.OccurrenceEnumerator;
+import iuauoosp.select.ExactSelectionPolicy;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -63,12 +64,36 @@ public final class RunDatasetTable {
                 parsed.getInt("span-min", 2),
                 parsed.getInt("span-max", 8));
 
+        int maxPatternLength = parsed.getInt("max-pattern-length", 4);
+        // Two ways in, because two callers need different shapes. The batch form
+        // --datasets name=base,name=base walks a whole family in one process,
+        // which is how the characteristics table was first built. The single form
+        // --sequences/--utilities/--dataset is what run.sh dispatches, and every
+        // other runner here speaks it; without it this class cannot be reached
+        // through the dispatch table at all, which is why it sat unregistered.
         List<String> specs = new ArrayList<>();
-        for (String token : parsed.require("datasets").split(",")) {
-            specs.add(token.trim());
+        String batch = parsed.get("datasets", "");
+        if (!batch.isEmpty()) {
+            for (String token : batch.split(",")) {
+                specs.add(token.trim());
+            }
+        } else {
+            String sequences = parsed.require("sequences");
+            if (!sequences.endsWith(".seq")) {
+                throw new IllegalArgumentException(
+                        "--sequences must name a .seq file so the .util beside it can be "
+                        + "found; got " + sequences);
+            }
+            String base = sequences.substring(0, sequences.length() - ".seq".length());
+            specs.add(parsed.get("dataset", Path.of(base).getFileName().toString())
+                    + "=" + base);
         }
 
-        RunMetadata metadata = RunMetadata.create("TABLE-1.4", parsed.get("label", ""));
+        // Named for what it measures. The old id was a draft table number of the
+        // paper, which dies the moment the paper renumbers and which carried that
+        // number into every artifact this runner wrote. Artifacts already written
+        // keep the old id: renaming them would break the audit trail.
+        RunMetadata metadata = RunMetadata.create("dataset-profile", parsed.get("label", ""));
         metadata.put("candidate_sample", sampleSize);
         metadata.put("seed", seed);
         metadata.put("constraints", "gap[" + constraints.gapMin() + "," + constraints.gapMax()
@@ -78,9 +103,9 @@ public final class RunDatasetTable {
         metadata.writeTo(runDir);
 
         System.out.println("run_id=" + metadata.runId());
-        System.out.printf("%-16s %9s %11s %9s %12s %12s %10s %10s%n",
+        System.out.printf("%-16s %9s %11s %9s %12s %12s %10s %10s %10s%n",
                 "dataset", "seqs", "positions", "alphabet", "avg_len", "max_len",
-                "occ/m=2", "occ/m=3");
+                "occ/m=2", "occ/m=3", "roughness");
 
         try (ResultWriter out = new ResultWriter(runDir.resolve("raw_results.csv"), metadata)) {
             for (String spec : specs) {
@@ -90,15 +115,18 @@ public final class RunDatasetTable {
                 QDatabase db = DatabaseLoader.load(name, Path.of(base + ".seq"), Path.of(base + ".util"));
 
                 QDatabase.Characteristics c = db.characteristics();
+                int span = ExactSelectionPolicy.spanFor(
+                        maxPatternLength, constraints.gapMax(), constraints.spanMax());
                 PositionDictionary dictionary = PositionDictionary.build(db);
                 int[] alphabet = alphabetOf(db);
 
                 double occ2 = meanOccurrences(db, dictionary, constraints, alphabet, 2, sampleSize, seed);
                 double occ3 = meanOccurrences(db, dictionary, constraints, alphabet, 3, sampleSize, seed);
 
-                System.out.printf("%-16s %9d %11d %9d %12.2f %12d %10.2f %10.2f%n",
+                double roughness = ExactSelectionPolicy.localRoughness(db, span);
+                System.out.printf("%-16s %9d %11d %9d %12.2f %12d %10.2f %10.2f %10.4f%n",
                         name, c.sequenceCount(), c.totalLength(), c.alphabetSize(),
-                        c.avgLength(), c.maxLength(), occ2, occ3);
+                        c.avgLength(), c.maxLength(), occ2, occ3, roughness);
 
                 Map<String, Object> configuration = new LinkedHashMap<>();
                 configuration.put("dataset", name);
@@ -116,6 +144,13 @@ public final class RunDatasetTable {
                 measured.put("alphabet_size", c.alphabetSize());
                 measured.put("quantity_mean", c.quantityMean());
                 measured.put("quantity_cv_pooled", c.quantityCv());
+                // The roughness the selection policy itself adjudicates on. Taken
+                // from that class rather than recomputed here: a second copy of
+                // this definition already existed once in an analysis script and
+                // disagreed with this one on BMS1, and the table then described
+                // the script instead of the policy.
+                measured.put("local_roughness", roughness);
+                measured.put("roughness_span", span);
                 measured.put("occurrences_per_length2_candidate", occ2);
                 measured.put("occurrences_per_length3_candidate", occ3);
 

@@ -87,8 +87,13 @@ FUNCTION_WORDS = re.compile(
 
 PAPER_NUMBER = re.compile(
     r"§\s*\d"
+    # The separator is not only whitespace. A scenario id written TABLE-1.4 --
+    # a draft table number of the paper, embedded in a Java string and carried
+    # into every artifact it wrote -- passed this gate for weeks because the
+    # pattern demanded a space. Hyphen and dot are allowed here; underscore is
+    # not, because identifiers such as hash_table_2 are ordinary code.
     r"|\b(?:theorem|lemma|definition|proposition|corollary|equation|section|table)"
-    r"\s+\d",
+    r"[\s.\-]+\d",
     re.IGNORECASE,
 )
 

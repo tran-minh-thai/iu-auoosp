@@ -331,7 +331,7 @@ public final class RunCorrectness {
                 }
             }
         }
-        writeVerification(out, "theorem-2-matching-exactness", settings.size(),
+        writeVerification(out, "matching-exactness-at-length-two", settings.size(),
                 "instances", instances, "delegated_to_general_selector", delegated,
                 disagreements, 0);
         System.out.printf("%nBound safety  %d instances, %d delegated, %d mismatches%n",
@@ -406,7 +406,7 @@ public final class RunCorrectness {
                 }
             }
         }
-        writeVerification(out, "theorem-4-5-6-bound-safety", settings.size(),
+        writeVerification(out, "bound-never-below-attainable", settings.size(),
                 "pattern_extension_pairs", pairs, "candidate2_violations", violationsTwo,
                 violationsOne, violationsTwo);
         System.out.printf("Bound     %d (pattern, extension) pairs, violations: candidate 1 = %d, candidate 2 = %d%n",
