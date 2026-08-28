@@ -37,10 +37,33 @@ PATH="${ROOT}/apache-maven-3.9.16/bin:$PATH" bash run.sh build clean >>"${LOG}" 
 echo "  commit: $(git rev-parse --short HEAD)" | tee -a "${LOG}"
 # A dirty tree makes the commit recorded beside every number describe code that
 # did not run, which is worse than recording nothing: nobody thinks to ask.
-if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
-  git status --short >>"${LOG}" 2>&1
+#
+# The refusal names the files and says what kind of difference each one has. A
+# guard that only says "something is dirty" sends the reader to the log to find
+# out what, and the first version of this one did exactly that.
+dirty="$(git status --porcelain --untracked-files=no)"
+if [ -n "${dirty}" ]; then
+  { echo "  the following tracked files differ from the commit:"
+    echo "${dirty}" | sed 's/^/    /'
+    echo
+    echo "  what kind of difference each one has:"
+    git diff --name-only | while read -r f; do
+      [ -n "${f}" ] || continue
+      if [ -z "$(git diff --ignore-all-space -- "${f}")" ]; then
+        kind="whitespace or line endings only"
+      else
+        kind="$(git diff --numstat -- "${f}" | awk '{print $1" added, "$2" removed"}')"
+      fi
+      mode_old="$(git ls-files -s -- "${f}" | awk '{print $1}')"
+      printf '    %-40s %s (mode in index %s)\n' "${f}" "${kind}" "${mode_old}"
+    done; } 2>&1 | tee -a "${LOG}"
   die "the working tree has uncommitted changes, so the commit stamped on these
-  numbers would not describe the code that produced them. Commit or stash first."
+  numbers would not describe the code that produced them.
+
+  If the differences above are whitespace or line endings only, the fix is once
+  and for all:   git config core.autocrlf input   then   git checkout -- .
+  If a mode changed and nothing else:               git config core.fileMode false
+  If the content really changed, commit or stash it before measuring."
 fi
 
 say "ABLATION -- 14 arms, one run per database  ($(date '+%H:%M:%S'))"
