@@ -115,6 +115,11 @@ public final class RegimeProbes {
         row.put("removed_by_gap_ratio", ratio(unconstrained - gapOnly, unconstrained));
         row.put("removed_by_minspan_ratio", ratio(gapOnly - full, unconstrained));
         row.put("conflicting_pair_ratio", ratio(conflictingPairs, totalPairs));
+        // The numerator and denominator behind that ratio. Without them a reader
+        // cannot tell 0.4957 over a thousand pairs from 0.4957 over a million,
+        // and the manuscript could not state the order of magnitude it rests on.
+        row.put("conflicting_pairs", conflictingPairs);
+        row.put("total_pairs", totalPairs);
         row.put("pair_counted_instances", pairCounted);
         row.put("pair_skipped_instances", pairSkipped);
         row.put("pair_count_limit", pairCountLimit);
@@ -185,6 +190,11 @@ public final class RegimeProbes {
         long oracleDisagreements = 0;
         long occurrenceTotal = 0;
         long occurrenceMax = 0;
+        long undercountInstances = 0;
+        long greedyUndercounts = 0;
+        long exactCardinalityTotal = 0;
+        long greedyCardinalityTotal = 0;
+        int worstShortfall = 0;
 
         for (Pattern p : patterns) {
             for (QSequence s : db.sequences()) {
@@ -204,8 +214,23 @@ public final class RegimeProbes {
                         instancesWithInterleaving++;
                     }
                 }
+                // The cardinality tier, measured on this same instance rather
+                // than in another scenario on another pool. The manuscript pairs
+                // "greedy picks the right number" with "greedy picks the wrong
+                // set", and those two came from two runs over two pattern pools,
+                // so the pairing could not be checked. Here one loop, one pool,
+                // one set of occurrences answers both.
+                SelectionResult greedyPick = greedy.select(occ, false);
+                undercountInstances++;
+                exactCardinalityTotal += best.selectedCount();
+                greedyCardinalityTotal += greedyPick.selectedCount();
+                if (greedyPick.selectedCount() < best.selectedCount()) {
+                    greedyUndercounts++;
+                    worstShortfall = Math.max(worstShortfall,
+                            best.selectedCount() - greedyPick.selectedCount());
+                }
                 if (best.totalUtility() > 0) {
-                    vsGreedy.add((best.totalUtility() - greedy.select(occ, false).totalUtility())
+                    vsGreedy.add((best.totalUtility() - greedyPick.totalUtility())
                             / best.totalUtility());
                     vsEndpoint.add((best.totalUtility() - endpointDp.select(occ, false).totalUtility())
                             / best.totalUtility());
@@ -229,6 +254,20 @@ public final class RegimeProbes {
         row.put("oracle_disagreements", oracleDisagreements);
         row.put("delta_exact_vs_greedy_positive_ratio",
                 ratio(vsGreedy.stream().filter(d -> d > 1e-12).count(), vsGreedy.size()));
+        row.put("delta_exact_vs_greedy_instances", vsGreedy.size());
+        // Cardinality against value, on the instances just measured. The
+        // denominator differs from SC5's on three counts and the difference is
+        // not a detail: this pool is the mined top-k at one pattern length, SC5
+        // mines with quantities forced to one, and SC5 admits an instance with a
+        // single occurrence while this one needs two. A single occurrence cannot
+        // be undercounted, so admitting those can only pull a rate down.
+        row.put("greedy_undercount_instances", undercountInstances);
+        row.put("greedy_undercount_positive_ratio",
+                ratio(greedyUndercounts, undercountInstances));
+        row.put("greedy_undercounting_instances", greedyUndercounts);
+        row.put("exact_cardinality_total", exactCardinalityTotal);
+        row.put("greedy_cardinality_total", greedyCardinalityTotal);
+        row.put("greedy_worst_shortfall", worstShortfall);
         row.put("delta_exact_vs_greedy_median", median(vsGreedy));
         row.put("delta_exact_vs_greedy_p90", percentile(vsGreedy, 0.90));
         row.put("delta_exact_vs_greedy_max",
@@ -288,8 +327,19 @@ public final class RegimeProbes {
         return new OccurrenceEnumerator(dictionary, c, true, counters).enumerate(p, s);
     }
 
+    /**
+     * A ratio, or NaN when there is nothing to divide by.
+     *
+     * <p>This used to return 0.0 on an empty denominator, which made "measured
+     * and found to be zero" and "no denominator, so no measurement" print the
+     * same digits. Two databases whose length-two mined patterns have no
+     * occurrence at all then read 0.000000 beside six real zeros, and a report
+     * listed all eight side by side. NaN is loud in a way 0.0 is not, and every
+     * ratio here now carries its denominator in a column of its own so the
+     * reader never has to trust the ratio alone.
+     */
     private static double ratio(long numerator, long denominator) {
-        return denominator == 0 ? 0.0 : (double) numerator / denominator;
+        return denominator == 0 ? Double.NaN : (double) numerator / denominator;
     }
 
     private static double median(List<Double> values) {

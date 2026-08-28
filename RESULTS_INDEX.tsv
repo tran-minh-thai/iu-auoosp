@@ -370,6 +370,14 @@ results-invariant	invariant	regime-probe_20260828-095450-741	mined_k50_pairlimit
 results-invariant	invariant	regime-probe_20260828-095453-361	mined_k50_pairlimit10000_2026-08-28	csv	1	regime-probe	SIGN	no	d1a893cae8ca	clean	b173e62bce78d973	c1:9c3ff35342f58c42	Mac OS X	26.0.1	8589934592		yes	fa66db1f2f6f78d9
 results-invariant	invariant	regime-probe_20260828-095520-729	mined_k50_pairlimit10000_2026-08-28	csv	1	regime-probe	FIFA	no	d1a893cae8ca	clean	b173e62bce78d973	c1:83b16567d2f6fd81	Mac OS X	26.0.1	8589934592		yes	6534f000f66bffa0
 results-invariant	invariant	regime-probe_20260828-095524-558	mined_k50_pairlimit10000_2026-08-28	csv	1	regime-probe	BMS1	no	d1a893cae8ca	clean	b173e62bce78d973	c1:e458d9ea52c34bba	Mac OS X	26.0.1	8589934592		yes	4777a79320e2015c
+results-invariant	invariant	regime-probe_20260828-111844-844	mined_k50_twotier_2026-08-28	csv	1	regime-probe	COV_ivtcov	no	357a57f68cd5	modified	a4768b5b3531966a	c1:6110009ccab308bd	Mac OS X	26.0.1	8589934592		yes	4014292c2845273f
+results-invariant	invariant	regime-probe_20260828-111913-899	mined_k50_twotier_2026-08-28	csv	1	regime-probe	DNA1_gnomad	no	357a57f68cd5	modified	a4768b5b3531966a	c1:f3ccc87eb066bdcc	Mac OS X	26.0.1	8589934592		yes	3e9ea7c6fc03a4f3
+results-invariant	invariant	regime-probe_20260828-111915-824	mined_k50_twotier_2026-08-28	csv	1	regime-probe	baby	no	357a57f68cd5	modified	a4768b5b3531966a	c1:10e59b7656331546	Mac OS X	26.0.1	8589934592		yes	98c5f6a6f05dfcdd
+results-invariant	invariant	regime-probe_20260828-111934-228	mined_k50_twotier_2026-08-28	csv	1	regime-probe	ONLINE_RETAIL_II_QTY	no	357a57f68cd5	modified	a4768b5b3531966a	c1:82281595e14abb3b	Mac OS X	26.0.1	8589934592		yes	e85fe94a73ea1f16
+results-invariant	invariant	regime-probe_20260828-111942-078	mined_k50_twotier_2026-08-28	csv	1	regime-probe	ONLINE_RETAIL_II_ALL	no	357a57f68cd5	modified	a4768b5b3531966a	c1:bb0d581b34caaf89	Mac OS X	26.0.1	8589934592		yes	04a2aaf51cfc8f55
+results-invariant	invariant	regime-probe_20260828-111944-552	mined_k50_twotier_2026-08-28	csv	1	regime-probe	SIGN	no	357a57f68cd5	modified	a4768b5b3531966a	c1:9c3ff35342f58c42	Mac OS X	26.0.1	8589934592		yes	2ad1414578b41c8e
+results-invariant	invariant	regime-probe_20260828-112008-984	mined_k50_twotier_2026-08-28	csv	1	regime-probe	FIFA	no	357a57f68cd5	modified	a4768b5b3531966a	c1:83b16567d2f6fd81	Mac OS X	26.0.1	8589934592		yes	9d0e604f147f85f8
+results-invariant	invariant	regime-probe_20260828-112012-730	mined_k50_twotier_2026-08-28	csv	1	regime-probe	BMS1	no	357a57f68cd5	modified	a4768b5b3531966a	c1:e458d9ea52c34bba	Mac OS X	26.0.1	8589934592		yes	5108e90f22e8f5d2
 results-invariant	invariant	two_class_2026-08-24		none	0			no		clean							yes	bf866c66c134c409
 results-invariant	invariant	two_class_2026-08-24-corrected		none	0			no		clean							yes	c24ffb97a5b283fd
 results-probe	probe	DANHMUC_20260812-140757	dev-machine-2026-08	none	0			no		clean							yes	d9ca9236f48ac791
