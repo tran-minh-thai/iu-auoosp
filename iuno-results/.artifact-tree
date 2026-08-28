@@ -5,3 +5,30 @@ role: measurement
 A timing here is valid because it came from the measurement machine.
 Nothing else may write into this tree; run.sh reaches it only when the run names
 it through IUOO_RESULTS_DIR.
+
+WHERE THE PATHS IN THESE ARTIFACTS POINT
+
+The working tree on the measurement machine has moved twice, so the paths every
+run_meta.json records are the paths of their day and not of today:
+
+  <home>\OneDrive\Desktop\iu-aunosp-main\...   32 runs, 2026-08-14 to 08-15
+  C:\iu-aunosp                                      166 runs, 2026-08-16 to 08-26
+  C:\iu-auoosp  (current, confirmed 2026-08-28)       0 runs so far
+
+They are one tree under three names, renamed as the algorithm was renamed from
+AUNOSP to AUOOSP. A reader who looks for the recorded path today will not find
+it, and that is expected rather than a sign the artifact is wrong.
+
+The path is not what identifies the input in any case: dataset_sha256 is, and it
+hashes content only, so the same data checked out anywhere gives the same digest.
+That is why the moves cost nothing.
+
+The first location sat inside a OneDrive folder, so the code there arrived by
+file sync rather than by git. Measured rather than assumed, that turned out to
+cost less than it sounds: all 32 of those runs record a commit, a code digest
+and a data digest. What they lack is git_tree, the clean-or-modified field,
+which did not exist yet -- so for those runs alone it cannot be said whether the
+tree was edited, and a synced tree makes that more likely than a pulled one. The
+code digest still pins what ran, because it hashes the compiled classes rather
+than the source, so a dirty tree changes the digest instead of hiding behind the
+commit.
