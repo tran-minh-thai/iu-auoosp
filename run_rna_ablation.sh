@@ -1,0 +1,128 @@
+#!/usr/bin/env bash
+# The ablation the two genome databases still need, in one run each.
+#
+#   bash run_rna_ablation.sh
+#
+# WHY ONE RUN AND NOT TWO. The manuscript says of its ablation column that all
+# fourteen cells come from one run against one reference. What exists today for
+# these two databases is thirteen arms in one run and one arm in another, so
+# stitching them into a column would make that sentence false for it. Fourteen
+# arms measured together against a single reference is the whole point of this
+# script, and it is checked before anything is published rather than trusted.
+#
+# The run writes into its own tree and is published from there, so a failure
+# leaves nothing half-merged into the results.
+set -u
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "${ROOT}"
+OUT=/c/iuoo-rna-abl
+LOG="${ROOT}/run-rna-ablation-$(date +%Y%m%d-%H%M%S).log"
+
+ARMS="bound=none,bound=candidate1,posdict,raise,patternjoin,incdp,matching2,reachable-extensions,lemmaA=endpoints,feasibility-test,parent-link,index-intersection,bitset-lemmaA,primitive-table"
+DATABASES="COV_rna24w COV_rna07w"
+
+say () { printf '\n=== %s ===\n' "$*" | tee -a "${LOG}"; }
+die () { printf '\nSTOPPED: %s\n' "$*" | tee -a "${LOG}"; exit 1; }
+
+{ echo "run_rna_ablation.sh"
+  echo "started : $(date '+%Y-%m-%d %H:%M:%S %z')"
+  echo "host    : $(hostname)"
+  echo "out     : ${OUT}"; } > "${LOG}"
+
+say "UPDATE AND BUILD"
+git pull >>"${LOG}" 2>&1 || die "git pull failed. Nothing ran."
+PATH="${ROOT}/apache-maven-3.9.16/bin:$PATH" bash run.sh build clean >>"${LOG}" 2>&1 \
+  || die "build failed. See ${LOG}"
+echo "  commit: $(git rev-parse --short HEAD)" | tee -a "${LOG}"
+# A dirty tree makes the commit recorded beside every number describe code that
+# did not run, which is worse than recording nothing: nobody thinks to ask.
+if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+  git status --short >>"${LOG}" 2>&1
+  die "the working tree has uncommitted changes, so the commit stamped on these
+  numbers would not describe the code that produced them. Commit or stash first."
+fi
+
+say "ABLATION -- 14 arms, one run per database  ($(date '+%H:%M:%S'))"
+echo "  Estimated a few minutes per database. That is EXTRAPOLATED from the BMS1" | tee -a "${LOG}"
+echo "  run, not measured here: these two are 9692 and 3225 positions against" | tee -a "${LOG}"
+echo "  149638, and most of the BMS1 time was one arm. If pattern joining runs" | tee -a "${LOG}"
+echo "  long it stops on its own budget and reports OVER_TIME rather than hanging." | tee -a "${LOG}"
+started=${SECONDS}
+env IUOO_RESULTS_DIR="${OUT}" IUOO_DEDICATED_MACHINE=1 \
+    IUOO_EXPERIMENTS=ablation IUOO_ABLATION_ARMS="${ARMS}" \
+    IUOO_DATABASES="${DATABASES}" bash run_all_experiments.sh >>"${LOG}" 2>&1 \
+  || die "the ablation failed after $(( (SECONDS - started) / 60 )) min. See ${LOG}"
+printf '  done in %d min\n' "$(( (SECONDS - started) / 60 ))" | tee -a "${LOG}"
+
+say "CHECK -- fourteen arms, one run, one reference"
+python -c "
+import csv, glob, os, sys
+
+want = ${#DATABASES} and '''${DATABASES}'''.split()
+arms = '''${ARMS}'''.split(',')
+files = sorted(glob.glob(os.path.join('''${OUT}''', 'ablation_*', 'raw_results.csv')))
+if not files:
+    raise SystemExit('no ablation run under ${OUT}; nothing to check')
+
+# Group by database, and record which run directory each row came from. A cell
+# that came from a second directory is exactly what this check exists to catch.
+seen = {}
+for path in files:
+    for row in csv.DictReader(open(path, encoding='utf-8-sig')):
+        seen.setdefault(row['dataset'], []).append((row, os.path.basename(os.path.dirname(path))))
+
+bad = 0
+for name in want:
+    rows = seen.get(name, [])
+    if not rows:
+        print(f'{name:14s} FAIL  no rows at all')
+        bad += 1
+        continue
+    runs = {d for _, d in rows}
+    refs = {round(float(r['reference_mean_ms']), 3) for r, _ in rows}
+    flags = [r['flag'] for r, _ in rows]
+    missing = [a for a in arms if a not in flags]
+    over = [r['flag'] for r, _ in rows if r.get('arm_over_time') == 'true']
+    ok = len(rows) == len(arms) and not missing and len(runs) == 1 and len(refs) == 1
+    print(f'{name:14s} {\"ok  \" if ok else \"FAIL\"}  rows={len(rows)}/{len(arms)}  '
+          f'runs={len(runs)}  references={len(refs)}  over_time={len(over)}')
+    if missing:
+        print(f'{\"\":14s}       missing arms: {\", \".join(missing)}')
+    if len(runs) != 1:
+        print(f'{\"\":14s}       spread over {len(runs)} run directories: {\", \".join(sorted(runs))}')
+    if len(refs) != 1:
+        print(f'{\"\":14s}       {len(refs)} distinct references: {sorted(refs)}')
+    if over:
+        print(f'{\"\":14s}       cut by the time budget, reported as a lower bound: {\", \".join(over)}')
+    bad += 0 if ok else 1
+print()
+print(f'{len(want) - bad} of {len(want)} databases have fourteen arms in one run '
+      f'against one reference.')
+sys.exit(1 if bad else 0)
+" 2>&1 | tee -a "${LOG}"
+if [ "${PIPESTATUS[0]}" -ne 0 ]; then
+  die "the run does not meet the condition it was made for, so it is NOT published.
+  The tree is left at ${OUT} to look at. Report the check output above."
+fi
+
+say "PUBLISH AND PUSH"
+# push_results.sh commits the tree and runs git push itself. It is checked here
+# rather than trusted: a push that failed on the network leaves the results
+# sitting in a local commit nobody else can see, and the run would look finished.
+bash push_results.sh "${OUT}" >>"${LOG}" 2>&1 || die "publishing failed. See ${LOG}"
+git fetch -q origin >>"${LOG}" 2>&1 || die "results committed but could not reach the remote to confirm."
+local_head="$(git rev-parse HEAD)"
+remote_head="$(git rev-parse origin/main 2>/dev/null || echo none)"
+echo "  commit : $(git log --oneline -1)" | tee -a "${LOG}"
+if [ "${local_head}" != "${remote_head}" ]; then
+  die "the results are committed but NOT on the remote.
+  local  ${local_head}
+  origin ${remote_head}
+  Run: git push origin HEAD"
+fi
+echo "  pushed : origin/main is at $(git rev-parse --short HEAD)" | tee -a "${LOG}"
+
+say "DONE  ($(date '+%H:%M:%S'), $(( SECONDS / 60 )) min total)"
+echo "Report back the check table above and this log:" | tee -a "${LOG}"
+echo "  ${LOG}" | tee -a "${LOG}"

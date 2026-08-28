@@ -23,6 +23,20 @@ already completed are not repeated here; the run log records them.
 > command here failed at the first `cd`.
 
 cd /c/iu-aunosp && git pull && bash run_pending_sessions.sh
+
+## Next run: the ablation the two genome databases still need
+
+One command. It pulls, builds, refuses a dirty tree, runs fourteen arms per
+database in a single run, checks that they really landed in one run against one
+reference, and publishes and pushes only if that check passes.
+
+```
+cd /c/iu-aunosp && git pull && bash run_rna_ablation.sh
+```
+
+If the check fails the results stay in `/c/iuoo-rna-abl` and nothing is
+published, which is the intended outcome: a column stitched from two runs would
+make the manuscript's own sentence about that column false.
 ```
 
 That script does the pull, the build, all five sessions in order, the column
