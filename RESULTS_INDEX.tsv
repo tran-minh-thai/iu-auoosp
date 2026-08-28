@@ -219,6 +219,15 @@ iuno-results	measurement	threshold-miss_20260818-095748-006	20260818-130456	csv	
 iuno-results	measurement	threshold-miss_20260818-095814-873	20260818-130456	csv	12	threshold-miss	SIGN	no	c141ecd137ac	modified	d30cb10dfcb5ac7a	1b896bbd6fcb5fdd	Windows 11	21.0.12	8589934592		yes	007e2c2491c5f162
 iuno-results	measurement	threshold-miss_20260818-095834-066	20260818-130456	csv	12	threshold-miss	baby	no	c141ecd137ac	modified	d30cb10dfcb5ac7a	3db9145827b8440c	Windows 11	21.0.12	8589934592		yes	9a04b4600a2e977c
 iuno-results	measurement	worst-case_20260818-145241-080	20260818-130533	csv	8	worst-case		no	c141ecd137ac	modified			Windows 11	21.0.12	8589934592		yes	9aba02ee2f63471c
+results-invariant	invariant	dataset-profile_20260828-091948-524		csv	1	dataset-profile	DNA1_gnomad	no	5c7a1fe0baea	modified	b173e62bce78d973	c1:f3ccc87eb066bdcc	Mac OS X	26.0.1	8589934592		yes	93319153895f43ff
+results-invariant	invariant	dataset-profile_20260828-091950-311		csv	1	dataset-profile	RPL7A_geuv	no	5c7a1fe0baea	modified	b173e62bce78d973	c1:610a9442509206c5	Mac OS X	26.0.1	8589934592		yes	de557a6fe6e0b632
+results-invariant	invariant	dataset-profile_20260828-091951-643		csv	1	dataset-profile	baby	no	5c7a1fe0baea	modified	b173e62bce78d973	c1:10e59b7656331546	Mac OS X	26.0.1	8589934592		yes	ddbd2d24d930435e
+results-invariant	invariant	dataset-profile_20260828-091952-963		csv	1	dataset-profile	ONLINE_RETAIL_II_QTY	no	5c7a1fe0baea	modified	b173e62bce78d973	c1:82281595e14abb3b	Mac OS X	26.0.1	8589934592		yes	8dcb1e1842a67f8d
+results-invariant	invariant	dataset-profile_20260828-091956-875		csv	1	dataset-profile	ONLINE_RETAIL_II_ALL	no	5c7a1fe0baea	modified	b173e62bce78d973	c1:bb0d581b34caaf89	Mac OS X	26.0.1	8589934592		yes	0fe481d254aafd02
+results-invariant	invariant	dataset-profile_20260828-091958-952		csv	1	dataset-profile	SIGN	no	5c7a1fe0baea	modified	b173e62bce78d973	c1:9c3ff35342f58c42	Mac OS X	26.0.1	8589934592		yes	609b167d22bd2131
+results-invariant	invariant	dataset-profile_20260828-092000-268		csv	1	dataset-profile	FIFA	no	5c7a1fe0baea	modified	b173e62bce78d973	c1:83b16567d2f6fd81	Mac OS X	26.0.1	8589934592		yes	1e52396c63c585e1
+results-invariant	invariant	dataset-profile_20260828-092007-735		csv	1	dataset-profile	BMS1	no	5c7a1fe0baea	modified	b173e62bce78d973	c1:e458d9ea52c34bba	Mac OS X	26.0.1	8589934592		yes	149cb540be343bf4
+results-invariant	invariant	dataset-profile_20260828-092129-642		csv	1	dataset-profile	COV_ivtcov	no	5c7a1fe0baea	modified	b173e62bce78d973	c1:6110009ccab308bd	Mac OS X	26.0.1	8589934592		yes	888ef0612214c2cc
 results-invariant	invariant	j1_2026-08-24		none	0			no		clean							yes	bdbf5aee400a6929
 results-invariant	invariant	ladder_definition_2026-08-24		none	0			no		clean							yes	e4aae6048c9398be
 results-invariant	invariant	mined_patterns_2026-08-25		none	0			no		clean	18172eb5b4c8a021						yes	2b0c6f8da704bd82
