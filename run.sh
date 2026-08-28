@@ -52,8 +52,12 @@ elif [ "${IUOO_DEDICATED_MACHINE:-}" = "1" ]; then
   exit 12
 else
   OUT="${ROOT}/results-probe"
-  echo "note: no IUOO_RESULTS_DIR set, so this run writes to ${OUT}" >&2
-  echo "      (timings from there are probes, not measurements)" >&2
+  # Not for `run.sh build`, which writes no results at all. Printing a
+  # destination there says the build is about to measure something.
+  if [ "${1:-}" != "build" ]; then
+    echo "note: no IUOO_RESULTS_DIR set, so this run writes to ${OUT}" >&2
+    echo "      (timings from there are probes, not measurements)" >&2
+  fi
 fi
 
 EXPERIMENTS="

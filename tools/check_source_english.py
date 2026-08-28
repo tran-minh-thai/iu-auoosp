@@ -58,6 +58,7 @@ from __future__ import annotations
 
 import re
 import subprocess
+import pathlib
 import sys
 import tempfile
 import tokenize
@@ -198,6 +199,17 @@ def written_by_a_run(relative: str, marker_directories: set[str]) -> bool:
         directory = str(Path(directory).parent)
 
 
+def relative_key(path, root) -> str:
+    """The path of `path` under `root`, in the form git ls-files uses.
+
+    Forward slashes, always. str() on a Windows path gives backslashes, and the
+    strings this is compared against come from git, which never does -- so on
+    Windows the comparison silently never matched. Kept as its own function so
+    the self-test can hand it Windows paths on any machine and see the answer.
+    """
+    return path.relative_to(root).as_posix()
+
+
 def files_in_scope(tree: Tree) -> list[str]:
     # This file is exempt from its own check, and cannot be anything else: the
     # self-test has to contain one real instance of every fault it injects, and
@@ -205,7 +217,13 @@ def files_in_scope(tree: Tree) -> list[str]:
     # file's own identity rather than its name, so it survives a rename and
     # covers nothing else; the report prints it so that it stays visible.
     try:
-        self_relative = str(Path(__file__).resolve().relative_to(tree.root))
+        # as_posix, not str. The paths on the other side of this comparison come
+        # from git ls-files, which always uses forward slashes; str() gives
+        # backslashes on Windows, so the comparison never matched there and this
+        # file was scanned like any other. It contains one real instance of every
+        # fault by design, so the gate refused its own repository on that machine
+        # -- and the response had been to disable the gate rather than fix it.
+        self_relative = relative_key(Path(__file__).resolve(), tree.root)
     except ValueError:
         # Checking a repository this file does not live in, which happens only
         # in the self-test. Nothing to exempt there.
@@ -497,8 +515,10 @@ def each_mode_reads_its_own_tree() -> list[str]:
 
 def self_test(root: Path) -> int:
     failures = 0
+    controls = 0
 
     clean = check_text("Sample.java", CLEAN_JAVA)
+    controls += 1
     if clean:
         failures += 1
         print("FAIL  the clean control file was reported as violating:")
@@ -538,6 +558,7 @@ def self_test(root: Path) -> int:
         ("t.sh", "# khong duoc trich\necho hi\n"),
         ("t.md", "The bound khong duoc trich.\n"),
     ):
+        controls += 1
         if not check_text(name, body):
             failures += 1
             print(f"FAIL  Vietnamese in {name} was not caught")
@@ -545,6 +566,7 @@ def self_test(root: Path) -> int:
             print(f"pass  Vietnamese in {name} caught")
 
     # A shell function definition must not read as an empty-parenthesis scar.
+    controls += 1
     if check_text("t.sh", "publish () {\n  echo hi\n}\n"):
         failures += 1
         print("FAIL  a shell function definition was reported as a scar")
@@ -558,6 +580,7 @@ def self_test(root: Path) -> int:
         Path(__file__).name,
         Path(__file__).read_text(encoding="utf-8"),
     )
+    controls += 1
     if not own:
         failures += 1
         print(
@@ -568,7 +591,44 @@ def self_test(root: Path) -> int:
         signals = sorted({v.signal for v in own})
         print(f"pass  the exempt file itself would be refused: {signals}")
 
+    # And the exemption must actually apply. It is compared against paths from
+    # git ls-files, which are always forward-slashed; building the comparison
+    # string with str() instead of as_posix() silently broke it on Windows, and
+    # the gate then refused its own repository with sixteen violations from its
+    # own fixtures. This control fails on every platform if that regresses,
+    # because it asks the question directly rather than by platform.
+    # The real repository, not the temporary one the injections use: the
+    # exemption is about this file's place in the tree it actually lives in.
+    own_path = Path(__file__).resolve()
+    in_scope = files_in_scope(Tree(own_path.parent.parent, WORKTREE))
+    listed = [p for p in in_scope if Path(p).name == own_path.name]
+    controls += 1
+    if listed:
+        failures += 1
+        print(f"FAIL  the exempt file is still in scope as {listed[0]}, so its "
+              f"deliberate fixtures count as violations")
+    else:
+        print("pass  the exemption applies: the exempt file is not in scope")
+
+    # The same question under Windows path semantics, which is where it failed.
+    # The control above passes on POSIX whether the key is built with str() or
+    # as_posix(), so on its own it proves nothing here -- this one does, on any
+    # machine, because PureWindowsPath does not care what machine it runs on.
+    controls += 1
+    windows_key = relative_key(
+        pathlib.PureWindowsPath("C:/repo/tools/check_source_english.py"),
+        pathlib.PureWindowsPath("C:/repo"),
+    )
+    if windows_key != "tools/check_source_english.py":
+        failures += 1
+        print(f"FAIL  under Windows path semantics the exemption key is "
+              f"{windows_key!r}, which no git listing ever produces, so the "
+              f"exempt file would be scanned there")
+    else:
+        print("pass  the exemption key is forward-slashed under Windows semantics")
+
     problems = each_mode_reads_its_own_tree()
+    controls += 1
     if problems:
         failures += len(problems)
         for problem in problems:
@@ -583,6 +643,7 @@ def self_test(root: Path) -> int:
     head_scope = set(files_in_scope(Tree(root, "HEAD")))
     only_here = sorted(worktree_scope - head_scope)
     only_there = sorted(head_scope - worktree_scope)
+    controls += 1
     if only_here or only_there:
         # Not a failure by itself: an uncommitted new source file is a real and
         # legitimate difference. It is printed because a silent difference is
@@ -599,7 +660,14 @@ def self_test(root: Path) -> int:
 
     print()
     print(
-        f"self-test: {len(INJECTIONS)} injections + 8 controls, {failures} failed"
+        # Counted, not written down. The literal said 8 while nine controls ran,
+        # and a summary that undercounts its own checks is the same disease the
+        # gate exists to catch, one size smaller.
+        # Counted from the outcomes printed, not written down: the literal said
+        # eight while nine controls ran, and a self-test that miscounts its own
+        # checks is the disease this gate exists to catch, one size smaller.
+        f"self-test: {len(INJECTIONS)} injections + {controls} controls, "
+        f"{failures} failed"
     )
     return 1 if failures else 0
 
@@ -677,4 +745,12 @@ def main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
+    # A Windows console defaults to cp1252, and every violation this tool prints
+    # is by definition text it could not encode. Reporting a fault must not
+    # itself raise; the run that found this crashed inside print().
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
     sys.exit(main(sys.argv[1:]))
