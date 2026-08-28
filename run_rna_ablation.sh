@@ -95,7 +95,23 @@ want = ${#DATABASES} and '''${DATABASES}'''.split()
 arms = '''${ARMS}'''.split(',')
 files = sorted(glob.glob(os.path.join('''${OUT}''', 'ablation_*', 'raw_results.csv')))
 if not files:
-    raise SystemExit('no ablation run under ${OUT}; nothing to check')
+    # Say where the answer is instead of stopping at the symptom. The suite
+    # writes its own log beside the runs, and when no run appears at all the
+    # reason is in there: a database it could not find, a run refused as
+    # already done, or a refusal from a gate.
+    print('no ablation run under ${OUT}. The suite log says why:')
+    print()
+    for name in ('runs.tsv', 'output.log', 'environment.md'):
+        for path in sorted(glob.glob(os.path.join('''${OUT}''', 'suite_*', name))):
+            body = open(path, encoding='utf-8', errors='replace').read().strip()
+            print('--- ' + path)
+            if not body:
+                print('    (empty)')
+            else:
+                for line in body.splitlines()[-25:]:
+                    print('    ' + line)
+            print()
+    raise SystemExit('nothing to check, and the log above says why')
 
 # Group by database, and record which run directory each row came from. A cell
 # that came from a second directory is exactly what this check exists to catch.
