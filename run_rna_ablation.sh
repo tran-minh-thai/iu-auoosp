@@ -32,8 +32,17 @@ die () { printf '\nSTOPPED: %s\n' "$*" | tee -a "${LOG}"; exit 1; }
 
 say "UPDATE AND BUILD"
 git pull >>"${LOG}" 2>&1 || die "git pull failed. Nothing ran."
-PATH="${ROOT}/apache-maven-3.9.16/bin:$PATH" bash run.sh build clean >>"${LOG}" 2>&1 \
-  || die "build failed. See ${LOG}"
+# On failure the reason goes to the screen, not only to the log. Sending a
+# reader to a log to find out why a gate refused is the same mistake this script
+# already made once with the dirty-tree check.
+if ! PATH="${ROOT}/apache-maven-3.9.16/bin:$PATH" bash run.sh build clean >>"${LOG}" 2>&1; then
+  echo "  the build step printed this:" | tee -a "${LOG}"
+  tail -n 30 "${LOG}" | sed 's/^/    /'
+  die "build failed. The lines above are the tail of ${LOG}.
+  A refusal from the source gate is not a compiler error: it means a source file
+  is not English or carries paper numbering. Run this to see it on its own:
+    bash run.sh build clean"
+fi
 echo "  commit: $(git rev-parse --short HEAD)" | tee -a "${LOG}"
 # A dirty tree makes the commit recorded beside every number describe code that
 # did not run, which is worse than recording nothing: nobody thinks to ask.
