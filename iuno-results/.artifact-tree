@@ -8,16 +8,24 @@ it through IUOO_RESULTS_DIR.
 
 WHERE THE PATHS IN THESE ARTIFACTS POINT
 
-The working tree on the measurement machine has moved twice, so the paths every
-run_meta.json records are the paths of their day and not of today:
+The working tree on the measurement machine moved once, early:
 
   <home>\OneDrive\Desktop\iu-aunosp-main\...   32 runs, 2026-08-14 to 08-15
-  C:\iu-aunosp                                      166 runs, 2026-08-16 to 08-26
-  C:\iu-auoosp  (current, confirmed 2026-08-28)       0 runs so far
+  C:\iu-aunosp                                      166 runs, 2026-08-16 onward
 
-They are one tree under three names, renamed as the algorithm was renamed from
-AUNOSP to AUOOSP. A reader who looks for the recorded path today will not find
-it, and that is expected rather than a sign the artifact is wrong.
+C:\iu-aunosp is where it still is, verified on the machine itself 2026-08-28:
+the shell there reports /c/iu-aunosp with the repository at commit d1a893c. The
+directory keeps the old spelling of the algorithm's name, from before the rename
+to AUOOSP, and nothing on that machine was renamed to follow.
+
+CORRECTION 2026-08-28. An earlier draft of this note said the tree had moved
+twice and now sat at C:\iu-auoosp, two letter o's. That was wrong: no such
+directory was ever shown to exist, and no artifact names it. The claim came from
+reading MEASUREMENT_RUNBOOK.md, which said cd /c/iu-auoosp in eleven places --
+so the runbook was the thing that was wrong, and every command in it would have
+failed at the first cd. It is fixed. The lesson is the ordinary one: 220
+artifacts agreed on a path and one document disagreed, and the document is not
+the measurement.
 
 The path is not what identifies the input in any case: dataset_sha256 is, and it
 hashes content only, so the same data checked out anywhere gives the same digest.

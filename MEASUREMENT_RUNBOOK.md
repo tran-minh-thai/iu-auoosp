@@ -11,7 +11,18 @@ already completed are not repeated here; the run log records them.
 ## One command runs all of it
 
 ```bash
-cd /c/iu-auoosp && git pull && bash run_pending_sessions.sh
+> The directory is `iu-aunosp`, one letter o, while the GitHub repository is
+> `iu-auoosp` with two. That is not a typo to fix: the checkout on the
+> measurement machine predates the rename of the algorithm from AUNOSP to
+> AUOOSP and was never renamed, and every artifact it has written records the
+> old spelling. Renaming it now would make the paths in 198 artifacts point at
+> a directory that no longer exists, for no gain. Verified on the machine
+> 2026-08-28: `/c/iu-aunosp`, repository at commit d1a893c.
+>
+> An earlier version of this file said `/c/iu-auoosp` in eleven places, so every
+> command here failed at the first `cd`.
+
+cd /c/iu-aunosp && git pull && bash run_pending_sessions.sh
 ```
 
 That script does the pull, the build, all five sessions in order, the column
@@ -44,13 +55,13 @@ machine is busy, which is why the reference check below is not optional.
 ## Step 0 — update and build, before every session
 
 ```bash
-cd /c/iu-auoosp && git pull && PATH="/c/iu-auoosp/apache-maven-3.9.16/bin:$PATH" bash run.sh build clean
+cd /c/iu-aunosp && git pull && PATH="/c/iu-aunosp/apache-maven-3.9.16/bin:$PATH" bash run.sh build clean
 ```
 
 Confirm the pull actually arrived:
 
 ```bash
-cd /c/iu-auoosp && git log --oneline -1 && ls datasets/nettree/COV_rna24w.seq datasets/nettree/COV_rna07w.seq
+cd /c/iu-aunosp && git log --oneline -1 && ls datasets/nettree/COV_rna24w.seq datasets/nettree/COV_rna07w.seq
 ```
 
 Both dataset files must be listed. If they are not, stop and report — the pull
@@ -70,13 +81,13 @@ time that had to be found by comparing two runs from different days by hand.
 **Session 5** — 13 arms, no pattern join, roughly 20-40 minutes:
 
 ```bash
-cd /c/iu-auoosp && IUOO_RESULTS_DIR=/c/iuoo-bms1 IUOO_DEDICATED_MACHINE=1 IUOO_EXPERIMENTS=ablation IUOO_ABLATION_ARMS="bound=none,bound=candidate1,posdict,raise,incdp,matching2,reachable-extensions,lemmaA=endpoints,feasibility-test,parent-link,index-intersection,bitset-lemmaA,primitive-table" IUOO_DATABASES="BMS1" bash run_all_experiments.sh
+cd /c/iu-aunosp && IUOO_RESULTS_DIR=/c/iuoo-bms1 IUOO_DEDICATED_MACHINE=1 IUOO_EXPERIMENTS=ablation IUOO_ABLATION_ARMS="bound=none,bound=candidate1,posdict,raise,incdp,matching2,reachable-extensions,lemmaA=endpoints,feasibility-test,parent-link,index-intersection,bitset-lemmaA,primitive-table" IUOO_DATABASES="BMS1" bash run_all_experiments.sh
 ```
 
 **Session 6** — pattern join alone, 2 repetitions, roughly 1-1.5 hours:
 
 ```bash
-cd /c/iu-auoosp && IUOO_RESULTS_DIR=/c/iuoo-bms1 IUOO_DEDICATED_MACHINE=1 IUOO_REPETITIONS=2 IUOO_EXPERIMENTS=ablation IUOO_ABLATION_ARMS="patternjoin" IUOO_DATABASES="BMS1" bash run_all_experiments.sh
+cd /c/iu-aunosp && IUOO_RESULTS_DIR=/c/iuoo-bms1 IUOO_DEDICATED_MACHINE=1 IUOO_REPETITIONS=2 IUOO_EXPERIMENTS=ablation IUOO_ABLATION_ARMS="patternjoin" IUOO_DATABASES="BMS1" bash run_all_experiments.sh
 ```
 
 Write to the new tree `/c/iuoo-bms1`, not into an existing one. The table builder
@@ -94,19 +105,19 @@ which is the case the method is about.
 **Session 7** — database table and regime, roughly 10-20 minutes:
 
 ```bash
-cd /c/iu-auoosp && IUOO_RESULTS_DIR=/c/iuoo-rna IUOO_DEDICATED_MACHINE=1 IUOO_EXPERIMENTS="internal-utility-gate regime-probe support-ranking" IUOO_DATABASES="COV_rna24w COV_rna07w" bash run_all_experiments.sh
+cd /c/iu-aunosp && IUOO_RESULTS_DIR=/c/iuoo-rna IUOO_DEDICATED_MACHINE=1 IUOO_EXPERIMENTS="internal-utility-gate regime-probe support-ranking" IUOO_DATABASES="COV_rna24w COV_rna07w" bash run_all_experiments.sh
 ```
 
 **Session 8** — 13 arms, roughly 1-2 hours:
 
 ```bash
-cd /c/iu-auoosp && IUOO_RESULTS_DIR=/c/iuoo-rna IUOO_DEDICATED_MACHINE=1 IUOO_EXPERIMENTS=ablation IUOO_ABLATION_ARMS="bound=none,bound=candidate1,posdict,raise,incdp,matching2,reachable-extensions,lemmaA=endpoints,feasibility-test,parent-link,index-intersection,bitset-lemmaA,primitive-table" IUOO_DATABASES="COV_rna24w COV_rna07w" bash run_all_experiments.sh
+cd /c/iu-aunosp && IUOO_RESULTS_DIR=/c/iuoo-rna IUOO_DEDICATED_MACHINE=1 IUOO_EXPERIMENTS=ablation IUOO_ABLATION_ARMS="bound=none,bound=candidate1,posdict,raise,incdp,matching2,reachable-extensions,lemmaA=endpoints,feasibility-test,parent-link,index-intersection,bitset-lemmaA,primitive-table" IUOO_DATABASES="COV_rna24w COV_rna07w" bash run_all_experiments.sh
 ```
 
 **Session 9** — pattern join alone, 2 repetitions, duration unknown:
 
 ```bash
-cd /c/iu-auoosp && IUOO_RESULTS_DIR=/c/iuoo-rna IUOO_DEDICATED_MACHINE=1 IUOO_REPETITIONS=2 IUOO_EXPERIMENTS=ablation IUOO_ABLATION_ARMS="patternjoin" IUOO_DATABASES="COV_rna24w COV_rna07w" bash run_all_experiments.sh
+cd /c/iu-aunosp && IUOO_RESULTS_DIR=/c/iuoo-rna IUOO_DEDICATED_MACHINE=1 IUOO_REPETITIONS=2 IUOO_EXPERIMENTS=ablation IUOO_ABLATION_ARMS="patternjoin" IUOO_DATABASES="COV_rna24w COV_rna07w" bash run_all_experiments.sh
 ```
 
 The estimates for sessions 8 and 9 are **extrapolated from a twelve-second probe
@@ -121,7 +132,7 @@ all nine databases re-run at the new limit to stay comparable.
 ## After every session — check the machine was idle at the start
 
 ```bash
-cd /c/iu-auoosp && grep -A8 "Load at the start" /c/iuoo-bms1/suite_*/environment.md /c/iuoo-rna/suite_*/environment.md 2>/dev/null | grep -iE "cpu load|java"
+cd /c/iu-aunosp && grep -A8 "Load at the start" /c/iuoo-bms1/suite_*/environment.md /c/iuoo-rna/suite_*/environment.md 2>/dev/null | grep -iE "cpu load|java"
 ```
 
 CPU load must be low and no `java` line may appear. A `java` line means a previous
@@ -130,7 +141,7 @@ session is still running; wait for it and run this session again.
 ## After session 5 — check the new columns were written
 
 ```bash
-cd /c/iu-auoosp && python -c "
+cd /c/iu-aunosp && python -c "
 import csv,glob,os
 for d in sorted(glob.glob('/c/iuoo-bms1/ablation_*')):
     rows=list(csv.DictReader(open(os.path.join(d,'raw_results.csv'),encoding='utf-8-sig')))
@@ -147,7 +158,7 @@ machine is running an older build — go back to step 0.
 ## Publishing the results — once, after everything is done
 
 ```bash
-cd /c/iu-auoosp && bash push_results.sh /c/iuoo-bms1 && bash push_results.sh /c/iuoo-rna
+cd /c/iu-aunosp && bash push_results.sh /c/iuoo-bms1 && bash push_results.sh /c/iuoo-rna
 ```
 
 ## What to report back
