@@ -362,6 +362,14 @@ results-invariant	invariant	regime-probe_20260828-092605-971	mined_k50_2026-08-2
 results-invariant	invariant	regime-probe_20260828-092608-680	mined_k50_2026-08-28	csv	1	regime-probe	SIGN	no	8ba265094a99	clean	b173e62bce78d973	c1:9c3ff35342f58c42	Mac OS X	26.0.1	8589934592		yes	8258f7483a0b48e8
 results-invariant	invariant	regime-probe_20260828-092641-404	mined_k50_2026-08-28	csv	1	regime-probe	FIFA	no	8ba265094a99	clean	b173e62bce78d973	c1:83b16567d2f6fd81	Mac OS X	26.0.1	8589934592		yes	d57710c9a4acb8e9
 results-invariant	invariant	regime-probe_20260828-092645-696	mined_k50_2026-08-28	csv	1	regime-probe	BMS1	no	8ba265094a99	clean	b173e62bce78d973	c1:e458d9ea52c34bba	Mac OS X	26.0.1	8589934592		yes	e371b6d6ff89a7d8
+results-invariant	invariant	regime-probe_20260828-095345-700	mined_k50_pairlimit10000_2026-08-28	csv	1	regime-probe	COV_ivtcov	no	d1a893cae8ca	clean	b173e62bce78d973	c1:6110009ccab308bd	Mac OS X	26.0.1	8589934592		yes	890e9f6cec2c56a0
+results-invariant	invariant	regime-probe_20260828-095417-100	mined_k50_pairlimit10000_2026-08-28	csv	1	regime-probe	DNA1_gnomad	no	d1a893cae8ca	clean	b173e62bce78d973	c1:f3ccc87eb066bdcc	Mac OS X	26.0.1	8589934592		yes	cdeea89605f5a589
+results-invariant	invariant	regime-probe_20260828-095419-476	mined_k50_pairlimit10000_2026-08-28	csv	1	regime-probe	baby	no	d1a893cae8ca	clean	b173e62bce78d973	c1:10e59b7656331546	Mac OS X	26.0.1	8589934592		yes	d64a0c1afb72ca83
+results-invariant	invariant	regime-probe_20260828-095441-987	mined_k50_pairlimit10000_2026-08-28	csv	1	regime-probe	ONLINE_RETAIL_II_QTY	no	d1a893cae8ca	clean	b173e62bce78d973	c1:82281595e14abb3b	Mac OS X	26.0.1	8589934592		yes	6b15518c07bf379f
+results-invariant	invariant	regime-probe_20260828-095450-741	mined_k50_pairlimit10000_2026-08-28	csv	1	regime-probe	ONLINE_RETAIL_II_ALL	no	d1a893cae8ca	clean	b173e62bce78d973	c1:bb0d581b34caaf89	Mac OS X	26.0.1	8589934592		yes	2d112dc2c102acb9
+results-invariant	invariant	regime-probe_20260828-095453-361	mined_k50_pairlimit10000_2026-08-28	csv	1	regime-probe	SIGN	no	d1a893cae8ca	clean	b173e62bce78d973	c1:9c3ff35342f58c42	Mac OS X	26.0.1	8589934592		yes	fa66db1f2f6f78d9
+results-invariant	invariant	regime-probe_20260828-095520-729	mined_k50_pairlimit10000_2026-08-28	csv	1	regime-probe	FIFA	no	d1a893cae8ca	clean	b173e62bce78d973	c1:83b16567d2f6fd81	Mac OS X	26.0.1	8589934592		yes	6534f000f66bffa0
+results-invariant	invariant	regime-probe_20260828-095524-558	mined_k50_pairlimit10000_2026-08-28	csv	1	regime-probe	BMS1	no	d1a893cae8ca	clean	b173e62bce78d973	c1:e458d9ea52c34bba	Mac OS X	26.0.1	8589934592		yes	4777a79320e2015c
 results-invariant	invariant	two_class_2026-08-24		none	0			no		clean							yes	bf866c66c134c409
 results-invariant	invariant	two_class_2026-08-24-corrected		none	0			no		clean							yes	c24ffb97a5b283fd
 results-probe	probe	DANHMUC_20260812-140757	dev-machine-2026-08	none	0			no		clean							yes	d9ca9236f48ac791
