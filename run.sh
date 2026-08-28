@@ -190,6 +190,7 @@ exec java -Xmx8g \
   -Diuoo.dataset_sha256="${DATA_SHA}" \
   -Diuoo.code_sha256="${CODE_SHA}" \
   -Diuoo.cmdline="${CMDLINE// /_}" \
+  -Diuoo.source_check="${SOURCE_CHECK_STATE:-not recorded (gate not sourced by this caller)}" \
   -cp "${CLASSES}" "iuauoosp.cli.${CLASS}" \
   --sequences "${SEQ}" --utilities "${SEQ%.seq}.util" \
   --dataset "${DATASET}" --out "${OUT}" "$@"

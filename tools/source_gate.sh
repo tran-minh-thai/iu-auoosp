@@ -34,7 +34,12 @@
 #
 # Written for bash 3.2 so that it works on a stock macOS shell.
 
+# Exported so it crosses into the runners this script's caller spawns. Without
+# that it lives and dies in one shell, and the artifacts say nothing about
+# whether the gate ran -- which is how an override that disabled the gate
+# entirely went unrecorded in 1513 artifacts.
 SOURCE_CHECK_STATE="unknown"
+export SOURCE_CHECK_STATE
 
 refuse_unless_source_is_english () {
   gate_root="$1"
@@ -46,6 +51,7 @@ refuse_unless_source_is_english () {
   if [ "${IUOO_SKIP_SOURCE_CHECK:-}" = "1" ]; then
     echo "NOTE: IUOO_SKIP_SOURCE_CHECK=1, so the source is NOT checked." >&2
     SOURCE_CHECK_STATE="SKIPPED (IUOO_SKIP_SOURCE_CHECK=1)"
+  export SOURCE_CHECK_STATE
     return 0
   fi
 
@@ -113,4 +119,5 @@ refuse_unless_source_is_english () {
     exit "${gate_unavailable_code}"; }
 
   SOURCE_CHECK_STATE="passed (${gate_checked})"
+  export SOURCE_CHECK_STATE
 }

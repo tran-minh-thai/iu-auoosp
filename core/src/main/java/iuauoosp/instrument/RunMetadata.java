@@ -66,7 +66,12 @@ public final class RunMetadata {
         // running it again. run_scenario.sh computes these and passes them down;
         // when a runner is invoked directly they are simply absent rather than
         // wrong.
-        for (String key : new String[] {"cmdline", "dataset_sha256", "code_sha256", "run_key"}) {
+        // source_check says whether the language gate passed, was skipped, or never
+            // ran for this invocation. It is recorded because a bypass that leaves no
+            // trace in the artifact is a bypass nobody can audit: an override appended
+            // to the gate script disabled it entirely, and not one artifact said so.
+            for (String key : new String[] {"cmdline", "dataset_sha256", "code_sha256",
+                                            "run_key", "source_check"}) {
             String value = System.getProperty("iuoo." + key);
             if (value != null && !value.isBlank()) {
                 meta.environment.put(key, value);
