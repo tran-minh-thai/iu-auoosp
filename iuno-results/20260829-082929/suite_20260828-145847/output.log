@@ -1,0 +1,42 @@
+run_id=ablation_20260828-215925-640
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -       532.2±23.3    1.00x          -          331          331
+bound=none              off        525.5±8.4    0,99x  below-res          331          331
+bound=candidate1       down       517.4±14.8    0,97x  below-res          331          331
+posdict                 off       638.2±29.9    1,20x        SEP          331          331
+raise                   off        529.4±5.2    0,99x  below-res          331          331
+patternjoin             off      3937.4±23.8    7,40x        SEP          331          331
+incdp                   off       537.9±23.3    1,01x  below-res          336          336
+matching2                on      2222.3±21.3    4,18x        SEP          331          331
+reachable-extensions    off       515.8±12.8    0,97x  below-res          331          331
+lemmaA=endpoints       weaker       531.1±16.4    1,00x  below-res          331          331
+feasibility-test         on        536.0±8.1    1,01x  below-res          331          331
+parent-link              on        539.7±7.7    1,01x  below-res          331          331
+index-intersection      off        537.1±8.2    1,01x  below-res          331          331
+bitset-lemmaA           off       621.5±17.1    1,17x        SEP          331          331
+primitive-table         off       565.7±21.0    1,06x  below-res          331          331
+raw_results=C:\iuoo-rna-abl\ablation_20260828-215925-640\raw_results.csv
+run_id=ablation_20260828-220126-980
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -        183.8±3.9    1.00x          -          309          309
+bound=none              off        173.6±6.3    0,94x  below-res          309          309
+bound=candidate1       down        168.0±6.9    0,91x  below-res          309          309
+posdict                 off        177.7±7.0    0,97x  below-res          309          309
+raise                   off        167.0±5.8    0,91x  below-res          309          309
+patternjoin             off       599.6±30.4    3,26x        SEP          309          309
+incdp                   off       188.9±15.4    1,03x  below-res          336          336
+matching2                on       405.8±31.2    2,21x        SEP          309          309
+reachable-extensions    off       204.0±32.9    1,11x  below-res          309          309
+lemmaA=endpoints       weaker       183.8±13.0    1,00x  below-res          310          310
+feasibility-test         on        178.0±8.4    0,97x  below-res          309          309
+parent-link              on       176.5±12.2    0,96x  below-res          309          309
+index-intersection      off        177.6±7.5    0,97x  below-res          309          309
+bitset-lemmaA           off       197.1±11.4    1,07x  below-res          309          309
+primitive-table         off        172.7±6.7    0,94x  below-res          309          309
+raw_results=C:\iuoo-rna-abl\ablation_20260828-220126-980\raw_results.csv
+run_id=external-baseline_20260828-220209-360
+baseline=MAUE-Miner (Java port) (java)  dataset=SDB6  k=20  repetitions=5
+  ours        :     65,5 +/- 3,0 ms
+  MAUE (port) :    108,8 +/- 3,4 ms   result=3/1190
+  separation verdict: SEPARATED
+raw_results=C:\iuoo-rna-abl\external-baseline_20260828-220209-360\raw_results.csv

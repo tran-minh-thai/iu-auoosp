@@ -1,0 +1,4 @@
+This run already exists: /c/iuoo-rna-abl/ablation_20260828-215925-640
+  run_key: c2fc2f5f73e6548a
+  command: ablation COV_rna24w --repetitions 5 --arms bound=none,bound=candidate1,posdict,raise,patternjoin,incdp,matching2,reachable-extensions,lemmaA=endpoints,feasibility-test,parent-link,index-intersection,bitset-lemmaA,primitive-table
+Set IUOO_FORCE=1 to run it again.
