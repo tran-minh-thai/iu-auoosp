@@ -31,7 +31,17 @@ ARMS="bound=none,bound=candidate1,posdict,raise,patternjoin,incdp,matching2,reac
 DATABASES="COV_rna24w COV_rna07w"
 
 say () { printf '\n=== %s ===\n' "$*" | tee -a "${LOG}"; }
-die () { printf '\nSTOPPED: %s\n' "$*" | tee -a "${LOG}"; exit 1; }
+# Every stop prints the tail of the log, not a pointer to it. Four separate
+# refusals in this script sent the reader to the log to find out why, and each
+# was fixed on its own; this fixes the shape instead of the instance.
+die () {
+  printf '\nSTOPPED: %s\n' "$*" | tee -a "${LOG}"
+  if [ -s "${LOG}" ]; then
+    printf '\n--- last 25 lines of %s ---\n' "${LOG}"
+    tail -n 25 "${LOG}" | sed 's/^/  /'
+  fi
+  exit 1
+}
 
 { echo "run_rna_ablation.sh"
   echo "started : $(date '+%Y-%m-%d %H:%M:%S %z')"
@@ -92,7 +102,10 @@ started=${SECONDS}
 env IUOO_RESULTS_DIR="${OUT}" IUOO_DEDICATED_MACHINE=1 \
     IUOO_EXPERIMENTS=ablation IUOO_ABLATION_ARMS="${ARMS}" \
     IUOO_DATABASES="${DATABASES}" bash run_all_experiments.sh >>"${LOG}" 2>&1 \
-  || die "the ablation failed after $(( (SECONDS - started) / 60 )) min. See ${LOG}"
+  || die "the ablation step exited non-zero after $(( (SECONDS - started) / 60 )) min.
+  A refusal is not the same as a failure: the suite refuses a run it has already
+  done, and that is the right answer when the run is already in the tree. The
+  lines below say which it was."
 printf '  done in %d min\n' "$(( (SECONDS - started) / 60 ))" | tee -a "${LOG}"
 
 say "CHECK -- fourteen arms, one run, one reference"
