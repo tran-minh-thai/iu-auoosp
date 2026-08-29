@@ -99,13 +99,22 @@ echo "  run, not measured here: these two are 9692 and 3225 positions against" |
 echo "  149638, and most of the BMS1 time was one arm. If pattern joining runs" | tee -a "${LOG}"
 echo "  long it stops on its own budget and reports OVER_TIME rather than hanging." | tee -a "${LOG}"
 started=${SECONDS}
+# The exit code of this step does not decide anything, and must not. The suite
+# refuses a run it has already done -- same experiment, flags, data and code --
+# and exits non-zero to say so. That refusal is the right answer when the run is
+# already in the tree: re-measuring it would spend the machine on a question
+# already answered. What decides is the check below, which reads the tree.
 env IUOO_RESULTS_DIR="${OUT}" IUOO_DEDICATED_MACHINE=1 \
     IUOO_EXPERIMENTS=ablation IUOO_ABLATION_ARMS="${ARMS}" \
-    IUOO_DATABASES="${DATABASES}" bash run_all_experiments.sh >>"${LOG}" 2>&1 \
-  || die "the ablation step exited non-zero after $(( (SECONDS - started) / 60 )) min.
-  A refusal is not the same as a failure: the suite refuses a run it has already
-  done, and that is the right answer when the run is already in the tree. The
-  lines below say which it was."
+    IUOO_DATABASES="${DATABASES}" bash run_all_experiments.sh >>"${LOG}" 2>&1
+ablation_code=$?
+if [ "${ablation_code}" -ne 0 ]; then
+  echo "  the ablation step exited ${ablation_code}. That is not decided here:" \
+    | tee -a "${LOG}"
+  echo "  if the runs are already in the tree the check below will say so, and if" \
+    | tee -a "${LOG}"
+  echo "  they are not it will say that instead." | tee -a "${LOG}"
+fi
 printf '  done in %d min\n' "$(( (SECONDS - started) / 60 ))" | tee -a "${LOG}"
 
 say "CHECK -- fourteen arms, one run, one reference"
@@ -172,6 +181,7 @@ sys.exit(1 if bad else 0)
 " 2>&1 | tee -a "${LOG}"
 if [ "${PIPESTATUS[0]}" -ne 0 ]; then
   die "the run does not meet the condition it was made for, so it is NOT published.
+  The ablation step exited ${ablation_code}.
   The tree is left at ${OUT} to look at. Report the check output above."
 fi
 
