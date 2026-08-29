@@ -25,6 +25,21 @@ OUT=/c/iuoo-rna-abl
 # which both understand; elsewhere there is no cygpath and the path is already
 # right.
 OUT_NATIVE="$(cygpath -m "${OUT}" 2>/dev/null || echo "${OUT}")"
+
+# python3 first, then python. Git Bash on the measurement machine has
+# "python" and often no "python3" at all, while a development machine is
+# usually the other way round. tools/source_gate.sh already learned this the
+# hard way; the same rule belongs here, and the fallback is version-checked
+# rather than trusted by name.
+if command -v python3 >/dev/null 2>&1; then
+  PY=python3
+elif command -v python >/dev/null 2>&1 && python -c 'import sys; sys.exit(0 if sys.version_info[0] >= 3 else 1)' 2>/dev/null; then
+  PY=python
+else
+  echo "STOPPED: no python3 and no python 3 on PATH, so the check cannot run." >&2
+  echo "         Without it nothing verifies the run, and nothing is published." >&2
+  exit 6
+fi
 LOG="${ROOT}/run-rna-ablation-$(date +%Y%m%d-%H%M%S).log"
 
 ARMS="bound=none,bound=candidate1,posdict,raise,patternjoin,incdp,matching2,reachable-extensions,lemmaA=endpoints,feasibility-test,parent-link,index-intersection,bitset-lemmaA,primitive-table"
@@ -118,7 +133,7 @@ fi
 printf '  done in %d min\n' "$(( (SECONDS - started) / 60 ))" | tee -a "${LOG}"
 
 say "CHECK -- fourteen arms, one run, one reference"
-python -c "
+"${PY}" -c "
 import csv, glob, os, sys
 
 want = ${#DATABASES} and '''${DATABASES}'''.split()
