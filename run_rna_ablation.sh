@@ -17,6 +17,14 @@ set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${ROOT}"
 OUT=/c/iuoo-rna-abl
+# The same directory in a form Windows Python understands. Git Bash hands the
+# shell an MSYS path like /c/iuoo-rna-abl, and the Python on that machine is a
+# native Windows build that resolves it to nothing -- so a check written with
+# the shell path found no runs and reported none, while the runs sat there and
+# Java had written them under C:\\iuoo-rna-abl. cygpath -m gives C:/iuoo-rna-abl,
+# which both understand; elsewhere there is no cygpath and the path is already
+# right.
+OUT_NATIVE="$(cygpath -m "${OUT}" 2>/dev/null || echo "${OUT}")"
 LOG="${ROOT}/run-rna-ablation-$(date +%Y%m%d-%H%M%S).log"
 
 ARMS="bound=none,bound=candidate1,posdict,raise,patternjoin,incdp,matching2,reachable-extensions,lemmaA=endpoints,feasibility-test,parent-link,index-intersection,bitset-lemmaA,primitive-table"
@@ -93,16 +101,16 @@ import csv, glob, os, sys
 
 want = ${#DATABASES} and '''${DATABASES}'''.split()
 arms = '''${ARMS}'''.split(',')
-files = sorted(glob.glob(os.path.join('''${OUT}''', 'ablation_*', 'raw_results.csv')))
+files = sorted(glob.glob(os.path.join('''${OUT_NATIVE}''', 'ablation_*', 'raw_results.csv')))
 if not files:
     # Say where the answer is instead of stopping at the symptom. The suite
     # writes its own log beside the runs, and when no run appears at all the
     # reason is in there: a database it could not find, a run refused as
     # already done, or a refusal from a gate.
-    print('no ablation run under ${OUT}. The suite log says why:')
+    print('no ablation run under ${OUT_NATIVE}. The suite log says why:')
     print()
     for name in ('runs.tsv', 'output.log', 'environment.md'):
-        for path in sorted(glob.glob(os.path.join('''${OUT}''', 'suite_*', name))):
+        for path in sorted(glob.glob(os.path.join('''${OUT_NATIVE}''', 'suite_*', name))):
             body = open(path, encoding='utf-8', errors='replace').read().strip()
             print('--- ' + path)
             if not body:
