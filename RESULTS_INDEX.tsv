@@ -61,6 +61,8 @@ iuno-results	measurement	ablation_20260824-215453-171	20260824-145528	csv	1	abla
 iuno-results	measurement	ablation_20260825-115411-588	20260825-045455	csv	13	ablation	COV_rna07w	yes	858c0058f1d4	modified	261fa60429c05bcb	c1:596e8a5ced66e117	Windows 11	21.0.12	8589934592		yes	850323400bf1cc7a
 iuno-results	measurement	ablation_20260825-175946-758	20260825-113844	csv	14	ablation	BMS1	yes	698a4c9ae37d	modified	8374b273d49e9f30	c1:4a4fb51bb2c439de	Windows 11	21.0.12	8589934592		yes	aacca781c1633ebf
 iuno-results	measurement	ablation_20260826-190741-116	20260826-132108	csv	14	ablation	BMS1	yes	ac79bf455662	modified	8374b273d49e9f30	c1:4a4fb51bb2c439de	Windows 11	21.0.12	8589934592		yes	1e4e50129b8e2eed
+iuno-results	measurement	ablation_20260828-215925-640	20260829-082929	csv	14	ablation	COV_rna24w	yes	14112c8f7112	clean	9a1820fca1f9457a	c1:829b7dbf6f5c34e9	Windows 11	21.0.12	8589934592		yes	2db11014559c8dd3
+iuno-results	measurement	ablation_20260828-220126-980	20260829-082929	csv	14	ablation	COV_rna07w	yes	14112c8f7112	clean	9a1820fca1f9457a	c1:596e8a5ced66e117	Windows 11	21.0.12	8589934592		yes	1d02ee92540c6ce2
 iuno-results	measurement	adaptive-selector_20260817-223613-992	20260818-130456	csv	1	adaptive-selector	BMS1	yes	c141ecd137ac	modified	d30cb10dfcb5ac7a	f4dfe9ab9699a6b4	Windows 11	21.0.12	8589934592		yes	c1a7d848d685d266
 iuno-results	measurement	adaptive-selector_20260817-223657-409	20260818-130456	csv	1	adaptive-selector	COV_ivtcov	yes	c141ecd137ac	modified	d30cb10dfcb5ac7a	01952cd8bb67cd8b	Windows 11	21.0.12	8589934592		yes	0540b3dbad2d7793
 iuno-results	measurement	adaptive-selector_20260817-223736-793	20260818-130456	csv	1	adaptive-selector	DNA1_gnomad	yes	c141ecd137ac	modified	d30cb10dfcb5ac7a	bf475821d5f991e6	Windows 11	21.0.12	8589934592		yes	73cbafc3112a2a0e
@@ -118,6 +120,7 @@ iuno-results	measurement	external-baseline_20260824-215514-668	20260824-145528	c
 iuno-results	measurement	external-baseline_20260825-115343-199	20260825-045450	csv	1	external-baseline	SDB6	yes	858c0058f1d4	modified	261fa60429c05bcb	c1:0b5d3ad3db0e5e51	Windows 11	21.0.12	8589934592		yes	7c68884634f9e889
 iuno-results	measurement	external-baseline_20260825-115446-054	20260825-045455	csv	1	external-baseline	SDB6	yes	858c0058f1d4	modified	261fa60429c05bcb	c1:0b5d3ad3db0e5e51	Windows 11	21.0.12	8589934592		yes	c2a287709c76fd7d
 iuno-results	measurement	external-baseline_20260825-183839-701	20260825-113844	csv	1	external-baseline	SDB6	yes	698a4c9ae37d	modified	8374b273d49e9f30	c1:0b5d3ad3db0e5e51	Windows 11	21.0.12	8589934592		yes	c6083e445e56f49c
+iuno-results	measurement	external-baseline_20260828-220209-360	20260829-082929	csv	1	external-baseline	SDB6	yes	14112c8f7112	clean	9a1820fca1f9457a	c1:0b5d3ad3db0e5e51	Windows 11	21.0.12	8589934592		yes	b6a183324548a3bc
 iuno-results	measurement	internal-utility-gate_20260817-232019-627	20260818-130456	csv	4	internal-utility-gate	BMS1	yes	c141ecd137ac	modified	d30cb10dfcb5ac7a	f4dfe9ab9699a6b4	Windows 11	21.0.12	8589934592		yes	1c6b809d18c6c41b
 iuno-results	measurement	internal-utility-gate_20260817-232220-110	20260818-130456	csv	4	internal-utility-gate	COV_ivtcov	yes	c141ecd137ac	modified	d30cb10dfcb5ac7a	01952cd8bb67cd8b	Windows 11	21.0.12	8589934592		yes	3235a5ce7694efae
 iuno-results	measurement	internal-utility-gate_20260817-232408-218	20260818-130456	csv	4	internal-utility-gate	DNA1_gnomad	yes	c141ecd137ac	modified	d30cb10dfcb5ac7a	bf475821d5f991e6	Windows 11	21.0.12	8589934592		yes	5309baee45322734
@@ -228,9 +231,13 @@ results-invariant	invariant	dataset-profile_20260828-091958-952		csv	1	dataset-p
 results-invariant	invariant	dataset-profile_20260828-092000-268		csv	1	dataset-profile	FIFA	no	5c7a1fe0baea	modified	b173e62bce78d973	c1:83b16567d2f6fd81	Mac OS X	26.0.1	8589934592		yes	1e52396c63c585e1
 results-invariant	invariant	dataset-profile_20260828-092007-735		csv	1	dataset-profile	BMS1	no	5c7a1fe0baea	modified	b173e62bce78d973	c1:e458d9ea52c34bba	Mac OS X	26.0.1	8589934592		yes	149cb540be343bf4
 results-invariant	invariant	dataset-profile_20260828-092129-642		csv	1	dataset-profile	COV_ivtcov	no	5c7a1fe0baea	modified	b173e62bce78d973	c1:6110009ccab308bd	Mac OS X	26.0.1	8589934592		yes	888ef0612214c2cc
+results-invariant	invariant	dataset-profile_20260828-112114-302	dataset-profile-rna_2026-08-28	csv	1	dataset-profile	COV_rna24w	no	7f015cee8a09	clean	a4768b5b3531966a	c1:18a5754f6089d766	Mac OS X	26.0.1	8589934592		yes	2f2dab42984f6caa
+results-invariant	invariant	dataset-profile_20260828-112117-263	dataset-profile-rna_2026-08-28	csv	1	dataset-profile	COV_rna07w	no	7f015cee8a09	clean	a4768b5b3531966a	c1:3bdb873b52c75dbc	Mac OS X	26.0.1	8589934592		yes	85d6c5e03b942b8d
 results-invariant	invariant	j1_2026-08-24		none	0			no		clean							yes	bdbf5aee400a6929
 results-invariant	invariant	ladder_definition_2026-08-24		none	0			no		clean							yes	e4aae6048c9398be
 results-invariant	invariant	mined_patterns_2026-08-25		none	0			no		clean	18172eb5b4c8a021						yes	2b0c6f8da704bd82
+results-invariant	invariant	non-overlap-baselines_20260902-203221-503	non_overlap_baselines_rna_2026-08-30	csv	9	non-overlap-baselines	COV_rna24w	no	0fad3456f86b	clean	86db73074944798e	c1:18a5754f6089d766	Mac OS X	26.0.1	8589934592		yes	0019219f7181e2c3
+results-invariant	invariant	non-overlap-baselines_20260902-203226-507	non_overlap_baselines_rna_2026-08-30	csv	9	non-overlap-baselines	COV_rna07w	no	0fad3456f86b	clean	86db73074944798e	c1:3bdb873b52c75dbc	Mac OS X	26.0.1	8589934592		yes	f1ab082e7f064c95
 results-invariant	invariant	regime-probe_20260824-155234-801	j1_2026-08-24	csv	1	regime-probe	c0p05_L8	no	ca3450a54052	clean	582a980b904f8cd0	c1:4b7074dbadef4102	Mac OS X	26.0.1	8589934592		yes	18af20e47c5c92b9
 results-invariant	invariant	regime-probe_20260824-155400-800	j1_2026-08-24	csv	1	regime-probe	c0p05_L8_s2	no	ca3450a54052	clean	582a980b904f8cd0	c1:7acadf6fe60ce123	Mac OS X	26.0.1	8589934592		yes	1b9f2f7cce8987b7
 results-invariant	invariant	regime-probe_20260824-155402-005	j1_2026-08-24	csv	1	regime-probe	c0p05_L8_s5	no	ca3450a54052	clean	582a980b904f8cd0	c1:ed20f761014b5f2d	Mac OS X	26.0.1	8589934592		yes	93f6554763135611
@@ -378,6 +385,9 @@ results-invariant	invariant	regime-probe_20260828-111942-078	mined_k50_twotier_2
 results-invariant	invariant	regime-probe_20260828-111944-552	mined_k50_twotier_2026-08-28	csv	1	regime-probe	SIGN	no	357a57f68cd5	modified	a4768b5b3531966a	c1:9c3ff35342f58c42	Mac OS X	26.0.1	8589934592		yes	2ad1414578b41c8e
 results-invariant	invariant	regime-probe_20260828-112008-984	mined_k50_twotier_2026-08-28	csv	1	regime-probe	FIFA	no	357a57f68cd5	modified	a4768b5b3531966a	c1:83b16567d2f6fd81	Mac OS X	26.0.1	8589934592		yes	9d0e604f147f85f8
 results-invariant	invariant	regime-probe_20260828-112012-730	mined_k50_twotier_2026-08-28	csv	1	regime-probe	BMS1	no	357a57f68cd5	modified	a4768b5b3531966a	c1:e458d9ea52c34bba	Mac OS X	26.0.1	8589934592		yes	5108e90f22e8f5d2
+results-invariant	invariant	regime-probe_20260828-112118-877	mined_k50_twotier_rna_2026-08-28	csv	1	regime-probe	COV_rna24w	no	7f015cee8a09	clean	a4768b5b3531966a	c1:18a5754f6089d766	Mac OS X	26.0.1	8589934592		yes	8175b5fe7960e276
+results-invariant	invariant	regime-probe_20260828-112123-196	mined_k50_twotier_rna_2026-08-28	csv	1	regime-probe	COV_rna07w	no	7f015cee8a09	clean	a4768b5b3531966a	c1:3bdb873b52c75dbc	Mac OS X	26.0.1	8589934592		yes	519778828a324f84
+results-invariant	invariant	regime-probe_20260829-204135-628	mined_k50_twotier_rpl7a_2026-08-29	csv	1	regime-probe	RPL7A_geuv	no	b05f46332e07	clean	86db73074944798e	c1:610a9442509206c5	Mac OS X	26.0.1	8589934592		yes	a0a4f1052bec5bec
 results-invariant	invariant	two_class_2026-08-24		none	0			no		clean							yes	bf866c66c134c409
 results-invariant	invariant	two_class_2026-08-24-corrected		none	0			no		clean							yes	c24ffb97a5b283fd
 results-probe	probe	DANHMUC_20260812-140757	dev-machine-2026-08	none	0			no		clean							yes	d9ca9236f48ac791

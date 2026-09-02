@@ -1,0 +1,7 @@
+run_id,scenario,dataset,k,arm,isolates,reference,block,gap_min,gap_max,span_min,span_max,max_pattern_length,pool_factor,sequence_count,pool_size,topk_size,jaccard_topk,kendall_tau_b_over_pool,intersection_size,reference_patterns_missed_by_arm,same_top1_pattern,machine_invariant
+non-overlap-baselines_20260902-203226-507,non-overlap-baselines,COV_rna07w,10,IUOO-q1,internal utility,IUOO-exact,common-pool-rerank,0,2,2,8,4,10,1,100,10,0.6666666666666666,0.6573655537023809,8,2,false,true
+non-overlap-baselines_20260902-203226-507,non-overlap-baselines,COV_rna07w,10,HANP+IU-greedy,selection rule,IUOO-exact,common-pool-rerank,0,2,2,8,4,10,1,100,10,1.0,0.8703030303030304,10,0,true,true
+non-overlap-baselines_20260902-203226-507,non-overlap-baselines,COV_rna07w,20,IUOO-q1,internal utility,IUOO-exact,common-pool-rerank,0,2,2,8,4,10,1,200,20,0.5384615384615384,0.6358449552010804,14,6,false,true
+non-overlap-baselines_20260902-203226-507,non-overlap-baselines,COV_rna07w,20,HANP+IU-greedy,selection rule,IUOO-exact,common-pool-rerank,0,2,2,8,4,10,1,200,20,0.8181818181818182,0.9137688442211055,18,2,true,true
+non-overlap-baselines_20260902-203226-507,non-overlap-baselines,COV_rna07w,50,IUOO-q1,internal utility,IUOO-exact,common-pool-rerank,0,2,2,8,4,10,1,336,50,0.7241379310344828,0.7642349158552669,42,8,false,true
+non-overlap-baselines_20260902-203226-507,non-overlap-baselines,COV_rna07w,50,HANP+IU-greedy,selection rule,IUOO-exact,common-pool-rerank,0,2,2,8,4,10,1,336,50,0.9607843137254902,0.9524875621890547,49,1,true,true
