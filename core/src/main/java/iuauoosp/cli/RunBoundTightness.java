@@ -160,7 +160,13 @@ public final class RunBoundTightness {
                     out.writeRow(configuration, Map.of(
                             "sequence_count", db.size(),
                             "alphabet_size", db.characteristics().alphabetSize()),
-                            measured, Map.of());
+                            measured,
+                            // Every column here is a count or a ratio of counts;
+                            // the file carries no duration at all. Saying so lets
+                            // the scenario run anywhere instead of queueing behind
+                            // the measurement machine, and stops the coverage tool
+                            // treating it as machine-dependent by default.
+                            Map.of("machine_invariant", true));
                     continue;
                 }
                 Counters counters = new Counters();
@@ -187,7 +193,7 @@ public final class RunBoundTightness {
                 out.writeRow(configuration, Map.of(
                         "sequence_count", db.size(),
                         "alphabet_size", db.characteristics().alphabetSize()),
-                        measured, Map.of());
+                        measured, Map.of("machine_invariant", true));
             }
         }
     }
