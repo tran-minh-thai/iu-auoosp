@@ -1,0 +1,12 @@
+run_id=internal-utility-gate_20260902-221852-519
+    k    jaccard  kendall_tau    |union|  auErrMedian     auErrP90          msExact           msBase
+   10     0,5385       0,4872         13       0,9985       0,9986       173.0±12.5        102.8±4.8
+   20     0,4286       0,3258         28       0,9985       0,9987        170.0±9.2        121.7±3.5
+   50     0,6949       0,4595         59       0,9985       0,9987        156.5±5.8        143.7±4.5
+  100     0,4599       0,4018        137       0,9985       0,9988       156.5±14.9        163.7±8.1
+run_id=external-baseline_20260902-221915-883
+baseline=MAUE-Miner (Java port) (java)  dataset=SDB6  k=20  repetitions=5
+  ours        :     70,2 +/- 10,1 ms
+  MAUE (port) :    117,3 +/- 17,5 ms   result=3/1190
+  separation verdict: SEPARATED
+raw_results=C:\iuoo-rpl7a-gate\external-baseline_20260902-221915-883\raw_results.csv
