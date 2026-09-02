@@ -34,6 +34,20 @@ reference, and publishes and pushes only if that check passes.
 cd /c/iu-aunosp && git pull && bash run_rna_ablation.sh
 ```
 
+## Next run: the gate measurement RPL7A still needs
+
+One command. Same shape as above: it pulls, builds, refuses a dirty tree, runs,
+checks that RPL7A came back at every k the other ten databases were measured at,
+and publishes and pushes only if that check passes.
+
+```
+cd /c/iu-aunosp && git pull && bash run_rpl7a_gate.sh
+```
+
+This one has to run there rather than on a laptop: the scenario writes sixteen
+wall-clock columns beside the two ranking numbers the manuscript quotes, and a
+row is machine-dependent if any of its columns is.
+
 If the check fails the results stay in `/c/iuoo-rna-abl` and nothing is
 published, which is the intended outcome: a column stitched from two runs would
 make the manuscript's own sentence about that column false.
