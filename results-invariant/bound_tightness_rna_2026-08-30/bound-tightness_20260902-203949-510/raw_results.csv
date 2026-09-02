@@ -1,0 +1,5 @@
+run_id,scenario,dataset,bound,gap_min,gap_max,span_min,span_max,max_pattern_length,sequence_count,alphabet_size,candidates_scored,over_ratio_p10,over_ratio_median,over_ratio_p90,over_ratio_max,self_safety_violations,subtree_safe,candidates_generated,selector_calls,nodes_visited,pruning_events,machine_invariant
+bound-tightness_20260902-203949-510,bound-tightness,COV_rna07w,no-auub-1,0,2,2,8,3,1,4,80,36.00711502549939,55.181514718306445,99.48908110501431,159.23776055557298,0,true,80,80,84,0,true
+bound-tightness_20260902-203949-510,bound-tightness,COV_rna07w,no-auub-1-lemmaB,0,2,2,8,3,1,4,80,51.86861272470666,104.94732930235712,176.86646774739302,216.9251142207148,0,true,80,80,84,0,true
+bound-tightness_20260902-203949-510,bound-tightness,COV_rna07w,no-auub-2,0,2,2,8,3,1,4,80,2.240996494713634,3.6533563292533877,5.9990182745879395,12.81281834060222,0,true,80,80,84,0,true
+bound-tightness_20260902-203949-510,bound-tightness,COV_rna07w,remaining-utility-control,0,2,2,8,3,1,4,80,1.529843455790245,1.9330846557687094,2.559637676436142,4.236684230688611,0,false,,,,,true

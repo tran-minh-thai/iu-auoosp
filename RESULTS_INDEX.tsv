@@ -222,6 +222,8 @@ iuno-results	measurement	threshold-miss_20260818-095748-006	20260818-130456	csv	
 iuno-results	measurement	threshold-miss_20260818-095814-873	20260818-130456	csv	12	threshold-miss	SIGN	no	c141ecd137ac	modified	d30cb10dfcb5ac7a	1b896bbd6fcb5fdd	Windows 11	21.0.12	8589934592		yes	007e2c2491c5f162
 iuno-results	measurement	threshold-miss_20260818-095834-066	20260818-130456	csv	12	threshold-miss	baby	no	c141ecd137ac	modified	d30cb10dfcb5ac7a	3db9145827b8440c	Windows 11	21.0.12	8589934592		yes	9a04b4600a2e977c
 iuno-results	measurement	worst-case_20260818-145241-080	20260818-130533	csv	8	worst-case		no	c141ecd137ac	modified			Windows 11	21.0.12	8589934592		yes	9aba02ee2f63471c
+results-invariant	invariant	bound-tightness_20260902-203948-196	bound_tightness_rna_2026-08-30	csv	4	bound-tightness	COV_rna24w	no	caed6ae98f41	clean	f9fbc57bd8e1f802	c1:18a5754f6089d766	Mac OS X	26.0.1	8589934592		yes	ad0a477d0b1094f8
+results-invariant	invariant	bound-tightness_20260902-203949-510	bound_tightness_rna_2026-08-30	csv	4	bound-tightness	COV_rna07w	no	caed6ae98f41	clean	f9fbc57bd8e1f802	c1:3bdb873b52c75dbc	Mac OS X	26.0.1	8589934592		yes	f7826e070b28d46e
 results-invariant	invariant	dataset-profile_20260828-091948-524		csv	1	dataset-profile	DNA1_gnomad	no	5c7a1fe0baea	modified	b173e62bce78d973	c1:f3ccc87eb066bdcc	Mac OS X	26.0.1	8589934592		yes	93319153895f43ff
 results-invariant	invariant	dataset-profile_20260828-091950-311		csv	1	dataset-profile	RPL7A_geuv	no	5c7a1fe0baea	modified	b173e62bce78d973	c1:610a9442509206c5	Mac OS X	26.0.1	8589934592		yes	de557a6fe6e0b632
 results-invariant	invariant	dataset-profile_20260828-091951-643		csv	1	dataset-profile	baby	no	5c7a1fe0baea	modified	b173e62bce78d973	c1:10e59b7656331546	Mac OS X	26.0.1	8589934592		yes	ddbd2d24d930435e
