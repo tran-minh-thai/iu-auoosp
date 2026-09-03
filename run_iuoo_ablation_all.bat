@@ -9,11 +9,17 @@ rem repeated, not a portable entry point.
 rem
 rem   * Paths below are hardcoded for that machine. Edit REPO_WIN,
 rem     REPO_BASH and MAVEN_BASH before running anywhere else.
-rem   * Step [2/6] TEMPORARILY DISABLES the English-source gate by
-rem     appending an override to tools/source_gate.sh, and restores
-rem     the file before verification and push. If the script is
-rem     killed between those points, restore that file by hand:
-rem       git checkout -- tools/source_gate.sh
+rem   * The English-source gate is NO LONGER bypassed. This file used to
+rem     append an override to tools/source_gate.sh, run, then restore it,
+rem     because the gate refused this repository on this machine. That
+rem     refusal was a bug in the gate -- it compared a path carrying
+rem     backslashes against a list git always writes with forward slashes,
+rem     so the one file exempt from the check was scanned like any other
+rem     and its deliberate fixtures counted as sixteen violations. Fixed,
+rem     so the reason for the bypass is gone. One run of this file never
+rem     reached its restore step and the override sat in the working tree
+rem     for five days across twenty-two measurement runs. A bypass that has
+rem     to be undone is a bypass that will one day not be.
 rem   * The portable way to run one experiment is run.sh; see README.
 rem ============================================================
 
@@ -27,7 +33,7 @@ set "RESULTS_WIN=C:\iuoo-abl14"
 set "RESULTS_BASH=/c/iuoo-abl14"
 
 rem Your original Maven location. The build step also tries two fallbacks.
-set "MAVEN_BASH=/c/iu-auoosp/apache-maven-3.9.16/bin"
+set "MAVEN_BASH=/c/iu-aunosp/apache-maven-3.9.16/bin"
 
 set "ARMS=bound=none,bound=candidate1,posdict,raise,patternjoin,incdp,matching2,reachable-extensions,lemmaA=endpoints,feasibility-test,parent-link,index-intersection,bitset-lemmaA,primitive-table"
 set "DATASETS=RPL7A_geuv DNA1_gnomad baby BMS1 SIGN COV_ivtcov ONLINE_RETAIL_II_ALL ONLINE_RETAIL_II_QTY FIFA"
@@ -57,52 +63,28 @@ cd /d "%REPO_WIN%" || goto :fail_no_restore
 
 echo.
 echo ============================================================
-echo [1/6] Pull latest code
+echo [1/5] Pull latest code
 echo ============================================================
 git pull
 if errorlevel 1 goto :fail_no_restore
 
-rem ============================================================
-rem Temporarily bypass tools/source_gate.sh.
-rem Both run.sh build and run_all_experiments.sh source this file,
-rem so overriding the function here skips BOTH checks.
-rem The original file is restored before verification/push.
-rem ============================================================
-set "GATE_BACKUP=%TEMP%\iuoo_source_gate_%RANDOM%_%RANDOM%.bak"
-copy /Y "%REPO_WIN%\tools\source_gate.sh" "%GATE_BACKUP%" >nul
-if errorlevel 1 (
-    echo ERROR: Could not back up tools\source_gate.sh
-    goto :fail_no_restore
-)
-
 echo.
 echo ============================================================
-echo [2/6] Temporarily disable source-language gate
-echo ============================================================
-"%BASH_EXE%" -lc "cd '%REPO_BASH%' && printf '\n# TEMPORARY OVERRIDE ADDED BY run_ablation_all.bat\nrefuse_unless_source_is_english() { SOURCE_CHECK_STATE=\"SKIPPED_BY_RUN_ABLATION_ALL_BAT\"; return 0; }\n' >> tools/source_gate.sh"
-if errorlevel 1 goto :fail
-
-echo.
-echo ============================================================
-echo [3/6] Clean build
+echo [2/5] Clean build
 echo ============================================================
 "%BASH_EXE%" -lc "cd '%REPO_BASH%' && M='%MAVEN_BASH%'; if [ ! -f \"${M}/mvn\" ] && [ ! -f \"${M}/mvn.cmd\" ]; then if [ -f '/c/iu-aunosp/apache-maven-3.9.16/bin/mvn' ] || [ -f '/c/iu-aunosp/apache-maven-3.9.16/bin/mvn.cmd' ]; then M='/c/iu-aunosp/apache-maven-3.9.16/bin'; elif [ -f '/c/apache-maven-3.9.16/bin/mvn' ] || [ -f '/c/apache-maven-3.9.16/bin/mvn.cmd' ]; then M='/c/apache-maven-3.9.16/bin'; else echo 'ERROR: Maven 3.9.16 not found.' >&2; exit 20; fi; fi; PATH=\"${M}:$PATH\" bash run.sh build clean"
 if errorlevel 1 goto :fail
 
 echo.
 echo ============================================================
-echo [4/6] Run 14-arm ablation on all datasets
+echo [3/5] Run 14-arm ablation on all datasets
 echo ============================================================
 "%BASH_EXE%" -lc "cd '%REPO_BASH%' && IUOO_RESULTS_DIR='%RESULTS_BASH%' IUOO_DEDICATED_MACHINE=1 IUOO_EXPERIMENTS=ablation IUOO_ABLATION_ARMS='%ARMS%' IUOO_DATABASES='%DATASETS%' bash run_all_experiments.sh"
 if errorlevel 1 goto :fail
 
-rem Restore the real source gate before any verification or push.
-call :restore_gate
-if errorlevel 1 goto :fail_no_restore
-
 echo.
 echo ============================================================
-echo [5/6] Verify every ablation directory has 14 rows
+echo [4/5] Verify every ablation directory has 14 rows
 echo ============================================================
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "$ErrorActionPreference='Stop';" ^
@@ -130,7 +112,7 @@ if errorlevel 1 (
 
 echo.
 echo ============================================================
-echo [6/6] Push results
+echo [5/5] Push results
 echo ============================================================
 "%BASH_EXE%" -lc "cd '%REPO_BASH%' && bash push_results.sh '%RESULTS_BASH%'"
 if errorlevel 1 goto :fail_no_restore
@@ -139,30 +121,15 @@ echo.
 echo ============================================================
 echo DONE
 echo Results: %RESULTS_WIN%
-echo Source gate was restored to its original file.
 echo ============================================================
 exit /b 0
 
 
-:restore_gate
-if not defined GATE_BACKUP exit /b 0
-if not exist "%GATE_BACKUP%" (
-    echo ERROR: Source-gate backup disappeared:
-    echo   %GATE_BACKUP%
-    exit /b 1
-)
-copy /Y "%GATE_BACKUP%" "%REPO_WIN%\tools\source_gate.sh" >nul
-if errorlevel 1 exit /b 1
-del /Q "%GATE_BACKUP%" >nul 2>&1
-set "GATE_BACKUP="
-exit /b 0
-
-
+rem The two labels used to mean "the gate is disabled, restore it" and "it is
+rem not"; with nothing left to restore they are the same. Both names are kept
+rem because steps above jump to each, and renaming them would be a change with
+rem no reason behind it.
 :fail
-echo.
-echo ERROR: A step failed. Restoring the original source gate...
-call :restore_gate
-
 :fail_no_restore
 echo.
 echo FAILED. Check the error above.

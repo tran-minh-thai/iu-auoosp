@@ -37,6 +37,27 @@ public final class RunMetadata {
      * collision now cannot happen quietly, and {@link #writeTo} refuses to enter
      * a directory that already holds a run.
      */
+    /** The machine's name, or {@code "unknown"} when nothing on the host says. */
+    private static String hostname() {
+        for (String key : new String[] {"COMPUTERNAME", "HOSTNAME", "HOST"}) {
+            String value = System.getenv(key);
+            if (value != null && !value.isBlank()) {
+                return value.trim();
+            }
+        }
+        try {
+            String value = java.net.InetAddress.getLocalHost().getHostName();
+            if (value != null && !value.isBlank()) {
+                return value.trim();
+            }
+        } catch (java.net.UnknownHostException ignored) {
+            // A host with no resolvable name is not an error worth stopping a
+            // measurement for; it is a fact worth recording as "unknown".
+        }
+        return "unknown";
+    }
+
+
     public static RunMetadata create(String scenario, String label) {
         String stamp = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss-SSS").format(ZonedDateTime.now());
         String runId = scenario + "_" + stamp + (label == null || label.isBlank() ? "" : "_" + label);
@@ -48,6 +69,14 @@ public final class RunMetadata {
         meta.environment.put("os_name", System.getProperty("os.name"));
         meta.environment.put("os_version", System.getProperty("os.version"));
         meta.environment.put("os_arch", System.getProperty("os.arch"));
+        // Which machine wrote this. Not one of 1523 artifacts recorded it, so the
+        // only thing separating a development run from a measurement run was the
+        // directory it happened to be filed under -- and a directory is a naming
+        // convention, not a fact carried by the file. Timings are the one number
+        // that genuinely depends on the machine, so the machine belongs beside
+        // them. Environment first because a runner may be launched by hand, then
+        // the host name; unknown rather than a guess if neither answers.
+        meta.environment.put("hostname", hostname());
         meta.environment.put("available_processors", rt.availableProcessors());
         meta.environment.put("max_heap_bytes", rt.maxMemory());
         // The warm-up procedure has to be described by its numbers rather than by
