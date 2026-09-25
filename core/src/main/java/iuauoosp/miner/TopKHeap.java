@@ -61,7 +61,14 @@ public final class TopKHeap {
         }
     }
 
-    /** Current dynamic threshold; candidates bounded below it cannot enter. */
+    /**
+     * Current dynamic threshold; candidates bounded below it cannot enter.
+     *
+     * <p>Before the heap is full the paper's threshold is minus infinity. Returning
+     * 0.0 is equivalent only because external utilities and quantities are strictly
+     * positive, so no bound and no average utility is negative; {@link
+     * iuauoosp.model.QDatabase} and {@link iuauoosp.model.QSequence} enforce that.
+     */
     public double threshold() {
         return heap.size() < k ? 0.0 : heap.peek().averageUtility();
     }

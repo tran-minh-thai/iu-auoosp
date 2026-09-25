@@ -18,7 +18,22 @@ public final class QDatabase {
     private final List<QSequence> sequences;
     private final Map<Integer, Double> externalUtility;
 
+    /**
+     * The model requires every external utility to be strictly positive and finite,
+     * as {@link QSequence} already requires of every quantity. Nothing downstream
+     * re-checks it, yet several results depend on it: the upper bounds sum
+     * position weights, and {@link iuauoosp.miner.TopKHeap#threshold()} reports
+     * 0.0 rather than minus infinity while the heap is not full, which prunes
+     * nothing only because no bound and no average utility can be negative.
+     */
     public QDatabase(String name, List<QSequence> sequences, Map<Integer, Double> externalUtility) {
+        for (Map.Entry<Integer, Double> entry : externalUtility.entrySet()) {
+            double u = entry.getValue();
+            if (!(u > 0) || Double.isInfinite(u)) {
+                throw new IllegalArgumentException("external utility of item " + entry.getKey()
+                        + " must be strictly positive and finite, got " + u);
+            }
+        }
         this.name = name;
         this.sequences = List.copyOf(sequences);
         this.externalUtility = Map.copyOf(externalUtility);
