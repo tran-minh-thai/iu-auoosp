@@ -24,11 +24,16 @@ echo "At commit    : $(git -C "${WORK}" rev-parse --short HEAD)  $(git -C "${WOR
 
 # Sorted by the commit that added each tree, not by name: the published trees are
 # named by timestamp but an imported one is not, and sorting by name put a tree
-# from the previous machine after every new one.
+# from the previous machine after every new one. The OLDEST commit touching the
+# tree is the one that added it; this used to read the newest (log -1), so any
+# later edit to an old tree moved it to the end and made it "latest". The same
+# rule is implemented in tools/analyze_suite.py, which picks its default suite
+# with it. `tail` and not `head`: head would close the pipe early, git would die
+# of SIGPIPE under pipefail, and the fallback would stamp the tree 0.
 trees=$(find "${WORK}/iuno-results" -mindepth 1 -maxdepth 1 -type d 2>/dev/null \
   | while read -r d; do
       printf "%s\t%s\n" \
-        "$(git -C "${WORK}" log -1 --format=%ct -- "$d" 2>/dev/null || echo 0)" "$d"
+        "$(git -C "${WORK}" log --format=%ct -- "$d" 2>/dev/null | tail -1 || echo 0)" "$d"
     done | sort -n | cut -f2-)
 if [ -z "${trees}" ]; then
   echo "No results published yet." >&2

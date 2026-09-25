@@ -1,9 +1,26 @@
 #!/usr/bin/env python3
 """Read a finished suite and print what it does and does not establish.
 
-Point it at a results tree from the dedicated machine:
+Point it at one suite, a results tree the dedicated machine published:
 
-    python3 tools/analyze_suite.py path/to/iuno-results
+    python3 tools/analyze_suite.py iuno-results/20260902-151926
+    python3 tools/analyze_suite.py                  # the latest suite
+    python3 tools/analyze_suite.py --repo ROOT      # the latest suite of ROOT
+
+With no path it reads the latest suite of the measurement tree -- the top-level
+directory whose .artifact-tree marker says "role: measurement" -- found from
+this file's location, not from the directory the command is typed in. The
+default used to be the relative path "results", which exists nowhere, so a bare
+run always ended in "No run found".
+
+"Latest" means the suite whose FIRST commit is newest: the commit that added
+it. Not the name, because an imported suite is not named by timestamp. Not the
+most recent commit touching it either, because any later edit to an old suite
+would then make it the latest; that is what the listing in pull_and_analyze.sh
+did while its comment said otherwise. A suite not yet committed arrived after
+every committed one and counts as the latest. The choice is printed, and a
+latest suite with no run is reported as such rather than skipped for an older
+one: an empty newest suite is usually a suite that failed.
 
 The order is deliberate. Provenance and failures come first, because a number
 from a run that exited non-zero, or from code nobody can identify, is not a
@@ -14,13 +31,21 @@ Every count is printed with its denominator. A check over zero comparable cases
 is reported as unverified, never as passed.
 """
 
+import argparse
 import csv
 import glob
 import json
 import math
 import os
+import pathlib
+import re
+import subprocess
 import sys
 from collections import defaultdict
+
+from inventory_results import MARKER
+
+REPO = pathlib.Path(__file__).resolve().parent.parent
 
 
 def load_meta(run_dir):
@@ -329,8 +354,75 @@ def report_external(runs):
         print("  no external-baseline run in this tree: UNVERIFIED")
 
 
+def measurement_tree(repo):
+    """The one top-level directory whose marker declares the measurement role."""
+    found = []
+    for marker in sorted(repo.glob(f"*/{MARKER}")):
+        role = re.search(r"^role:\s*(\S+)", marker.read_text(encoding="utf-8"), re.M)
+        if role and role.group(1) == "measurement":
+            found.append(marker.parent)
+    return found
+
+
+def suites_by_arrival(tree):
+    """Suites of a tree, oldest first by the commit that added each one.
+
+    Returns (suites, error). A suite git has never seen sorts last; ties, which
+    happen when one commit adds several suites, fall back to the name.
+    """
+    suites = sorted(d for d in tree.iterdir() if d.is_dir())
+    keyed = []
+    for suite in suites:
+        result = subprocess.run(
+            ["git", "-C", str(tree), "log", "--reverse", "--format=%ct", "--",
+             suite.name], capture_output=True, text=True)
+        if result.returncode != 0:
+            return None, (f"git cannot read the history of {tree} "
+                          f"({result.stderr.strip()[:120]}); pass the suite "
+                          f"directory explicitly")
+        stamps = result.stdout.split()
+        keyed.append((int(stamps[0]) if stamps else float("inf"), suite.name, suite))
+    keyed.sort(key=lambda k: (k[0], k[1]))
+    return [(suite, added) for added, _, suite in keyed], None
+
+
+def choose_root(arguments):
+    """The directory to read, or (None, message) when there is none to read."""
+    if arguments.suite:
+        root = pathlib.Path(arguments.suite)
+        if not root.is_dir():
+            return None, f"not a directory: {root.resolve()}"
+        return str(root), None
+    repo = pathlib.Path(arguments.repo).resolve() if arguments.repo else REPO
+    trees = measurement_tree(repo)
+    if len(trees) != 1:
+        return None, (f"expected exactly one directory under {repo} whose "
+                      f"{MARKER} says 'role: measurement', found {len(trees)}"
+                      f"{': ' + ', '.join(t.name for t in trees) if trees else ''}"
+                      f"; pass the suite directory explicitly")
+    suites, error = suites_by_arrival(trees[0])
+    if error:
+        return None, error
+    if not suites:
+        return None, f"{trees[0]} holds no suite directory"
+    latest, added = suites[-1]
+    when = "not yet committed" if added == float("inf") else "added last"
+    print(f"Chosen     : latest of {len(suites)} suites in {trees[0].name}/ "
+          f"({when}); pass a suite directory to read another")
+    return str(latest), None
+
+
 def main(argv):
-    root = argv[1] if len(argv) > 1 else "results"
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("suite", nargs="?",
+                        help="suite directory to read; default: the latest suite")
+    parser.add_argument("--repo", help="checkout whose latest suite to read when "
+                                       "no suite is given")
+    arguments = parser.parse_args(argv[1:])
+    root, problem = choose_root(arguments)
+    if problem:
+        print(f"REFUSED: {problem}", file=sys.stderr)
+        return 1
     runs, excluded = [], []
     for directory, _, files in os.walk(root):
         if "run_meta.json" not in files:
