@@ -47,5 +47,5 @@ TARGET="${1:-${LATEST}}"
 
 echo
 echo "Analysing: ${TARGET}"
-python3 "${HERE}/scenarios/check_artifact_metadata.py" "${TARGET}" || true
-python3 "${HERE}/scenarios/analyze_suite.py" "${TARGET}"
+python3 "${HERE}/tools/check_artifact_metadata.py" "${TARGET}" || true
+python3 "${HERE}/tools/analyze_suite.py" "${TARGET}"
