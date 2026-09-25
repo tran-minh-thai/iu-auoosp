@@ -44,6 +44,16 @@ import java.util.Map;
  * measure loses, and — of those lost — how many it understated by more than half.
  * The second figure matters because a pattern missed by a hair is a different
  * complaint from one missed by a factor of two.
+ *
+ * <h2>Which selector stands for the traversal</h2>
+ *
+ * <p>{@code --selector queue-traversal} runs the left-to-right queue traversal of
+ * HAOP-Miner's support routine, extended with gap and span admission; that is the
+ * published rule. {@code --selector greedy-earliest-finish} runs this project's own
+ * earliest-finish greedy, which is what this runner used before the flag existed and
+ * what it still uses when the flag is absent, so that a command line recorded then
+ * still means the same computation. Both return feasible sets, so the pool argument
+ * above holds for either. The choice is written into the metadata and every row.
  */
 public final class RunThresholdMiss {
 
@@ -71,8 +81,15 @@ public final class RunThresholdMiss {
         exactConfig.maxPatternLength = parsed.getInt("max-pattern-length", 4);
         exactConfig.selector = MinerConfig.SelectorKind.WINDOW_DP;
 
+        String selectorName = parsed.get("selector", "greedy-earliest-finish");
+        MinerConfig.SelectorKind baselineSelector = switch (selectorName) {
+            case "queue-traversal" -> MinerConfig.SelectorKind.QUEUE_TRAVERSAL;
+            case "greedy-earliest-finish" -> MinerConfig.SelectorKind.GREEDY_EARLIEST_FINISH;
+            default -> throw new IllegalArgumentException("--selector must be queue-traversal or "
+                    + "greedy-earliest-finish, got '" + selectorName + "'");
+        };
         MinerConfig traversalConfig = exactConfig.copy();
-        traversalConfig.selector = MinerConfig.SelectorKind.GREEDY_EARLIEST_FINISH;
+        traversalConfig.selector = baselineSelector;
 
         RankingComparison.Scored exact = RankingComparison.mine(db, exactConfig);
         RankingComparison.Scored traversal = RankingComparison.mine(db, traversalConfig);
@@ -90,10 +107,10 @@ public final class RunThresholdMiss {
             if (traversalAu[i] > exactAu[i] + 1e-9) {
                 throw new IllegalStateException(
                         "Pattern " + pooled.get(i) + " scores " + traversalAu[i]
-                        + " under greedy but only " + exactAu[i] + " under the exact selector. "
-                        + "Greedy selects a feasible set and the exact value is the maximum over "
-                        + "feasible sets, so this cannot happen; the pool argument of this "
-                        + "scenario rests on it. No row from this run may be reported.");
+                        + " under " + selectorName + " but only " + exactAu[i] + " under the exact "
+                        + "selector. The baseline selects a feasible set and the exact value is the "
+                        + "maximum over feasible sets, so this cannot happen; the pool argument of "
+                        + "this scenario rests on it. No row from this run may be reported.");
             }
         }
 
@@ -109,8 +126,9 @@ public final class RunThresholdMiss {
         RunMetadata metadata = RunMetadata.create("threshold-miss", parsed.get("label", ""));
         metadata.put("dataset", datasetName);
         metadata.put("sequence_file", sequenceFile.toAbsolutePath().toString());
-        metadata.put("comparison", "exact WMNOS versus earliest-finish greedy, both scored on "
+        metadata.put("comparison", "exact WMNOS versus " + selectorName + ", both scored on "
                 + "the exact top-" + pool + " pool");
+        metadata.put("baseline_selector", baselineSelector.name());
         metadata.put("pool_size", pooled.size());
         metadata.put("pool_cutoff_au", cutoff);
         Path runDir = outputDir.resolve(metadata.runId());
@@ -159,6 +177,7 @@ public final class RunThresholdMiss {
                 configuration.put("span_min", constraints.spanMin());
                 configuration.put("span_max", constraints.spanMax());
                 configuration.put("max_pattern_length", exactConfig.maxPatternLength);
+                configuration.put("baseline_selector", baselineSelector.name());
 
                 Map<String, Object> measured = new LinkedHashMap<>();
                 measured.put("threshold", tau);
