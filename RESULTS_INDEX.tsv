@@ -411,7 +411,7 @@ results-probe	probe	DANHMUC_20260813-033644	dev-machine-2026-08	none	0			no		cle
 results-probe	probe	DANHMUC_20260813-035531	dev-machine-2026-08	none	0			no		clean							yes	07889623ca2288b3
 results-probe	probe	DANHMUC_20260813-041826	dev-machine-2026-08	none	0			no		clean							yes	af7224f0c2684ebb
 results-probe	probe	DANHMUC_20260813-042953	dev-machine-2026-08	none	0			no		clean							yes	36f9fa51782bc018
-results-probe	probe	DANHMUC_20260814-051826	dev-machine-2026-08	none	0			no		clean							yes	95cb975ac7b3ac6b
+results-probe	probe	DANHMUC_20260814-051826	dev-machine-2026-08	none	0			no		clean							yes	9daca9758f7f72d0
 results-probe	probe	DANHMUC_20260814-055413	dev-machine-2026-08	none	0			no		clean							yes	6eb3ad56e22e4d7f
 results-probe	probe	DANHMUC_20260814-055438	dev-machine-2026-08	none	0			no		clean							yes	979546346a020a23
 results-probe	probe	DANHMUC_20260814-055509	dev-machine-2026-08	none	0			no		clean							yes	269f2781c439d3cd
@@ -438,23 +438,23 @@ results-probe	probe	MAUE-PORT-VERIFICATION	dev-machine-2026-08	csv	7		SDB2|SDB3|
 results-probe	probe	MAUE-UTILITY-STRUCTURE_20260809-044925-700	dev-machine-2026-08	csv	8		ALL|SDB2|SDB3|SDB4|SDB5|SDB6|SDB7|SDB8	no		clean			Darwin				yes	59305d8b335656c9
 results-probe	probe	QUANTITY-STRUCTURE_20260808-144458-747	table-1.4	csv	9	QUANTITY-STRUCTURE	COV|DNA1|DNA2|DNA3|OnlineRetail|VIRUS1|VIRUS2|Yoochoose|baby	no		clean			Darwin				yes	56b30cc2953d70e6
 results-probe	probe	QUANTITY-STRUCTURE_20260808-150352-888	table-1.4	csv	19	QUANTITY-STRUCTURE	cvb0|cvb0p25|cvb0p5|cvb0p75|cvb1|cvb1p5|cvb2p5|cvb4|cvb6|cvq0|cvq0p25|cvq0p52|cvq0p75|cvq1|cvq1p5|cvq2|cvq2p66|cvq3p5|cvq5	no		clean			Darwin				yes	611431aeab287e74
-results-probe	probe	SC10F-LARGE-ALPHABET_20260809-060556-511	dev-machine-2026-08	csv	60		a16384_cvb0p0|a16384_cvb0p5|a16384_cvb1p0|a16384_cvb2p0|a16384_cvb4p0|a16384_cvb6p0|a256_cvb0p0|a256_cvb0p5|a256_cvb1p0|a256_cvb2p0|a256_cvb4p0|a256_cvb6p0|a4096_cvb0p0|a4096_cvb0p5|a4096_cvb1p0|a4096_cvb2p0|a4096_cvb4p0|a4096_cvb6p0|a41431_cvb0p0|a41431_cvb0p5|a41431_cvb1p0|a41431_cvb2p0|a41431_cvb4p0|a41431_cvb6p0|a8_cvb0p0|a8_cvb0p5|a8_cvb1p0|a8_cvb2p0|a8_cvb4p0|a8_cvb6p0	no		clean			Darwin				yes	fc62ec6653acfaa2
-results-probe	probe	SC10F-LARGE-ALPHABET_20260809-082347-460	dev-machine-2026-08	csv	24		a16384_cvb0p0_z1p0|a16384_cvb0p5_z1p0|a16384_cvb1p0_z1p0|a16384_cvb2p0_z1p0|a16384_cvb4p0_z1p0|a16384_cvb6p0_z1p0|a41431_cvb0p0_z1p0|a41431_cvb0p5_z1p0|a41431_cvb1p0_z1p0|a41431_cvb2p0_z1p0|a41431_cvb4p0_z1p0|a41431_cvb6p0_z1p0	no		clean			Darwin				yes	64632c2ef08dd23d
-results-probe	probe	SC10F-LARGE-ALPHABET_20260809-092933-285	dev-machine-2026-08	csv	8		a41431_cvb0p0_z1p0|a41431_cvb0p5_z1p0|a41431_cvb1p0_z1p0|a41431_cvb2p0_z1p0	no		clean			Darwin				yes	9c6f2064a556b15a
+results-probe	probe	SC10F-LARGE-ALPHABET_20260809-060556-511	dev-machine-2026-08	csv	60		a16384_cvb0p0|a16384_cvb0p5|a16384_cvb1p0|a16384_cvb2p0|a16384_cvb4p0|a16384_cvb6p0|a256_cvb0p0|a256_cvb0p5|a256_cvb1p0|a256_cvb2p0|a256_cvb4p0|a256_cvb6p0|a4096_cvb0p0|a4096_cvb0p5|a4096_cvb1p0|a4096_cvb2p0|a4096_cvb4p0|a4096_cvb6p0|a41431_cvb0p0|a41431_cvb0p5|a41431_cvb1p0|a41431_cvb2p0|a41431_cvb4p0|a41431_cvb6p0|a8_cvb0p0|a8_cvb0p5|a8_cvb1p0|a8_cvb2p0|a8_cvb4p0|a8_cvb6p0	no		clean			Darwin				yes	f98e78d990d24b64
+results-probe	probe	SC10F-LARGE-ALPHABET_20260809-082347-460	dev-machine-2026-08	csv	24		a16384_cvb0p0_z1p0|a16384_cvb0p5_z1p0|a16384_cvb1p0_z1p0|a16384_cvb2p0_z1p0|a16384_cvb4p0_z1p0|a16384_cvb6p0_z1p0|a41431_cvb0p0_z1p0|a41431_cvb0p5_z1p0|a41431_cvb1p0_z1p0|a41431_cvb2p0_z1p0|a41431_cvb4p0_z1p0|a41431_cvb6p0_z1p0	no		clean			Darwin				yes	238e40ef6da82c81
+results-probe	probe	SC10F-LARGE-ALPHABET_20260809-092933-285	dev-machine-2026-08	csv	8		a41431_cvb0p0_z1p0|a41431_cvb0p5_z1p0|a41431_cvb1p0_z1p0|a41431_cvb2p0_z1p0	no		clean			Darwin				yes	635d6135e21d4a78
 results-probe	probe	SC10_20260811-210533-292	dev-machine-2026-08	csv	12	SC10	baby	no	unknown	clean	efa445822c3ae9e2	f40fef51d7688d42	Mac OS X	26.0.1	8589934592		yes	e34f49716ddd9b72
 results-probe	probe	SC10_20260811-211134-588	dev-machine-2026-08	csv	12	SC10	Yoochoose	no	unknown	clean	9e7b5acef2b30975	751fd425f29259c2	Mac OS X	26.0.1	8589934592		yes	3f97e5338e9736ea
 results-probe	probe	SC10_20260811-211247-779	dev-machine-2026-08	csv	12	SC10	Yoochoose	no	unknown	clean	9e7b5acef2b30975	751fd425f29259c2	Mac OS X	26.0.1	8589934592		yes	9947240e7eef1d2d
 results-probe	probe	SC10_20260811-211314-036	dev-machine-2026-08	csv	12	SC10	baby	no	unknown	clean	9e7b5acef2b30975	f40fef51d7688d42	Mac OS X	26.0.1	8589934592		yes	f1780612fd1daba1
 results-probe	probe	SC10_20260811-211320-378	dev-machine-2026-08	csv	12	SC10	SDB2	no	unknown	clean	9e7b5acef2b30975	fd4c35128ade9691	Mac OS X	26.0.1	8589934592		yes	38ad5a774c3a58da
 results-probe	probe	SC10_20260811-211326-912	dev-machine-2026-08	csv	12	SC10	DNA1	no	unknown	clean	9e7b5acef2b30975	10d0476e85b410ef	Mac OS X	26.0.1	8589934592		yes	5613052917915b04
-results-probe	probe	SC11_20260809-103744-354_D45	SC11	csv	1	SC11	babyD45	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	4c9bca4f51c9363b
-results-probe	probe	SC11_20260809-103744-764_D90	SC11	csv	1	SC11	babyD90	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	0388933730e78221
-results-probe	probe	SC11_20260809-103745-451_D180	SC11	csv	1	SC11	babyD180	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	29050cf09533f5d1
-results-probe	probe	SC11_20260809-103746-599_D359	SC11	csv	1	SC11	babyD359	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	63b66f2f51e1aa87
-results-probe	probe	SC11_20260809-103749-069_L750	SC11	csv	1	SC11	dnaL750	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	8ce80444772ef08a
-results-probe	probe	SC11_20260809-103749-644_L1500	SC11	csv	1	SC11	dnaL1500	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	08d4f57a970ad629
-results-probe	probe	SC11_20260809-103750-740_L3000	SC11	csv	1	SC11	dnaL3000	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	23f3bb5adcdafaf8
-results-probe	probe	SC11_20260809-103753-529_L6000	SC11	csv	1	SC11	dnaL6000	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	28652d918cd5de5c
+results-probe	probe	SC11_20260809-103744-354_D45	SC11	csv	1	SC11	babyD45	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	6e8b22b9215e0304
+results-probe	probe	SC11_20260809-103744-764_D90	SC11	csv	1	SC11	babyD90	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	09b70eee2f0df1fa
+results-probe	probe	SC11_20260809-103745-451_D180	SC11	csv	1	SC11	babyD180	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	b665c31618e7d243
+results-probe	probe	SC11_20260809-103746-599_D359	SC11	csv	1	SC11	babyD359	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	b07695c00e760486
+results-probe	probe	SC11_20260809-103749-069_L750	SC11	csv	1	SC11	dnaL750	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	513f9d9bdaf416e1
+results-probe	probe	SC11_20260809-103749-644_L1500	SC11	csv	1	SC11	dnaL1500	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	55e3be542c8316c9
+results-probe	probe	SC11_20260809-103750-740_L3000	SC11	csv	1	SC11	dnaL3000	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	dfdbe5e7916bc8a2
+results-probe	probe	SC11_20260809-103753-529_L6000	SC11	csv	1	SC11	dnaL6000	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	82e4574fa7a04e46
 results-probe	probe	SC11_20260809-103802-280_m2	SC11	csv	1	SC11	baby	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	407397b8bca37f61
 results-probe	probe	SC11_20260809-103803-268_m3	SC11	csv	1	SC11	baby	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	64f3c0326e38adcd
 results-probe	probe	SC11_20260809-103804-748_m4	SC11	csv	1	SC11	baby	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	89ea666486970815
@@ -464,14 +464,14 @@ results-probe	probe	SC11_20260809-103811-236_k10	SC11	csv	1	SC11	baby	yes	unknow
 results-probe	probe	SC11_20260809-103813-177_k50	SC11	csv	1	SC11	baby	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	6a5ea231d93a642b
 results-probe	probe	SC11_20260809-103816-124_k200	SC11	csv	1	SC11	baby	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	c98e448cbbc372d8
 results-probe	probe	SC11_20260811-210536-009	dev-machine-2026-08	csv	4	SC11	baby	yes	unknown	clean	efa445822c3ae9e2	f40fef51d7688d42	Mac OS X	26.0.1	8589934592		yes	a8dd9322c0e2bb09
-results-probe	probe	SC12_20260809-103918-871_adv-a2-s8	SC12	csv	1	SC12	adv-a2	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	80a95f25eadce00a
-results-probe	probe	SC12_20260809-103919-625_adv-a2-s16	SC12	csv	1	SC12	adv-a2	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	ae53156c36be57ae
-results-probe	probe	SC12_20260809-103924-166_adv-a2-long-s8	SC12	csv	1	SC12	adv-a2-long	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	8b17aa17354f8624
-results-probe	probe	SC12_20260809-103925-766_adv-a2-long-s16	SC12	csv	1	SC12	adv-a2-long	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	7352ab4030d5a92b
-results-probe	probe	SC12_20260809-103934-969_adv-a4-s8	SC12	csv	1	SC12	adv-a4	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	f6eace814d0368c9
-results-probe	probe	SC12_20260809-103935-567_adv-a4-s16	SC12	csv	1	SC12	adv-a4	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	920139ea8c865bb1
-results-probe	probe	SC12_20260809-103936-252_benign-a8-s8	SC12	csv	1	SC12	benign-a8	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	bfca111753b6fd55
-results-probe	probe	SC12_20260809-103936-726_benign-a8-s16	SC12	csv	1	SC12	benign-a8	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	2e20b2f1c1d76a4c
+results-probe	probe	SC12_20260809-103918-871_adv-a2-s8	SC12	csv	1	SC12	adv-a2	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	71923558de76cb9d
+results-probe	probe	SC12_20260809-103919-625_adv-a2-s16	SC12	csv	1	SC12	adv-a2	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	ddb5177c039dd114
+results-probe	probe	SC12_20260809-103924-166_adv-a2-long-s8	SC12	csv	1	SC12	adv-a2-long	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	e229059b0cf37f06
+results-probe	probe	SC12_20260809-103925-766_adv-a2-long-s16	SC12	csv	1	SC12	adv-a2-long	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	6eac7f13e0b84713
+results-probe	probe	SC12_20260809-103934-969_adv-a4-s8	SC12	csv	1	SC12	adv-a4	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	0f551ce8373064e7
+results-probe	probe	SC12_20260809-103935-567_adv-a4-s16	SC12	csv	1	SC12	adv-a4	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	6f45df9bdd3b0e55
+results-probe	probe	SC12_20260809-103936-252_benign-a8-s8	SC12	csv	1	SC12	benign-a8	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	bffc01da216339bd
+results-probe	probe	SC12_20260809-103936-726_benign-a8-s16	SC12	csv	1	SC12	benign-a8	yes	unknown	clean			Mac OS X	26.0.1	6442450944		yes	0c99b866d787f0c6
 results-probe	probe	SC12_20260811-210542-265	dev-machine-2026-08	csv	8	SC12		no	unknown	clean	efa445822c3ae9e2	f40fef51d7688d42	Mac OS X	26.0.1	8589934592		yes	33a06e59f2c3a91c
 results-probe	probe	SC13_20260811-210557-275	dev-machine-2026-08	csv	5	SC13	baby	yes	unknown	clean	efa445822c3ae9e2	f40fef51d7688d42	Mac OS X	26.0.1	8589934592		yes	43449765e030270a
 results-probe	probe	SC13_20260811-210639-259	dev-machine-2026-08	csv	5	SC13	baby	yes	unknown	clean	efa445822c3ae9e2	f40fef51d7688d42	Mac OS X	26.0.1	8589934592		yes	cc7e393c6e78b24e
@@ -485,13 +485,13 @@ results-probe	probe	SC13_20260811-211317-516	dev-machine-2026-08	csv	5	SC13	SDB2
 results-probe	probe	SC13_20260811-211322-939	dev-machine-2026-08	csv	5	SC13	DNA1	yes	unknown	clean	9e7b5acef2b30975	10d0476e85b410ef	Mac OS X	26.0.1	8589934592		yes	f6f6bf1b677d8479
 results-probe	probe	SC14_20260809-040446-105	dev-machine-2026-08	csv	2160			no		clean			Darwin				yes	78b6d548e9f91939
 results-probe	probe	SC14_20260809-040708-120	dev-machine-2026-08	csv	4320			no		clean			Darwin				yes	4b02cc4e91ef5f80
-results-probe	probe	SC15_20260809-043423-908	dev-machine-2026-08	csv	8682		SDB2|SDB3|SDB4|SDB5|SDB6|SDB7|SDB8	no		clean			Darwin				yes	ee5ad38c650638fc
+results-probe	probe	SC15_20260809-043423-908	dev-machine-2026-08	csv	8682		SDB2|SDB3|SDB4|SDB5|SDB6|SDB7|SDB8	no		clean			Darwin				yes	a2bcff20fc298a57
 results-probe	probe	SC16_20260809-163644-883_OnlineRetail	SC16-ranking-margin	csv	2	SC16	OnlineRetail	no	unknown	clean			Mac OS X	26.0.1	8589934592		yes	378e35fabb9525c5
 results-probe	probe	SC16_20260809-163722-400_Yoochoose	SC16-ranking-margin	csv	2	SC16	Yoochoose	no	unknown	clean			Mac OS X	26.0.1	8589934592		yes	da4788c863abd814
-results-probe	probe	SC16_20260809-163824-010_a41431_cvb0p0_z1p0	SC16-ranking-margin	csv	1	SC16	a41431_cvb0p0_z1p0	no	unknown	clean			Mac OS X	26.0.1	8589934592		yes	4f33b3c587971cf2
-results-probe	probe	SC16_20260809-164041-688_a41431_cvb0p5_z1p0	SC16-ranking-margin	csv	1	SC16	a41431_cvb0p5_z1p0	no	unknown	clean			Mac OS X	26.0.1	8589934592		yes	721f859f730c7f87
-results-probe	probe	SC16_20260809-164332-187_a41431_cvb1p0_z1p0	SC16-ranking-margin	csv	1	SC16	a41431_cvb1p0_z1p0	no	unknown	clean			Mac OS X	26.0.1	8589934592		yes	98bdcfabe9d7e101
-results-probe	probe	SC16_20260809-164624-126_a41431_cvb2p0_z1p0	SC16-ranking-margin	csv	1	SC16	a41431_cvb2p0_z1p0	no	unknown	clean			Mac OS X	26.0.1	8589934592		yes	55252628877eca75
+results-probe	probe	SC16_20260809-163824-010_a41431_cvb0p0_z1p0	SC16-ranking-margin	csv	1	SC16	a41431_cvb0p0_z1p0	no	unknown	clean			Mac OS X	26.0.1	8589934592		yes	ef0b78c4a4618a21
+results-probe	probe	SC16_20260809-164041-688_a41431_cvb0p5_z1p0	SC16-ranking-margin	csv	1	SC16	a41431_cvb0p5_z1p0	no	unknown	clean			Mac OS X	26.0.1	8589934592		yes	634944fd982174ef
+results-probe	probe	SC16_20260809-164332-187_a41431_cvb1p0_z1p0	SC16-ranking-margin	csv	1	SC16	a41431_cvb1p0_z1p0	no	unknown	clean			Mac OS X	26.0.1	8589934592		yes	0547935ed0189a93
+results-probe	probe	SC16_20260809-164624-126_a41431_cvb2p0_z1p0	SC16-ranking-margin	csv	1	SC16	a41431_cvb2p0_z1p0	no	unknown	clean			Mac OS X	26.0.1	8589934592		yes	6d12ddc6a3967539
 results-probe	probe	SC16_20260811-203803-922	dev-machine-2026-08	csv	2	SC16	DNA1	no	unknown	clean	a5206055ac59699d	10d0476e85b410ef	Mac OS X	26.0.1	8589934592		yes	abfd4ba53d34918f
 results-probe	probe	SC16_20260811-211302-933	dev-machine-2026-08	csv	2	SC16	Yoochoose	no	unknown	clean	9e7b5acef2b30975	751fd425f29259c2	Mac OS X	26.0.1	8589934592		yes	24459ee950372a4a
 results-probe	probe	SC16_20260811-211316-085	dev-machine-2026-08	csv	2	SC16	baby	no	unknown	clean	9e7b5acef2b30975	f40fef51d7688d42	Mac OS X	26.0.1	8589934592		yes	7bb3a4204405f829
@@ -552,23 +552,23 @@ results-probe	probe	SC2-PROBE4_20260808-154303-825_baby-g2	SC2-probe4	csv	4	SC2-
 results-probe	probe	SC2-PROBE4_20260808-154304-545_baby-g4	SC2-probe4	csv	3	SC2-PROBE4	baby	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	6288a229239f0cfd
 results-probe	probe	SC2-PROBE4_20260808-154306-486_DNA1-g2	SC2-probe4	csv	4	SC2-PROBE4	DNA1	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	a2857f2a4360d40f
 results-probe	probe	SC2-PROBE4_20260808-154307-243_Yoochoose-g2	SC2-probe4	csv	3	SC2-PROBE4	Yoochoose	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	f650cad158f5ad27
-results-probe	probe	SC2_20260807-160902	SC2-nettree-2026-08-07	csv	1	SC2	baby	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	82454816b73a1eb5
-results-probe	probe	SC2_20260807-160957	SC2-nettree-2026-08-07	csv	1	SC2	baby	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	28ea6cdcc777f16f
-results-probe	probe	SC2_20260807-160958	SC2-nettree-2026-08-07	csv	1	SC2	baby	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	39596be76e5e747e
-results-probe	probe	SC2_20260807-160959	SC2-nettree-2026-08-07	csv	1	SC2	baby	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	05449ce28a62e783
-results-probe	probe	SC2_20260807-161001	SC2-nettree-2026-08-07	csv	1	SC2	VIRUS1	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	2ed325773d3af88e
-results-probe	probe	SC2_20260807-161002	SC2-nettree-2026-08-07	csv	1	SC2	VIRUS1	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	90b39a19245f7a98
-results-probe	probe	SC2_20260807-161004	SC2-nettree-2026-08-07	none	0			no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	a084aabd7f76b324
-results-probe	probe	SC2_20260807-161008	SC2-nettree-2026-08-07	none	0			no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	67da21b7c21e41bd
-results-probe	probe	SC2_20260807-161032	SC2-nettree-2026-08-07	none	0			no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	2b7cabf444b7eee5
-results-probe	probe	SC2_20260807-161108	SC2-nettree-2026-08-07	csv	1	SC2	baby	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	30c58cc60a4b5018
-results-probe	probe	SC2_20260807-161109	SC2-nettree-2026-08-07	csv	1	SC2	VIRUS1	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	f7819e06586831c7
-results-probe	probe	SC2_20260807-161110	SC2-nettree-2026-08-07	csv	1	SC2	VIRUS1	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	2d1946fa04583886
-results-probe	probe	SC2_20260807-161111	SC2-nettree-2026-08-07	csv	1	SC2	VIRUS1	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	382b0bb6dbe63dc7
-results-probe	probe	SC2_20260807-161113	SC2-nettree-2026-08-07	csv	1	SC2	DNA1	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	90c91e82651fee8c
-results-probe	probe	SC2_20260807-161114	SC2-nettree-2026-08-07	csv	1	SC2	DNA1	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	1d67f27e41993a78
-results-probe	probe	SC2_20260807-161209	SC2-nettree-2026-08-07	csv	1	SC2	baby	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	cbcbf56f3c27e527
-results-probe	probe	SC2_20260807-161210	SC2-nettree-2026-08-07	csv	1	SC2	DNA1	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	45b5b1727686f0f4
+results-probe	probe	SC2_20260807-160902	SC2-nettree-2026-08-07	csv	1	SC2	baby	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	92fc9251ef0a8546
+results-probe	probe	SC2_20260807-160957	SC2-nettree-2026-08-07	csv	1	SC2	baby	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	363eede3830d469e
+results-probe	probe	SC2_20260807-160958	SC2-nettree-2026-08-07	csv	1	SC2	baby	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	f262a9a6d1e4aacb
+results-probe	probe	SC2_20260807-160959	SC2-nettree-2026-08-07	csv	1	SC2	baby	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	9dcc64700956e552
+results-probe	probe	SC2_20260807-161001	SC2-nettree-2026-08-07	csv	1	SC2	VIRUS1	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	6f37591a428c594c
+results-probe	probe	SC2_20260807-161002	SC2-nettree-2026-08-07	csv	1	SC2	VIRUS1	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	5d96d62faabd7558
+results-probe	probe	SC2_20260807-161004	SC2-nettree-2026-08-07	none	0			no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	37fc9fdc6e08c966
+results-probe	probe	SC2_20260807-161008	SC2-nettree-2026-08-07	none	0			no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	175439d6d3d3d569
+results-probe	probe	SC2_20260807-161032	SC2-nettree-2026-08-07	none	0			no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	da4ee181b5c5d624
+results-probe	probe	SC2_20260807-161108	SC2-nettree-2026-08-07	csv	1	SC2	baby	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	825a070287197d3d
+results-probe	probe	SC2_20260807-161109	SC2-nettree-2026-08-07	csv	1	SC2	VIRUS1	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	1aee66ce8b269e53
+results-probe	probe	SC2_20260807-161110	SC2-nettree-2026-08-07	csv	1	SC2	VIRUS1	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	6be3a4267408aeef
+results-probe	probe	SC2_20260807-161111	SC2-nettree-2026-08-07	csv	1	SC2	VIRUS1	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	0bafe93e857c5582
+results-probe	probe	SC2_20260807-161113	SC2-nettree-2026-08-07	csv	1	SC2	DNA1	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	eb56dd285f7d11e4
+results-probe	probe	SC2_20260807-161114	SC2-nettree-2026-08-07	csv	1	SC2	DNA1	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	b2ddbca2fc5b0819
+results-probe	probe	SC2_20260807-161209	SC2-nettree-2026-08-07	csv	1	SC2	baby	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	7389a211cab90a94
+results-probe	probe	SC2_20260807-161210	SC2-nettree-2026-08-07	csv	1	SC2	DNA1	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	d733248b85fb779d
 results-probe	probe	SC2_20260807-163718	SC2-protocol-check	csv	1	SC2	baby	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	a650389685adb7a2
 results-probe	probe	SC2_20260807-163719	SC2-protocol-check	csv	1	SC2	DNA1	no	unknown	clean			Mac OS X	26.0.1	6442450944		yes	f56fd1344728c63b
 results-probe	probe	SC35_20260810-173749-013	SC35-threshold-miss	csv	8	SC35	DNA2	no	unknown	clean			Mac OS X	26.0.1	8589934592		yes	46f9466973d8140c
@@ -925,52 +925,52 @@ results-probe	probe	SC3_20260808-211951-547_cvb1p5	between	csv	1	SC3	cvb1p5	yes	
 results-probe	probe	SC3_20260808-211954-063_cvb2p5	between	csv	1	SC3	cvb2p5	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	4aa51733ea31c5a2
 results-probe	probe	SC3_20260808-211956-757_cvb4	between	csv	1	SC3	cvb4	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	97812ffb7a8b0736
 results-probe	probe	SC3_20260808-211959-135_cvb6	between	csv	1	SC3	cvb6	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	a86bfc65d7205197
-results-probe	probe	SC3_20260809-120724-450_a8_cvb0p0	runs	csv	2	SC3	a8_cvb0p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	90ae27248b3b9ad4
-results-probe	probe	SC3_20260809-120754-414_a8_cvb0p5	runs	csv	2	SC3	a8_cvb0p5	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	2c38bd80d48c1621
-results-probe	probe	SC3_20260809-120836-987_a8_cvb1p0	runs	csv	2	SC3	a8_cvb1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	62c52504c0533f32
-results-probe	probe	SC3_20260809-120922-109_a8_cvb2p0	runs	csv	2	SC3	a8_cvb2p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	3dc454cb405233ae
-results-probe	probe	SC3_20260809-120951-970_a8_cvb4p0	runs	csv	2	SC3	a8_cvb4p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	52431318432c1cff
-results-probe	probe	SC3_20260809-121022-033_a8_cvb6p0	runs	csv	2	SC3	a8_cvb6p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	8c4f5d014f91b728
-results-probe	probe	SC3_20260809-121105-344_a256_cvb0p0	runs	csv	2	SC3	a256_cvb0p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	234fb37b4f380f88
-results-probe	probe	SC3_20260809-121405-745_a256_cvb0p5	runs	csv	2	SC3	a256_cvb0p5	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	2a2b91f34af3a13c
-results-probe	probe	SC3_20260809-121650-519_a256_cvb1p0	runs	csv	2	SC3	a256_cvb1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	a64cfa0d875e89fc
-results-probe	probe	SC3_20260809-121915-232_a256_cvb2p0	runs	csv	2	SC3	a256_cvb2p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	d8a28cb10adaff48
-results-probe	probe	SC3_20260809-122136-251_a256_cvb4p0	runs	csv	2	SC3	a256_cvb4p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	cbf252eea9df055c
-results-probe	probe	SC3_20260809-122350-510_a256_cvb6p0	runs	csv	2	SC3	a256_cvb6p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	4dfc316c659b366f
-results-probe	probe	SC3_20260809-122609-028_a4096_cvb0p0	runs	csv	2	SC3	a4096_cvb0p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	950aa7b610179556
-results-probe	probe	SC3_20260809-123014-274_a4096_cvb0p5	runs	csv	2	SC3	a4096_cvb0p5	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	c00b11a757ad84ba
-results-probe	probe	SC3_20260809-123545-281_a4096_cvb1p0	runs	csv	2	SC3	a4096_cvb1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	e2b540e231e9ac3c
-results-probe	probe	SC3_20260809-124007-584_a4096_cvb2p0	runs	csv	2	SC3	a4096_cvb2p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	72a59857db6adf03
-results-probe	probe	SC3_20260809-124337-436_a4096_cvb4p0	runs	csv	2	SC3	a4096_cvb4p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	dcfeff76acf7fc4d
-results-probe	probe	SC3_20260809-124701-901_a4096_cvb6p0	runs	csv	2	SC3	a4096_cvb6p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	1bd7f8cb496f47c5
-results-probe	probe	SC3_20260809-125027-716_a16384_cvb0p0	runs	csv	2	SC3	a16384_cvb0p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	c4b900815338c44e
-results-probe	probe	SC3_20260809-125203-708_a16384_cvb0p5	runs	csv	2	SC3	a16384_cvb0p5	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	4373f4f683a444e9
-results-probe	probe	SC3_20260809-125339-141_a16384_cvb1p0	runs	csv	2	SC3	a16384_cvb1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	0ab8717828ab12b8
-results-probe	probe	SC3_20260809-125512-932_a16384_cvb2p0	runs	csv	2	SC3	a16384_cvb2p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	d66538b635d58def
-results-probe	probe	SC3_20260809-125646-164_a16384_cvb4p0	runs	csv	2	SC3	a16384_cvb4p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	d3900627a56ba19f
-results-probe	probe	SC3_20260809-125823-991_a16384_cvb6p0	runs	csv	2	SC3	a16384_cvb6p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	7f9d0afcda9931ec
-results-probe	probe	SC3_20260809-125956-729_a41431_cvb0p0	runs	csv	2	SC3	a41431_cvb0p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	bc9e58e974920e21
-results-probe	probe	SC3_20260809-130057-475_a41431_cvb0p5	runs	csv	2	SC3	a41431_cvb0p5	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	48c2155af2120849
-results-probe	probe	SC3_20260809-130157-302_a41431_cvb1p0	runs	csv	2	SC3	a41431_cvb1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	542cb6802c4352d5
-results-probe	probe	SC3_20260809-130257-367_a41431_cvb2p0	runs	csv	2	SC3	a41431_cvb2p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	87c1fdf10955356f
-results-probe	probe	SC3_20260809-130356-432_a41431_cvb4p0	runs	csv	2	SC3	a41431_cvb4p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	eb28788ad100d548
-results-probe	probe	SC3_20260809-130438-679_a41431_cvb6p0	runs	csv	2	SC3	a41431_cvb6p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	d9d1e0284fa5ff71
-results-probe	probe	SC3_20260809-131607-132_a16384_cvb0p0_z1p0	runs_zipf	csv	2	SC3	a16384_cvb0p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	783b1d6dd43fe66d
-results-probe	probe	SC3_20260809-132506-924_a16384_cvb0p5_z1p0	runs_zipf	csv	2	SC3	a16384_cvb0p5_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	f33d884a942d1d26
-results-probe	probe	SC3_20260809-134049-683_a16384_cvb1p0_z1p0	runs_zipf	csv	2	SC3	a16384_cvb1p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	99233a1697492a34
-results-probe	probe	SC3_20260809-135142-709_a16384_cvb2p0_z1p0	runs_zipf	csv	2	SC3	a16384_cvb2p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	dd10b7efb135be55
-results-probe	probe	SC3_20260809-140232-346_a16384_cvb4p0_z1p0	runs_zipf	csv	2	SC3	a16384_cvb4p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	5cdd8fe8ba493c3b
-results-probe	probe	SC3_20260809-141256-678_a16384_cvb6p0_z1p0	runs_zipf	csv	2	SC3	a16384_cvb6p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	ee7b0dcec174e5c3
-results-probe	probe	SC3_20260809-142316-224_a41431_cvb0p0_z1p0	runs_zipf	csv	2	SC3	a41431_cvb0p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	2932fe2212f6051e
-results-probe	probe	SC3_20260809-143224-333_a41431_cvb0p5_z1p0	runs_zipf	csv	2	SC3	a41431_cvb0p5_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	fda39dbeb25bd430
-results-probe	probe	SC3_20260809-144130-374_a41431_cvb1p0_z1p0	runs_zipf	csv	2	SC3	a41431_cvb1p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	2eef679dcba6960c
-results-probe	probe	SC3_20260809-145111-893_a41431_cvb2p0_z1p0	runs_zipf	csv	2	SC3	a41431_cvb2p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	66a3f2647729e986
-results-probe	probe	SC3_20260809-150508-302_a41431_cvb4p0_z1p0	runs_zipf	csv	2	SC3	a41431_cvb4p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	ee5f9fe4839912c9
-results-probe	probe	SC3_20260809-151408-507_a41431_cvb6p0_z1p0	runs_zipf	csv	2	SC3	a41431_cvb6p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	9bd6f646206ab3ff
-results-probe	probe	SC3_20260809-152721-512_a41431_cvb0p0_z1p0	runs_geom	csv	2	SC3	a41431_cvb0p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	ea6d7b7afa11ce84
-results-probe	probe	SC3_20260809-153233-329_a41431_cvb0p5_z1p0	runs_geom	csv	2	SC3	a41431_cvb0p5_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	ea49b447ad0ada21
-results-probe	probe	SC3_20260809-153757-081_a41431_cvb1p0_z1p0	runs_geom	csv	2	SC3	a41431_cvb1p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	6bcaea5dbe2caa80
-results-probe	probe	SC3_20260809-154318-397_a41431_cvb2p0_z1p0	runs_geom	csv	2	SC3	a41431_cvb2p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	363c7bbf6e2810bc
+results-probe	probe	SC3_20260809-120724-450_a8_cvb0p0	runs	csv	2	SC3	a8_cvb0p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	51739eaf7006e34e
+results-probe	probe	SC3_20260809-120754-414_a8_cvb0p5	runs	csv	2	SC3	a8_cvb0p5	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	3c95792c090fbdee
+results-probe	probe	SC3_20260809-120836-987_a8_cvb1p0	runs	csv	2	SC3	a8_cvb1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	6f79b72142e2af52
+results-probe	probe	SC3_20260809-120922-109_a8_cvb2p0	runs	csv	2	SC3	a8_cvb2p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	72697ae9831e78a1
+results-probe	probe	SC3_20260809-120951-970_a8_cvb4p0	runs	csv	2	SC3	a8_cvb4p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	05a245debad91463
+results-probe	probe	SC3_20260809-121022-033_a8_cvb6p0	runs	csv	2	SC3	a8_cvb6p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	c6b9fcbae1a7536f
+results-probe	probe	SC3_20260809-121105-344_a256_cvb0p0	runs	csv	2	SC3	a256_cvb0p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	3b6391af29d206d4
+results-probe	probe	SC3_20260809-121405-745_a256_cvb0p5	runs	csv	2	SC3	a256_cvb0p5	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	7bf782cff6773ebe
+results-probe	probe	SC3_20260809-121650-519_a256_cvb1p0	runs	csv	2	SC3	a256_cvb1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	eacfeed115e457cb
+results-probe	probe	SC3_20260809-121915-232_a256_cvb2p0	runs	csv	2	SC3	a256_cvb2p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	1fc88c818f817334
+results-probe	probe	SC3_20260809-122136-251_a256_cvb4p0	runs	csv	2	SC3	a256_cvb4p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	6512f01b24d6c251
+results-probe	probe	SC3_20260809-122350-510_a256_cvb6p0	runs	csv	2	SC3	a256_cvb6p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	849b555fb7eefe2d
+results-probe	probe	SC3_20260809-122609-028_a4096_cvb0p0	runs	csv	2	SC3	a4096_cvb0p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	a505e251d54b0045
+results-probe	probe	SC3_20260809-123014-274_a4096_cvb0p5	runs	csv	2	SC3	a4096_cvb0p5	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	22da7537a32af4be
+results-probe	probe	SC3_20260809-123545-281_a4096_cvb1p0	runs	csv	2	SC3	a4096_cvb1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	e81c9daf3386aa4e
+results-probe	probe	SC3_20260809-124007-584_a4096_cvb2p0	runs	csv	2	SC3	a4096_cvb2p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	0f4d0bf32ae2611d
+results-probe	probe	SC3_20260809-124337-436_a4096_cvb4p0	runs	csv	2	SC3	a4096_cvb4p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	2cad82dbd9cac113
+results-probe	probe	SC3_20260809-124701-901_a4096_cvb6p0	runs	csv	2	SC3	a4096_cvb6p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	01c3bb52aea6455f
+results-probe	probe	SC3_20260809-125027-716_a16384_cvb0p0	runs	csv	2	SC3	a16384_cvb0p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	cb696b8df275684d
+results-probe	probe	SC3_20260809-125203-708_a16384_cvb0p5	runs	csv	2	SC3	a16384_cvb0p5	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	59f654473a000a16
+results-probe	probe	SC3_20260809-125339-141_a16384_cvb1p0	runs	csv	2	SC3	a16384_cvb1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	457ab47c35e175b0
+results-probe	probe	SC3_20260809-125512-932_a16384_cvb2p0	runs	csv	2	SC3	a16384_cvb2p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	0d3d685bc927fe2c
+results-probe	probe	SC3_20260809-125646-164_a16384_cvb4p0	runs	csv	2	SC3	a16384_cvb4p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	5d77386175f9eeba
+results-probe	probe	SC3_20260809-125823-991_a16384_cvb6p0	runs	csv	2	SC3	a16384_cvb6p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	a7657a150213026a
+results-probe	probe	SC3_20260809-125956-729_a41431_cvb0p0	runs	csv	2	SC3	a41431_cvb0p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	21da7d42b8f9a7d4
+results-probe	probe	SC3_20260809-130057-475_a41431_cvb0p5	runs	csv	2	SC3	a41431_cvb0p5	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	5a7a6fbd38b26f44
+results-probe	probe	SC3_20260809-130157-302_a41431_cvb1p0	runs	csv	2	SC3	a41431_cvb1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	0d9c77c69b7fb624
+results-probe	probe	SC3_20260809-130257-367_a41431_cvb2p0	runs	csv	2	SC3	a41431_cvb2p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	551ccfb20ad9e539
+results-probe	probe	SC3_20260809-130356-432_a41431_cvb4p0	runs	csv	2	SC3	a41431_cvb4p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	40f18cfe316935a5
+results-probe	probe	SC3_20260809-130438-679_a41431_cvb6p0	runs	csv	2	SC3	a41431_cvb6p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	e3a35d44c2863357
+results-probe	probe	SC3_20260809-131607-132_a16384_cvb0p0_z1p0	runs_zipf	csv	2	SC3	a16384_cvb0p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	f35a1d407351b929
+results-probe	probe	SC3_20260809-132506-924_a16384_cvb0p5_z1p0	runs_zipf	csv	2	SC3	a16384_cvb0p5_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	0206f47f7d981c66
+results-probe	probe	SC3_20260809-134049-683_a16384_cvb1p0_z1p0	runs_zipf	csv	2	SC3	a16384_cvb1p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	a79b15a6e9e10750
+results-probe	probe	SC3_20260809-135142-709_a16384_cvb2p0_z1p0	runs_zipf	csv	2	SC3	a16384_cvb2p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	18638701483444ba
+results-probe	probe	SC3_20260809-140232-346_a16384_cvb4p0_z1p0	runs_zipf	csv	2	SC3	a16384_cvb4p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	d434093f50b8b21f
+results-probe	probe	SC3_20260809-141256-678_a16384_cvb6p0_z1p0	runs_zipf	csv	2	SC3	a16384_cvb6p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	ecc772b1e9fcde21
+results-probe	probe	SC3_20260809-142316-224_a41431_cvb0p0_z1p0	runs_zipf	csv	2	SC3	a41431_cvb0p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	694af56b9468d549
+results-probe	probe	SC3_20260809-143224-333_a41431_cvb0p5_z1p0	runs_zipf	csv	2	SC3	a41431_cvb0p5_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	31e150f716662422
+results-probe	probe	SC3_20260809-144130-374_a41431_cvb1p0_z1p0	runs_zipf	csv	2	SC3	a41431_cvb1p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	c3f508018ec65863
+results-probe	probe	SC3_20260809-145111-893_a41431_cvb2p0_z1p0	runs_zipf	csv	2	SC3	a41431_cvb2p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	74b530cdc9ff3b31
+results-probe	probe	SC3_20260809-150508-302_a41431_cvb4p0_z1p0	runs_zipf	csv	2	SC3	a41431_cvb4p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	d67accb58738c463
+results-probe	probe	SC3_20260809-151408-507_a41431_cvb6p0_z1p0	runs_zipf	csv	2	SC3	a41431_cvb6p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	8f9dde3e15d90f17
+results-probe	probe	SC3_20260809-152721-512_a41431_cvb0p0_z1p0	runs_geom	csv	2	SC3	a41431_cvb0p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	07a7b09004908f29
+results-probe	probe	SC3_20260809-153233-329_a41431_cvb0p5_z1p0	runs_geom	csv	2	SC3	a41431_cvb0p5_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	b3d81e34615e71f5
+results-probe	probe	SC3_20260809-153757-081_a41431_cvb1p0_z1p0	runs_geom	csv	2	SC3	a41431_cvb1p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	6c36b333e15501f1
+results-probe	probe	SC3_20260809-154318-397_a41431_cvb2p0_z1p0	runs_geom	csv	2	SC3	a41431_cvb2p0_z1p0	yes	unknown	clean			Mac OS X	26.0.1	8589934592		yes	d6cc166d7dc98732
 results-probe	probe	SC3_20260811-203741-432	dev-machine-2026-08	csv	4	SC3	DNA1	yes	unknown	clean	a5206055ac59699d	10d0476e85b410ef	Mac OS X	26.0.1	8589934592		yes	155b94f901ddb479
 results-probe	probe	SC3_20260811-211310-820	dev-machine-2026-08	csv	1	SC3	baby	yes	unknown	clean	9e7b5acef2b30975	f40fef51d7688d42	Mac OS X	26.0.1	8589934592		yes	3d64b94a3f6b3b8b
 results-probe	probe	SC3_20260811-211318-761	dev-machine-2026-08	csv	1	SC3	SDB2	yes	unknown	clean	9e7b5acef2b30975	fd4c35128ade9691	Mac OS X	26.0.1	8589934592		yes	a054ab57443ed430
@@ -1300,7 +1300,7 @@ results-probe	probe	SC3_20260813-132150-563	dev-machine-2026-08	csv	2	SC3	T3_s5	
 results-probe	probe	SC3_20260813-132648-260	dev-machine-2026-08	csv	2	SC3	T10_s5	yes	unknown	clean	253237c4696b9883	de37a034ada089cb	Mac OS X	26.0.1	8589934592		yes	94745e2cf866145d
 results-probe	probe	SC3_20260813-133137-262	dev-machine-2026-08	csv	2	SC3	T30_s5	yes	unknown	clean	253237c4696b9883	891f1c5f620fb98f	Mac OS X	26.0.1	8589934592		yes	6c3e208e1b774ed6
 results-probe	probe	SC3_20260813-133635-264	dev-machine-2026-08	csv	2	SC3	T100_s5	yes	unknown	clean	253237c4696b9883	bb84b4d9ebd4f610	Mac OS X	26.0.1	8589934592		yes	e9c4d6c0e930bb71
-results-probe	probe	SC3_20260814-121841-216	dev-machine-2026-08	csv	2	SC3	OnlineRetailQty	yes	unknown	clean	57859d61630eed6b	d76131b474f66783	Mac OS X	26.0.1	8589934592		yes	60b6c2f3a6b61e6a
+results-probe	probe	SC3_20260814-121841-216	dev-machine-2026-08	csv	2	SC3	OnlineRetailQty	yes	unknown	clean	57859d61630eed6b	d76131b474f66783	Mac OS X	26.0.1	8589934592		yes	85048e755d5fb544
 results-probe	probe	SC40_20260812-174110-204	dev-machine-2026-08	csv	1	SC40	SDB2	yes	unknown	clean	bf2614ca0a687d90	fd4c35128ade9691	Mac OS X	26.0.1	8589934592		yes	2d1c564b4b696c47
 results-probe	probe	SC45_20260814-204932-626	dev-machine-2026-08	csv	6	SC45	DNA1_gnomad	no	unknown	clean			Mac OS X	26.0.1	8589934592		yes	bcfc0c440951c8c2
 results-probe	probe	SC45_20260814-204946-849	dev-machine-2026-08	csv	6	SC45	COV_ivtcov	no	unknown	clean			Mac OS X	26.0.1	8589934592		yes	e8b00f2a2770167f

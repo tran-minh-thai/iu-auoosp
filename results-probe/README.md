@@ -26,3 +26,19 @@ the guard is stated instead:
 What they are good for is what probes are good for: deciding whether something was
 worth implementing, and recording what was tried. Several internal documents cite
 them for exactly that.
+
+## Redacted paths -- 2026-09-25
+
+91 files under `dev-machine-2026-08/` recorded absolute paths into a temporary
+working directory of another project's session (IU-AUNOSP). The prefix was
+replaced by the literal `<scratch>` -- 261 occurrences (270 across the repository, counting 9 in `datasets/`), one prefix, no other byte
+changed. This is the one deliberate edit to these artifacts; it was made to keep
+session paths out of a public repository, and it re-issued the content digest of
+89 runs in `RESULTS_INDEX.tsv` (5 of them declared in `UNTRACEABLE_RUNS.tsv`,
+each annotated with its previous digest).
+
+The directory those paths pointed to **no longer exists**. Runs that read their
+input from it -- `cv-between-sweep/` (its `run_sweep.sh` hard-codes the location)
+and every run whose `sequence_file` or `utility_file` starts with `<scratch>` --
+**cannot be re-run from this repository**. Their outputs are still readable as
+probes; their inputs are not recoverable.

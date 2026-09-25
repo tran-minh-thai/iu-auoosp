@@ -68,7 +68,15 @@ from pathlib import Path
 # experiments, and it was the one extension a Vietnamese file could enter through.
 # An exclusion list written by extension goes stale at exactly the moment someone
 # adds a kind of file nobody thought of, so widen it rather than trust the gap.
-SOURCE_EXTENSIONS = {".java", ".py", ".sh", ".xml", ".md", ".txt"}
+#
+# The Windows and configuration extensions were added after a batch file printed
+# "arm ghi duoc =" and "THIEU" for weeks: it was never scanned, so nothing could
+# refuse it. Their text is checked line by line only; no region reader exists
+# for them, so the paper-number and empty-parenthesis signals do not apply.
+SOURCE_EXTENSIONS = {
+    ".java", ".py", ".sh", ".xml", ".md", ".txt",
+    ".bat", ".cmd", ".ps1", ".yaml", ".yml",
+}
 
 # A directory holding any of these is a directory some run wrote into.
 RUN_MARKERS = ("run_meta.json", "runs.tsv", "environment.md")
@@ -82,8 +90,17 @@ DIACRITICS = re.compile(
     "ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝĂĐĨŨƠƯẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼẾỀỂỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪỬỮỰỲỴỶỸ]"
 )
 
+# The first eight words alone let a whole run script through: "Chay TRON BO thuc
+# nghiem hieu nang tren MAY DOC LAP" contains none of them. The second group is
+# the words that script did use; each was measured against every file in scope
+# and matched nothing else, so it adds no false positive. The match runs over
+# whole lines, identifiers included, so a word that is also a plausible variable
+# name (such as "neu", an array in the MAUE port) must not be added.
 FUNCTION_WORDS = re.compile(
-    r"\b(?:khong|duoc|cua|nen|voi|la|va|thi)\b", re.IGNORECASE
+    r"\b(?:khong|duoc|cua|nen|voi|la|va|thi"
+    r"|phai|chua|nhung|trong|tren|khi|nay|thuc|nghiem|hieu|kich|chep|nguoc"
+    r"|truong|chieu|thoat|khac|truoc|trich|tuyen|muc|chay|thieu|ghi)\b",
+    re.IGNORECASE,
 )
 
 PAPER_NUMBER = re.compile(
@@ -315,14 +332,34 @@ def python_regions(text: str) -> list[tuple[int, str, str]]:
     return regions
 
 
+SHELL_QUOTED = re.compile(r'"(?:[^"\\]|\\.)*"|\'[^\']*\'')
+SHELL_HEREDOC = re.compile(r"<<-?\s*['\"]?(\w+)['\"]?")
+
+
 def shell_regions(text: str) -> list[tuple[int, str, str]]:
-    # Whole-line comments only. A trailing "#" may sit inside a quoted string,
-    # and "f () {" is a function definition rather than an empty-parenthesis
-    # scar, so nothing else in a shell file is treated as prose.
+    # Whole-line comments, quoted strings and here-document bodies. Reading only
+    # comments let "(§4 ...)" through inside an echo: what a script PRINTS is
+    # prose too, and the part a user reads most. "f () {" stays out, because it
+    # is neither quoted nor a comment. Quoted strings are read as "comment", not
+    # "literal": the standalone "(26)" rule is for Java and Python literals, and
+    # shell strings carry exit-code lists and printf formats instead.
     regions = []
+    terminator = None
     for number, raw in enumerate(text.splitlines(), start=1):
+        if terminator is not None:
+            if raw.strip() == terminator:
+                terminator = None
+            else:
+                regions.append((number, "comment", raw))
+            continue
         if raw.lstrip().startswith("#"):
             regions.append((number, "comment", raw.lstrip()[1:]))
+            continue
+        for quoted in SHELL_QUOTED.finditer(raw):
+            regions.append((number, "comment", quoted.group(0)[1:-1]))
+        heredoc = SHELL_HEREDOC.search(raw)
+        if heredoc:
+            terminator = heredoc.group(1)
     return regions
 
 
@@ -557,6 +594,8 @@ def self_test(root: Path) -> int:
         ("t.py", '# khong duoc trich\nx = 1\n'),
         ("t.sh", "# khong duoc trich\necho hi\n"),
         ("t.md", "The bound khong duoc trich.\n"),
+        ("t.bat", "  Write-Host $status 'arm ghi duoc =' $rows.Count\n"),
+        ("t.yaml", "note: THIEU mot lan chay\n"),
     ):
         controls += 1
         if not check_text(name, body):
@@ -564,6 +603,20 @@ def self_test(root: Path) -> int:
             print(f"FAIL  Vietnamese in {name} was not caught")
         else:
             print(f"pass  Vietnamese in {name} caught")
+
+    # The shape that actually got through: no comment line at all, the prose
+    # sits in what the script prints, and it uses none of the first eight words.
+    for name, body, signal in (
+        ("t.sh", 'echo "  3. Moi tuyen bo hieu nang phai qua BON QUY TAC"\n', "words"),
+        ("t.sh", 'echo "=== ENVIRONMENT RECORD (§3) ==="\n', "paper-number"),
+        ("t.sh", "cat <<'EOF'\nsee §4 of the protocol\nEOF\n", "paper-number"),
+    ):
+        controls += 1
+        if not [v for v in check_text(name, body) if v.signal == signal]:
+            failures += 1
+            print(f"FAIL  {signal} in printed shell text was not caught: {body!r}")
+        else:
+            print(f"pass  {signal} in printed shell text caught")
 
     # A shell function definition must not read as an empty-parenthesis scar.
     controls += 1

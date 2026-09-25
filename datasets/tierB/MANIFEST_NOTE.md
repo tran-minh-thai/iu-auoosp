@@ -35,3 +35,25 @@ Re-issued on 2026-08-24 over every `.seq`, `.util` and `.report.json`; the old o
 covered 10 of 16 data files. The old manifest is kept as
 `manifest.sha256.2026-08-08` rather than deleted, so the discrepancy stays
 readable.
+
+# Five report hashes re-issued -- 2026-09-25
+
+Five `.report.json` files recorded their input as an absolute path into a
+temporary working directory of another project's session (IU-AUNOSP). That
+directory has since been deleted. The path prefix was replaced by the literal
+`<scratch>`; nothing else in the files changed, which the diff of that commit
+shows line by line.
+
+| manifest | entries re-issued | after |
+|---|---|---|
+| `tierB/manifest.sha256` | `OnlineRetail.report.json` in the root, `file/`, `item-desc/`, `utility-desc/` | 24 / 24 OK |
+| `uci/manifest.sha256` | `OnlineRetailQty.report.json` | 3 / 3 OK |
+
+**No `.seq` or `.util` file changed**, and their hashes are untouched. The
+previous manifest is not kept as a dated copy this time: the change is a single
+known substitution, and the old hashes remain in git history.
+
+**What this does not fix.** The upstream files these reports name are gone, so
+the reports cannot be regenerated from their recorded source. The `.seq` and
+`.util` files remain verifiable by hash; how they were built from the raw source
+is not reproducible from this repository alone.

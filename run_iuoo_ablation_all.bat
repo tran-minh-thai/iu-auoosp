@@ -89,17 +89,17 @@ echo ============================================================
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "$ErrorActionPreference='Stop';" ^
   "$dirs=Get-ChildItem -Path '%RESULTS_WIN%' -Directory -Filter 'ablation_*' -ErrorAction SilentlyContinue;" ^
-  "if(-not $dirs){ Write-Host 'THIEU  No ablation_* directories found'; exit 21 };" ^
+  "if(-not $dirs){ Write-Host 'MISSING  No ablation_* directories found'; exit 21 };" ^
   "$bad=0;" ^
   "foreach($d in $dirs){" ^
   "  $meta=Join-Path $d.FullName 'run_meta.json';" ^
   "  $csv=Join-Path $d.FullName 'raw_results.csv';" ^
-  "  if(!(Test-Path $meta) -or !(Test-Path $csv)){ Write-Host ('THIEU ' + $d.Name + ' missing run_meta.json/raw_results.csv'); $bad++; continue };" ^
+  "  if(!(Test-Path $meta) -or !(Test-Path $csv)){ Write-Host ('MISSING ' + $d.Name + ' missing run_meta.json/raw_results.csv'); $bad++; continue };" ^
   "  $m=Get-Content $meta -Raw | ConvertFrom-Json;" ^
   "  if($m.environment){ $envm=$m.environment } else { $envm=$m };" ^
   "  $rows=@(Import-Csv $csv);" ^
-  "  $status=if($rows.Count -eq 14){'OK   '}else{'THIEU'};" ^
-  "  Write-Host $status $envm.dataset 'arm ghi duoc =' $rows.Count;" ^
+  "  $status=if($rows.Count -eq 14){'OK     '}else{'MISSING'};" ^
+  "  Write-Host $status $envm.dataset 'arms written =' $rows.Count;" ^
   "  if($rows.Count -ne 14){$bad++}" ^
   "};" ^
   "if($bad -gt 0){exit 22}"
