@@ -1,0 +1,65 @@
+# Commit map for the history rewrite of 2026-09-25.
+#
+# Commits 62 to 112 of main were rewritten to replace an absolute path into a
+# temporary session directory with the literal <scratch> in 96 files, and to
+# carry the matching sha256 values in two dataset manifests. Nothing else in
+# any commit changed: messages, authors, dates and every other file are
+# identical, and the final tree equals that of the last old commit. Commits 1 to
+# 61 were not touched and keep their hashes.
+#
+# Artifacts record the commit that produced them (git_commit in run_meta.json).
+# Those were not rewritten; a git_commit found in the old_commit column below is
+# resolved through new_commit. 86 of the 356 runs whose commit exists in this
+# repository cite a commit listed here.
+old_commit	new_commit	subject
+b0e173ff2c66c5f9f8e9bfa5a5b108c87feeccd9	f111b4da63303f6e9d27f3bd1991ff8a0b10e8ec	Bring the development-machine runs in as probes, and mark artifact trees
+969745053eb620a975456d56db90a939f02ce915	234ac839053768a7f85a2891742bfa83045897a3	Add the two-point quantity generator, with a spec that records the item stream
+92bd3db4ae1ce033c0128fadf50ffd2087e90348	7ef8f2d06616d259c26260b0e127f7973c360c16	Keep the remaining dataset trees byte-exact before they arrive
+0366754af28e257fff7ef1f54982e41486834cdb	56d07762e6bf17fb9e3b1209eaa246a589ca7d40	Bring the genome, baseline and probe datasets into the repository
+282ea041a0a9276c98dac78bcf89746c6ec73de5	9f01bd9edb0b8274e326a6fd41b2353be00ee37c	Keep the last two dataset trees byte-exact before they arrive
+150dc63158de7c2fb5cf476e334756370ce35b27	6a02525c7e0baf91fef9733929caa39831efcb29	Bring in the last two dataset trees, and make the README say what is there
+b5301116785b4be5693afa8bb497cc9bc3df5ad2	5d789a7653762e3a84bc1dbf70e3243a9f92fc9e	Stop publishing six datasets twice
+1380f0bd05b9c95606f48e6c5c05eabadd54311e	ac0ad350f184467e716672356a429b4856d1f361	Run every owed session from one command
+04294b0ccdef4c58452e078c72f66645f99f8bcb	b508ad07a82b73f3216579a0836d008c2157aac8	Results 20260824-145520 from /c/iuoo-bms1
+21ac1d29a26dd5d38522312613b291d2fd82775f	8ec26a55fde4b43a9bbcf4c121259f1c764cfd19	Results 20260824-145528 from /c/iuoo-rna
+0a0db59d6f5bda3dc2739e1000f05a4df87df820	2567f1398c72eb9c5db97af5726661ba08bccae5	Results 20260824-150931 from /c/iuoo-abl14
+7aad49ffb26039441cdfe97ebeac1ba2304a405a	00854b05e1684a0aea9e92f9792c0b349fe43f04	Results 20260824-151017 from /c/iuoo-bms1
+80d0b87fce1c11a336cffcb68fad9ffcf975404a	f62aca9b0c8fc3b1a025699fea961c3d8e372a78	Results 20260824-151040 from /c/iuoo-rna
+858c0058f1d4155849c914e325c4bb201a97afb4	3029969297885a3f8b2bcf5d03d1f2ba1f6dfefc	Stop the suite swallowing a refusal, and refuse an unknown experiment up front
+bbd8d75875026ac9e7338925f3b44924905f9c3d	c6eb5f15457089666ac2de1604152fbb76fad75d	Results 20260825-045450 from /c/iuoo-rna7
+fd4aa48c881ddafc55be38595af4140ee6c16c74	1664819c36a0521b9020650c9e199b33f658205a	Results 20260825-045455 from /c/iuoo-rna07-repeat
+4bbdc1ffced378f2deab364b19bb81f6282f551a	75d6f7adadc65bd989cedd38f20fa6768a269c3a	Measure the conflicting-pair ratio over mined patterns, not every item tuple
+698a4c9ae37d77e5f601ab4d66cb1e90a5ac8598	e5d3df5350ac291e2420a6f1492bc26fc0c38395	Run ablation arms in the order they were asked for
+ac79bf4556627e128851d5cf653d3f43c22a7dde	c3ca612f67feb9ec0aee5215495b01770519b53c	Results 20260825-113844 from /c/iuoo-bms1-one
+2c9539c78314a01e1de8f29c82b67d4ed9573913	95cd67001317d6a408ffcf957ce93c06f0f1a424	Results 20260826-132108 from /c/iuoo-bms1-full
+cb2f3c4dbb53c2bc1cce6f3bf23ad8253868bf89	81acfc8b1120e37c83d0a8f51d92d0cdd25f41d4	Add a tool that compares two ablation runs arm by arm
+1f773e57ea6bbf154964383b1cd9e20c59326bb8	49f77043006cafbd1fe8d202f4985e71eafb7c34	Stop defaulting timing artifacts into a tree with no role
+afcfa09d304f8ad994c852874ef6b16c2ee8d526	7b0afaf97836c5035e48b61c7e9951d79a3c159d	Count run coverage from the artifacts, not from the suite log
+5c7a1fe0baeafb5f0e756b61265bb487759e4d70	b314346f086e8491eecabd9a5a79c38e716910b0	Consolidate the artifact trees behind one index and one consistency check
+7a0de4eaee48564bb205bee1a79371aa340962a8	82e424a998c54b0f2dfbb45501c1a9144f5f8215	Emit the roughness the selection policy adjudicates on, per database
+8ba265094a99a69a7a3e38c62a14bf0042977591	10f4c597afadb6384f181d1537ca530d73648540	Regenerate the artifact index after the dataset-profile runs
+572b30eda72a0a20270d3671584b84b7bda79ca5	c0730ed6eb5d8ff0b0659a825aa7918fbc3a524c	Probe the mined top-50 patterns on all eight databases
+d1a893cae8caa59eb68c429be5132dc98748b26c	1884e775a82061200be7154169dccd40f7d62ea9	Record where the measurement machine's paths point, and what moved
+60e93117a239942c84833594ddb295333b526019	40971a93ebe6aa8856d1e064ae1d3b8a24e2a3f0	Re-run the mined k=50 probe at a uniform pair limit of 10000
+357a57f68cd5b4c0a8a975490c8d1cf9c1c87d95	5b2b9fd449e30505c679d1e2c9a4d11572de1e75	Fix the runbook path: the measurement machine's checkout is iu-aunosp
+7f015cee8a090cbe19124aba2a4a6901d9073815	99f069d411136ce9e511c7ed879352ef62f08c2e	Report both tiers from one loop, and stop hiding an empty denominator
+20ce09e13d7a40c26fcd57b7ed8c6fa1d21386ee	426fea739485c2506092b01aa41c11ccd2f778b9	Add the one-command run for the genome ablation, with its own acceptance check
+1bdd4e412c7a76e72d8e47682945d54db1c10d89	961d2262204284eb9b9092462a34d45fb4fbf1e7	Make the dirty-tree refusal say which files and what kind of difference
+242b9c677f8996d673638553072667772c7eb352	68eea7b640e4569832f80d4cb157ab20dbdd3877	Record whether the language gate ran, in every artifact
+1eeb8665047014d367e295be49056d51a568cb6f	781aa63a8cd6292ab1dcb57442560c654ade082c	Print why the build step failed, on the screen
+14112c8f7112a5f26a54fcb3a15309bdb48d333c	91971ccda27301695f573e6d2c8e9824ff827901	Fix the gate on Windows: it was refusing its own repository there
+6994b7a9a6b1ce0fd98c27a45ac5049511741ea2	d1883a00d004adbedc62dd0674083043564f393a	When no run appears, print the suite log that says why
+8b6e9fcaa33a7240df37388a91054322a8ccac1a	29d547ed6629dfad8ed127ba5f75fc03d525b373	Hand the check a path Windows Python can resolve
+0b3054547122f786abe42be6c8f9273675716f23	ad235cbf5b287e66ea67c7686de4bc49c928f3b1	Print the log tail at every stop, not at three of four
+f18a967b85f2ae8b421ac596488479ec20796da5	5024552229b4368862fe5525101368663a2ffd87	Let the artifact tree decide, not the exit code of the run step
+49b0ec12d46aee818cf910dff934646ae8a4c500	04fde1fde04b6eb3443cfbd81b8801a51465573d	Choose the python the machine actually has, in this script too
+b05f46332e0751f86632cfd47d6df393f3162883	1d4fee7cb1200fdafe642340669a075045f1e969	Results 20260829-082929 from /c/iuoo-rna-abl
+0fad3456f86b83385eb4b5ec625b5006e6cb4698	f34e69b21e10bbfa32938ec32cdfcc1ac2e4c5f6	Probe RPL7A under the two-tier protocol
+fecae2aa41f8a02efaf6741cd8c02c4eecdefc20	6d92dedfccccb16d88f685c8a5035d8e2381e838	Close the coverage gap in the non-overlap baseline scenario
+caed6ae98f415c087cc08f6b8876a8537a985dba	8ac250127eb699dde83373d26d0ee65c7c7e45d4	Declare the bound-tightness scenario machine-invariant, because it is
+a7a48926932e59e4c14dec6a94867fe03ace3611	f93e729721cab2998466e18e4c96ea7520b5c473	Back-fill bound tightness for the two mRNA-seq databases
+1784082834221d8261176f099bcf808ddd22979f	edc8000dfd08ea1f4fd0e83e74a376cb62614f82	Add the one-command gate run for RPL7A
+2fe419df3eddc475837ae434fbc5d9b682c16ed7	122609cf2b0421f3b2511781ef37ace0486383ee	Results 20260902-151926 from /c/iuoo-rpl7a-gate
+cf21a9878310101788a68d4c124c05a3f01c7029	1618ea55dfdc68ad02f915a3918a036b2a358d65	Regenerate the artifact index after the RPL7A gate results arrived
+5b2f85ae476c42c124bb775f020e1fb0a8f4375c	0981f89a3c3ecda94d830960f249193c61fa20a8	Record the host, retire the gate bypass, and file three scenarios by role
+3dd0df36286e464e965f6e311946470df32596d4	4b949163780d95928ffc9d2caf8e032afe575e99	Redact session paths from artifacts and close two gaps in the English gate
