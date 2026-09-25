@@ -19,6 +19,8 @@ import iuauoosp.occurrence.PatternJoin;
 import iuauoosp.select.AdaptiveExactSelector;
 import iuauoosp.select.ExhaustiveSelector;
 import iuauoosp.select.GreedyEarliestFinish;
+import iuauoosp.select.QueueTraversalSelector;
+import iuauoosp.select.SequenceScanningSelector;
 import iuauoosp.select.MaxWeightMatchingM2;
 import iuauoosp.select.OccurrenceSelector;
 import iuauoosp.select.SelectionResult;
@@ -246,7 +248,15 @@ public final class IuooMiner {
             // and is not an upper bound on the carrier optimum.
             // Only valid when occurrences and carrier coincide, which is also
             // when the two are the same object and the arrays therefore align.
-            if (perSequenceUtility != null && config.constraints.spanMin() <= pattern.length()) {
+            //
+            // And only when the selector is exact. The replacement is sound because
+            // the optimum over the carrier bounds every extension through the
+            // cut-the-last-position argument; a heuristic selector returns less than
+            // that optimum, so its value put here can fall below the value of an
+            // extension, and the prefix bound then skips a candidate that belongs in
+            // the answer. A baseline selector keeps the derived bound instead.
+            if (perSequenceUtility != null && selector.isExact()
+                    && config.constraints.spanMin() <= pattern.length()) {
                 prefixWeight = perSequenceUtility;
             }
         }
@@ -424,6 +434,33 @@ public final class IuooMiner {
         return builder.build();
     }
 
+    /**
+     * Ascending positions of one sequence holding an item of the pattern: what a
+     * scanning selector visits. Positions holding no pattern item change nothing
+     * in a traversal, so leaving them out gives the same answer at the cost of the
+     * positions that matter only. Read from the position dictionary when this
+     * configuration uses it, and by scanning otherwise, as everywhere else.
+     */
+    private int[] scanPositions(Pattern pattern, int sequenceId) {
+        int[] distinct = java.util.Arrays.stream(pattern.itemsView()).distinct().toArray();
+        int[][] lists = new int[distinct.length][];
+        int total = 0;
+        for (int d = 0; d < distinct.length; d++) {
+            lists[d] = config.usePositionDictionary
+                    ? dictionary.positions(distinct[d], sequenceId)
+                    : PositionDictionary.rescan(db.sequences().get(sequenceId), distinct[d]);
+            total += lists[d].length;
+        }
+        int[] merged = new int[total];
+        int n = 0;
+        for (int[] list : lists) {
+            System.arraycopy(list, 0, merged, n, list.length);
+            n += list.length;
+        }
+        java.util.Arrays.sort(merged);
+        return merged;
+    }
+
     /** Exact average utility of one pattern, built from its own prefix chain. */
     public Evaluation evaluate(Pattern pattern) {
         Carrier carrier = carrierFor(new Pattern(pattern.itemAt(0)), null, pattern.itemAt(0));
@@ -446,7 +483,11 @@ public final class IuooMiner {
             for (int i = 0; i < perSequence.size(); i++) {
                 List<Occurrence> occurrences = perSequence.occurrences(i);
                 counters.addSelectorCall();
-                SelectionResult result = active.select(occurrences, config.countCrossingPairs);
+                SelectionResult result = active instanceof SequenceScanningSelector scanning
+                        ? scanning.select(db.sequences().get(perSequence.sequenceId(i)), pattern,
+                                scanPositions(pattern, perSequence.sequenceId(i)),
+                                occurrences, config.countCrossingPairs)
+                        : active.select(occurrences, config.countCrossingPairs);
                 counters.observeCrossingPairs(result.crossingCompatiblePairs());
                 totalUtility += result.totalUtility();
                 totalSelected += result.selectedCount();
@@ -538,6 +579,7 @@ public final class IuooMiner {
             }
             case ENDPOINT_DP -> new WmnosDP();
             case GREEDY_EARLIEST_FINISH -> new GreedyEarliestFinish();
+            case QUEUE_TRAVERSAL -> new QueueTraversalSelector(config.constraints);
             case EXHAUSTIVE_ORACLE -> new ExhaustiveSelector();
             case NONOVERLAPPING -> {
                 // The upper bounds of this project are proved safe for the one-off

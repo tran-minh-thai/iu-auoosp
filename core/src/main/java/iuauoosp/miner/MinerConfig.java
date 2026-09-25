@@ -38,6 +38,13 @@ public final class MinerConfig {
         /** Never exact once occurrence utilities differ; the rule of the counting-based line. */
         GREEDY_EARLIEST_FINISH,
         /**
+         * The left-to-right queue traversal of HAOP-Miner's support routine,
+         * extended with gap and span admission; see {@code QueueTraversalSelector}.
+         * One-off like the exact selector, never above it, and blind to utility, so
+         * it is a baseline selection rule and belongs to a method comparison.
+         */
+        QUEUE_TRAVERSAL,
+        /**
          * Optimum under the NON-OVERLAPPING relation of the NOSEP line, where a
          * position may be reused at a different pattern index. This is a
          * different problem, not a different algorithm for the same one, so it

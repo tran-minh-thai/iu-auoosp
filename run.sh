@@ -81,6 +81,7 @@ regime-probe           RunProbes                which regime makes the gap large
 adaptive-selector      RunAdaptiveSelector      adaptive selector, three exact routes
 external-baseline      RunExternalBaseline      comparison against MAUE-Miner
 dataset-profile        RunDatasetTable          size, alphabet, quantity spread, roughness
+traversal-baseline     RunTraversalBaseline     queue-traversal baseline: time and memory vs k, span, size
 "
 
 class_for () {

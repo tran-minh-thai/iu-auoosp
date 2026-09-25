@@ -143,6 +143,40 @@ of work whose output would be unusable.
 The steps below are what it does, written out. Follow them by hand only when a
 session has to be repeated on its own.
 
+## Next run: the queue-traversal baseline, time and memory (SC48)
+
+One command, same shape as the two above: it pulls, builds, refuses a dirty tree,
+measures, checks, and publishes and pushes only if the check passes.
+
+```
+cd /c/iu-aunosp && git pull && bash run_traversal_baseline.sh
+```
+
+What it measures: on the eleven databases of the ablation tables, the exact
+selector and the queue traversal of HAOP-Miner's support routine (extended with
+gap and span admission), both inside this miner, at eleven points — k of
+10/20/50/100, span upper bound of 4/6/8/10, and the first 20/40/60/80/100% of the
+sequences — with three warm-ups, five repetitions and one peak-memory call per arm
+and point. Smallest databases run first, so a problem with the artifacts shows in
+the first minutes.
+
+How long: between about 2 and 7 hours. That is EXTRAPOLATED, not measured. The
+lower figure is a counters-only run of the same design on the development machine
+times the nine calls per cell; the upper one is this machine's own reference times
+from the ablation runs times the 198 calls per database. FIFA and Retail-Q take
+most of it. Neither figure knows how fast the traversal arm is on this machine.
+
+It is independent of the two runs above and may go before or after them, but the
+rule below still holds: one session at a time.
+
+The check refuses to publish unless every database has exactly one run of 22 rows
+with time columns, and every memory interval it recorded is a true interval. A
+cell that ran over its budget or out of memory is written with that status and
+does not block publication.
+
+Report back: the check table, the log path it prints, the total duration, and the
+idle-check lines for `/c/iuoo-traversal`.
+
 ## The rule that matters most: one session at a time
 
 Two commands once overlapped for their whole duration. The second run's

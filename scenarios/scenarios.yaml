@@ -145,6 +145,17 @@
     runner: iuauoosp.cli.RunRankShift
   SC42:
     runner: iuauoosp.cli.RunBoundCriterion
+  SC48:
+    runner: iuauoosp.cli.RunTraversalBaseline
+    question: >
+      What do the exact selector and the queue traversal of HAOP-Miner's support
+      routine (extended with gap and span admission) cost in time and peak heap on
+      the same miner, along k, the span upper bound and database size?
+    varies: [selector, k, span_max, size_fraction]
+    arms: [exact-window-dp, queue-traversal]
+    in_paper: >
+      Intended for the method-comparison part of the experiments. Times and memory
+      count only from the measurement tree; a run anywhere else writes counters only.
   SC47:
     runner: tools/audit_complexity_claims.py
   SC46:
