@@ -8,6 +8,87 @@ saying which version a run used.
 The runbook lives in the repository for the same reason the code does. Sessions
 already completed are not repeated here; the run log records them.
 
+## First: resynchronise after the history rewrite (2026-09-25)
+
+On 2026-09-25 commits 62 to 112 of `main` were rewritten to remove an absolute
+path from 96 artifact files, and the GitHub repository was deleted and created
+again. Nothing else in those commits changed; `COMMIT_MAP.tsv` pairs each old
+hash with its new one. A checkout made before that date still holds the old
+commits, and every command below this section starts with `git pull`, so
+**do this once before anything else**.
+
+**Symptoms.** `git pull` stops with *"Need to specify how to reconcile divergent
+branches"*, or with merge conflicts in `results-probe/` and `datasets/`. If it
+says *"Repository not found"*, the account this machine uses to reach GitHub has
+lost access with the old repository: accept the new collaborator invitation on
+GitHub first.
+
+**Never resolve that conflict by hand and never `git push --force`.** Either one
+puts the removed commits back on GitHub. `push_results.sh` refuses to publish
+such a history (exit code 7), but a push typed by hand goes around it.
+
+The commands are for Git Bash, in the checkout. First make sure nothing
+uncommitted is lost -- the reset below discards uncommitted changes to tracked
+files (ignored data files such as `datasets/*.seq` are not touched), and the
+cleanup at the end empties the stash list, so `git stash list` must print
+nothing before you go on:
+
+```bash
+cd /c/iu-aunosp
+git status
+git stash list
+git merge --abort 2>/dev/null || true
+git rebase --abort 2>/dev/null || true
+git fetch --prune origin
+```
+
+List the commits that exist only on this machine -- in neither the new history
+nor the list of rewritten ones. They are typically results committed by
+`push_results.sh` whose push failed:
+
+```bash
+git show origin/main:COMMIT_MAP.tsv | awk -F'\t' 'length($1) == 40 { print $1 }' > /tmp/rewritten.txt
+git rev-list origin/main > /tmp/new.txt
+git rev-list --reverse HEAD | grep -vxFf /tmp/rewritten.txt | grep -vxFf /tmp/new.txt > /tmp/local-only.txt || true
+cat /tmp/local-only.txt
+```
+
+Move to the new history, then put those commits back on top of it, oldest
+first. If the list is empty, the second command does nothing:
+
+```bash
+git reset --hard origin/main
+if [ -s /tmp/local-only.txt ]; then git cherry-pick $(cat /tmp/local-only.txt); fi
+```
+
+Delete the old commits from this machine, and check. The last line must print
+`0`; it reads every branch and tag, because an old local branch would keep the
+old commits alive even after `main` has moved:
+
+```bash
+git reflog expire --expire=now --all
+git gc --prune=now --quiet
+git rev-list --all | grep -cxFf /tmp/rewritten.txt || true
+```
+
+If it prints more than `0`, a branch or tag other than `main` still reaches the
+old commits and keeps them alive. This lists every such name:
+
+```bash
+git for-each-ref --format='%(refname)' | while read -r ref; do
+  if git rev-list "$ref" | grep -qxFf /tmp/rewritten.txt; then echo "$ref"; fi
+done
+```
+
+For each one: if it holds work of its own, cherry-pick that work onto `main` as
+above; then delete it (`git branch -D <name>`, or `git tag -d <name>`) and run
+the previous block again.
+
+If `git pull` had already succeeded because this machine pulls with rebase
+(`pull.rebase=true`), git dropped the old commits itself: run only the last
+block. Commit hashes this runbook quotes from before 2026-09-25, such as the one
+in the section below, resolve through `COMMIT_MAP.tsv`.
+
 ## One command runs all of it
 
 ```bash

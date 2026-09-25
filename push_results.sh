@@ -12,10 +12,11 @@
 # Each publish is its own commit, so which code produced which numbers stays
 # readable in the history.
 #
-# It refuses in six cases, each with its own exit code: no such directory (1),
+# It refuses in seven cases, each with its own exit code: no such directory (1),
 # the directory holds no run (2), the metadata check fails (3), files are staged
-# outside the results (4), the source check fails (5), or a required check
-# cannot run because there is no python3 (6). "Not publishable" and "not
+# outside the results (4), the source check fails (5), a required check cannot
+# run because there is no python3 (6), or HEAD still contains commits the
+# 2026-09-25 history rewrite removed (7). "Not publishable" and "not
 # checked" are separate codes because they call for different actions.
 #
 # Written for bash 3.2 so that it works on a stock macOS shell.
@@ -34,6 +35,12 @@ count=$(find "${RESULTS}" -name run_meta.json | wc -l | tr -d ' ')
   exit 2; }
 
 cd "${ROOT}"
+
+# First, because every later step builds on HEAD and the push at the end sends
+# all of it. A checkout made before the history rewrite, merged by hand with the
+# new main, would push the removed commits back as a fast-forward.
+. "${ROOT}/tools/history_gate.sh"
+refuse_if_history_was_rewritten "${ROOT}" 7
 
 # The source is checked here because this script is the only thing in the
 # repository that publishes to GitHub, and `git push origin HEAD` at the end
