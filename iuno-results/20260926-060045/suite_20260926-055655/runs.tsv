@@ -1,0 +1,7 @@
+experiment	database	exit_code	time
+traversal-baseline	DNA1_gnomad	0	05:57:46
+traversal-baseline	RPL7A_geuv	0	05:58:11
+traversal-baseline	COV_rna07w	0	05:58:36
+traversal-baseline	COV_rna24w	0	05:59:16
+traversal-baseline	COV_ivtcov	0	06:00:35
+external-baseline	SDB6	skipped	06:00:35
