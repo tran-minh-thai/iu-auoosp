@@ -1,3 +1,0 @@
-run_id,scenario,dataset,k,pool_factor,pool_size_returned,gap_min,gap_max,span_min,span_max,max_pattern_length,sequence_count,quantity_cv,alphabet_size,jaccard_topk,intersection_size,baseline_score_at_k,baseline_score_after_k,relative_margin_at_k,crowding_at_k_1pct,crowding_at_k_5pct,top_k_spread,machine_invariant
-SC16_20260812-150151-136,SC16,OnlineRetail,20,4,80,0,2,2,8,4,4383,0.5218765209763777,41431,1.0,20,375.0,363.0,0.032,2,7,2.7493333333333334,true
-SC16_20260812-150151-136,SC16,OnlineRetail,50,4,200,0,2,2,8,4,4383,0.5218765209763777,41431,0.9607843137254902,49,270.0,265.0,0.018518518518518517,1,16,3.8185185185185184,true

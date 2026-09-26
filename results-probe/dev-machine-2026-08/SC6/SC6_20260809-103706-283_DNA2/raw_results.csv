@@ -1,3 +1,0 @@
-run_id,scenario,dataset,k,gap_min,gap_max,span_min,span_max,max_pattern_length,support_definition,pool_factor,pool_size_requested,quantity_cv,alphabet_size,sequence_count,candidates_ranked,jaccard_topk,kendall_tau_b_utility_vs_support,intersection_size,same_top1_pattern,median_average_utility,median_support,machine_invariant
-SC6_20260809-103706-283_DNA2,SC6,DNA2,10,0,2,2,8,4,position_disjoint,10,100,0.6783715694236281,4,1,100,0.5384615384615384,0.5423287787049961,7,false,13069.5,383.0,true
-SC6_20260809-103706-283_DNA2,SC6,DNA2,50,0,2,2,8,4,position_disjoint,10,500,0.6783715694236281,4,1,340,0.4492753623188406,0.5347501680057885,31,false,7133.333333333333,268.0,true

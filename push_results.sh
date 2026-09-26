@@ -9,15 +9,18 @@
 # not easier. They go under iuno-results/ here, while results/ stays ignored as
 # the scratch directory the runner writes into.
 #
-# Each publish is its own commit, so which code produced which numbers stays
-# readable in the history.
+# Each publish is its own commit and its own directory,
+# iuno-results/<UTC time>-<short commit>, so which code produced which numbers
+# stays readable both in the history and in the tree. Nothing already published
+# is ever overwritten.
 #
-# It refuses in seven cases, each with its own exit code: no such directory (1),
+# It refuses in eight cases, each with its own exit code: no such directory (1),
 # the directory holds no run (2), the metadata check fails (3), files are staged
 # outside the results (4), the source check fails (5), a required check cannot
-# run because there is no python3 (6), or HEAD still contains commits the
-# 2026-09-25 history rewrite removed (7). "Not publishable" and "not
-# checked" are separate codes because they call for different actions.
+# run because there is no python3 (6), HEAD still contains commits the
+# 2026-09-25 history rewrite removed (7), or a run in the directory is already
+# published under iuno-results/ (8). "Not publishable" and "not checked" are
+# separate codes because they call for different actions.
 #
 # Written for bash 3.2 so that it works on a stock macOS shell.
 set -euo pipefail
@@ -69,6 +72,29 @@ command -v python3 >/dev/null || {
 python3 tools/check_artifact_metadata.py "${RESULTS}" || {
   echo "REFUSED: metadata check failed; fix it before publishing." >&2; exit 3; }
 
+# A run is a directory holding run_meta.json, and its directory name is unique to
+# it. Repeating a finished measurement command does not measure again -- run.sh
+# refuses a run it has already done -- so the results directory still holds the
+# old runs, the wrapper's check passes on them, and without this step they would
+# be copied in a second time under a new name. Checked before anything is copied.
+already=""
+while IFS= read -r meta; do
+  name="$(basename "$(dirname "${meta}")")"
+  for published in iuno-results/*/"${name}"/run_meta.json; do
+    [ -e "${published}" ] && already="${already}  ${name}  ->  $(dirname "${published}")
+"
+  done
+done <<EOF_RUNS
+$(find "${RESULTS}" -name run_meta.json)
+EOF_RUNS
+if [ -n "${already}" ]; then
+  echo "REFUSED: runs in ${RESULTS} are already published, so this would publish" >&2
+  echo "them a second time:" >&2
+  printf '%s' "${already}" >&2
+  echo "Nothing was copied. A new measurement writes new run directories; publish those." >&2
+  exit 8
+fi
+
 COMMIT="$(git rev-parse HEAD)"
 TREE="clean"
 if [ -n "$(git status --porcelain -- ':!iuno-results')" ]; then
@@ -78,7 +104,7 @@ if [ -n "$(git status --porcelain -- ':!iuno-results')" ]; then
 fi
 
 STAMP="$(date -u +%Y%m%d-%H%M%S)"
-DEST="iuno-results/${STAMP}"
+DEST="iuno-results/${STAMP}-${COMMIT:0:7}"
 mkdir -p "${DEST}"
 cp -R "${RESULTS}/." "${DEST}/"
 

@@ -1,3 +1,0 @@
-run_id,scenario,dataset,k,gap_min,gap_max,span_min,span_max,max_pattern_length,quantities_are_real,sequence_count,quantity_cv,alphabet_size,jaccard_topk,kendall_tau_b_over_union,intersection_size,union_size,same_top1_pattern,topk_checksum_with_quantities,topk_checksum_external_only
-SC3_20260807-163656,SC3,DNA1_flat,20,0,2,2,8,3,false,1,0.47019739547838774,4,1.0,0.9473684210526315,20,20,false,b8ffa87:406,58c76f8c:396
-SC3_20260807-163656,SC3,DNA1_flat,50,0,2,2,8,3,false,1,0.47019739547838774,4,0.9607843137254902,0.9435294117647058,49,51,false,5627cc0c:1030,ae456b3b:1020

@@ -110,8 +110,14 @@ PAPER_NUMBER = re.compile(
     # into every artifact it wrote -- passed this gate for weeks because the
     # pattern demanded a space. Hyphen and dot are allowed here; underscore is
     # not, because identifiers such as hash_table_2 are ordinary code.
-    r"|\b(?:theorem|lemma|definition|proposition|corollary|equation|section|table)"
-    r"[\s.\-]+\d",
+    r"|\b(?:theorem|lemma|definition|proposition|corollary|equation|section|table|figure)"
+    r"[\s.\-]+\d"
+    # With no separator at all. theorem17_violations -- a column name written into
+    # every artifact of one runner -- and Figure1_SelectionGapDistribution.pdf in
+    # the scenario registry both passed because a separator was required. Only
+    # words that never carry a digit in ordinary code are listed; table and
+    # section are left out for the reason given above.
+    r"|\b(?:theorem|lemma|proposition|corollary|figure)\d",
     re.IGNORECASE,
 )
 
@@ -374,6 +380,15 @@ REGION_READERS = {
     ".sh": shell_regions,
     ".md": markup_regions,
     ".xml": markup_regions,
+    # Read whole, like markup. These suffixes were in scope for the word and
+    # diacritic signals but had no reader here, so the paper-number check never
+    # ran on them: a TABLE-1.4 key and ten Figure<n>_ names sat in the scenario
+    # registry while the check reported the tree clean.
+    ".yaml": markup_regions,
+    ".yml": markup_regions,
+    ".bat": markup_regions,
+    ".cmd": markup_regions,
+    ".ps1": markup_regions,
 }
 
 
@@ -610,6 +625,11 @@ def self_test(root: Path) -> int:
         ("t.sh", 'echo "  3. Moi tuyen bo hieu nang phai qua BON QUY TAC"\n', "words"),
         ("t.sh", 'echo "=== ENVIRONMENT RECORD (§3) ==="\n', "paper-number"),
         ("t.sh", "cat <<'EOF'\nsee §4 of the protocol\nEOF\n", "paper-number"),
+        # The three shapes that passed the check until 2026-09-26, verbatim.
+        ("scenarios.yaml", "  TABLE-1.4:\n    runner: none\n", "paper-number"),
+        ("scenarios.yaml", "    outputs: [tab_regime_probe, Figure1_SelectionGapDistribution.pdf]\n",
+         "paper-number"),
+        ("Sample.java", 'class S { void f() { m.put("theorem17_violations", n); } }\n', "paper-number"),
     ):
         controls += 1
         if not [v for v in check_text(name, body) if v.signal == signal]:
@@ -617,6 +637,20 @@ def self_test(root: Path) -> int:
             print(f"FAIL  {signal} in printed shell text was not caught: {body!r}")
         else:
             print(f"pass  {signal} in printed shell text caught")
+
+    # Ordinary code that carries a digit next to one of the words must pass.
+    for name, body in (
+        ("t.bat", "if($rows.Count -eq 14){'OK'}\n"),
+        ("Sample.java", 'class S { String t = "hash_table_2"; String u = "table2"; }\n'),
+        ("t.yaml", "  SC48:\n    runner: iuauoosp.cli.RunTraversalBaseline\n"),
+    ):
+        controls += 1
+        numbers = [v for v in check_text(name, body) if v.signal == "paper-number"]
+        if numbers:
+            failures += 1
+            print(f"FAIL  ordinary code reported as a paper number: {numbers[0]}")
+        else:
+            print(f"pass  ordinary code in {name} is not a paper number")
 
     # A shell function definition must not read as an empty-parenthesis scar.
     controls += 1

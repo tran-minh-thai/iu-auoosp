@@ -33,7 +33,9 @@ import java.util.Random;
  *
  * <p>Everything else in the table — sequence counts, lengths, alphabet, repeat
  * frequency, and the two coefficients of variation — already has an instrument
- * in {@code iuanalysis}, and is left there for the same reason.
+ * in {@code tools/}: {@code dataset_regime.py} for the counts, lengths, alphabet and
+ * repeat frequency, {@code emit_quantity_structure.py} for the two coefficients of
+ * variation. It is left there for the same reason.
  *
  * <p>Candidates are sampled rather than enumerated exhaustively: a
  * sixteen-thousand-symbol alphabet has 2.6e8 length-two patterns, and the mean

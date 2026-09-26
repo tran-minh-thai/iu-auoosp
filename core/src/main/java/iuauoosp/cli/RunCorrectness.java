@@ -64,7 +64,7 @@ import java.util.Set;
  * </ol>
  *
  * <p>Instances for the independent ILP reference are written out here and solved
- * by {@code analysis/iuanalysis/oracle_ilp.py}; a second solver in the same
+ * by {@code tools/oracle_ilp.py} through {@code tools/check_ilp.py}; a second solver in the same
  * language sharing the same helpers would not be independent.
  */
 public final class RunCorrectness {

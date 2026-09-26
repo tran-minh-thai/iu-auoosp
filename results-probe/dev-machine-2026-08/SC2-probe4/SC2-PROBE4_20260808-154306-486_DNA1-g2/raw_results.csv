@@ -1,5 +1,0 @@
-run_id,scenario,dataset,gap_min,gap_max,span_min,span_max,k,max_pattern_length,sequence_count,alphabet_size,windows_built,b_min,b_median,b_mean,b_p90,b_max,w_span_max,b_max_over_w,states_2_pow_b_median,states_2_pow_b_max,states_2_pow_w,saving_2w_over_2b_median,total_state_transitions,occurrences_at_windows,machine_invariant
-SC2-PROBE4_20260808-154306-486_DNA1-g2,SC2-PROBE4,DNA1,0,2,2,4,20,4,1,4,40953,2,3,2.9054770102312406,4,4,4,1.0,8.0,16.0,16.0,2.0,843488,52872,true
-SC2-PROBE4_20260808-154306-486_DNA1-g2,SC2-PROBE4,DNA1,0,2,2,8,20,4,1,4,93272,2,5,4.643976756154044,7,8,8,1.0,32.0,256.0,256.0,8.0,12979680,159139,true
-SC2-PROBE4_20260808-154306-486_DNA1-g2,SC2-PROBE4,DNA1,0,2,2,12,20,4,1,4,103438,2,6,5.751416307353197,9,12,12,1.0,64.0,4096.0,4096.0,64.0,59904128,182781,true
-SC2-PROBE4_20260808-154306-486_DNA1-g2,SC2-PROBE4,DNA1,0,2,2,16,20,4,1,4,103438,2,6,6.759247085210464,11,16,16,1.0,64.0,65536.0,65536.0,1024.0,280500720,182781,true

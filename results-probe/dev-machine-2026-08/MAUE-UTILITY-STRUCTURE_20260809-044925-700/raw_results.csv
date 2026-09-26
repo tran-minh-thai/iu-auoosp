@@ -1,9 +1,0 @@
-dataset,sequences,total_positions,sequence_event_type_pairs,pairs_with_more_than_one_value,share_varying_within_sequence,mean_distinct_values_per_pair,max_distinct_values_per_pair,machine_invariant
-SDB2,5,2664,52,49,0.9423,7.5,9,True
-SDB3,9,5146,91,85,0.9341,7.4615,9,True
-SDB4,7,6022,58,53,0.9138,7.8966,9,True
-SDB5,8,6996,71,66,0.9296,7.7042,9,True
-SDB6,6,2407,61,55,0.9016,6.9672,9,True
-SDB7,2,2664,24,22,0.9167,7.3333,9,True
-SDB8,4,6996,40,36,0.9,7.425,9,True
-ALL,41,32895,397,366,0.9219,,9,True

@@ -1,2 +1,0 @@
-run_id,scenario,dataset,k,gap_min,gap_max,span_min,span_max,max_pattern_length,support_definition,pool_factor,pool_size_requested,sequence_count,alphabet_size,quantity_cv,candidates_ranked,jaccard_topk,kendall_tau_b_utility_vs_support,intersection_size,same_top1_pattern,median_average_utility,median_support,machine_invariant
-SC6_20260811-203845-795,SC6,baby,10,0,2,2,8,4,position_disjoint,10,100,359,6,0.504981119042009,100,0.6666666666666666,0.6165353872703987,8,false,36831.75,642.0,true

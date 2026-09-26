@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Run the FULL performance suite on an INDEPENDENT MACHINE.
 #
-# Do NOT run this on a machine with an interactive session open. Every timing produced
-# in such a session is a PROBE, never an experiment, and has to be measured again here.
+# Do NOT run this on a machine that is also being used for development. Every timing
+# produced there is a PROBE, never an experiment, and has to be measured again here.
 #
 # This script:
 #   1. Refuse early (JDK, free space, whether the results directory is a network mount)
@@ -38,7 +38,7 @@ OUT="${RESULTS}/${SUITE}"
 echo "=== PRE-FLIGHT CHECKS ==="
 
 # DECLARE it, do not GUESS it. The first version inspected environment variables to
-# detect an interactive session; injecting a fault showed it NEVER FIRED -- the real
+# detect a development session; injecting a fault showed it NEVER FIRED -- the real
 # names differ from the guessed ones, and that list changes anyway. A guard built on
 # guessed variable names is a guard that stays silent exactly when it is needed. So
 # the operator asserts it, and the assertion is written into the environment record.
@@ -46,12 +46,12 @@ if [[ "${IUOO_INDEPENDENT_MACHINE:-}" != "1" ]]; then
   cat >&2 <<'EOF'
 REFUSED: this has not been declared an INDEPENDENT MACHINE.
 
-Every timing produced in an interactive session is a PROBE, not an experiment, and a
+Every timing produced during development work is a PROBE, not an experiment, and a
 script cannot detect that reliably from the inside. So it has to be declared:
 
     IUOO_INDEPENDENT_MACHINE=1 bash scenarios/run_performance_suite.sh
 
-Set this only when the machine is NOT running an interactive session and nothing else
+Set this only when the machine is NOT being used for development and nothing else
 heavy. The assertion is recorded in environment.md.
 EOF
   exit 10

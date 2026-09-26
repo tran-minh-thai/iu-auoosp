@@ -1,7 +1,0 @@
-run_id,scenario,dataset,k,max_pattern_length,gap_max,is_control,jaccard_topk,kendall_tau_b_over_union,union_size,inflation_median,inflation_p90,patterns_with_repeated_item_fraction,patterns_compared,same_top1
-SC45_20260814-204947-524,SC45,RPL7A_geuv,10,1,0,true,1.0,1.0,4,1.0,1.0,0.0,4,true
-SC45_20260814-204947-524,SC45,RPL7A_geuv,20,1,0,true,1.0,1.0,4,1.0,1.0,0.0,4,true
-SC45_20260814-204947-524,SC45,RPL7A_geuv,50,1,0,true,1.0,1.0,4,1.0,1.0,0.0,4,true
-SC45_20260814-204947-524,SC45,RPL7A_geuv,10,4,0,false,1.0,1.0,10,1.0,1.0,0.1,10,true
-SC45_20260814-204947-524,SC45,RPL7A_geuv,20,4,0,false,1.0,0.9368421052631579,20,1.0,1.2447631388223925,0.25,20,true
-SC45_20260814-204947-524,SC45,RPL7A_geuv,50,4,0,false,0.9607843137254902,0.9576470588235294,51,1.0,1.2026732726667448,0.49019607843137253,51,true

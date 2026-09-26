@@ -1,3 +1,0 @@
-run_id,scenario,dataset,k,gap_min,gap_max,span_min,span_max,max_pattern_length,quantities_are_real,alphabet_size,quantity_cv,sequence_count,jaccard_topk,kendall_tau_b_over_union,intersection_size,union_size,same_top1_pattern,topk_checksum_with_quantities,topk_checksum_external_only
-SC3_20260807-171754-470_item-desc,SC3,Yoochoose,20,0,2,2,4,2,true,16004,2.658677327327979,234300,0.3793103448275862,0.31527093596059114,11,29,true,8148d96f:640,cfc5ae02:636
-SC3_20260807-171754-470_item-desc,SC3,Yoochoose,100,0,2,2,4,2,true,16004,2.658677327327979,234300,0.25,0.07854082320624667,40,160,true,e7fc479d:3143,d6103b77:3116

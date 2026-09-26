@@ -15,7 +15,7 @@ ceiling all match, and when the reference timing they are scaled against agrees.
 A run that fails any of those is dropped from the count -- not counted as a vote,
 and not silently ignored either: the summary says how many were dropped and why.
 
-    python3 kiem_mau_so_luot.py [artifact-root ...]
+    python3 tools/check_run_tally.py [artifact-root ...]
 
 Exits non-zero when a cell has comparable runs that disagree.
 """
@@ -29,7 +29,10 @@ import re
 import sys
 from collections import defaultdict
 
-DEFAULT_ROOTS = ["../iuno-results", "../results-invariant"]
+# Relative to this file, not to wherever it is started from: from the repository
+# root the old "../iuno-results" pointed outside it and the check compared nothing.
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEFAULT_ROOTS = [os.path.join(_REPO, "iuno-results"), os.path.join(_REPO, "results-invariant")]
 REFERENCE_TOLERANCE = 0.03  # same rule the table generator uses
 
 

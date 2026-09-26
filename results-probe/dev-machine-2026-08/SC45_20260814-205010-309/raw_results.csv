@@ -1,7 +1,0 @@
-run_id,scenario,dataset,k,max_pattern_length,gap_max,is_control,jaccard_topk,kendall_tau_b_over_union,union_size,inflation_median,inflation_p90,patterns_with_repeated_item_fraction,patterns_compared,same_top1
-SC45_20260814-205010-309,SC45,OnlineRetailQty,10,1,0,true,1.0,1.0,10,1.0,1.0,0.0,10,true
-SC45_20260814-205010-309,SC45,OnlineRetailQty,20,1,0,true,1.0,1.0,20,1.0,1.0,0.0,20,true
-SC45_20260814-205010-309,SC45,OnlineRetailQty,50,1,0,true,1.0,1.0,50,1.0,1.0,0.0,50,true
-SC45_20260814-205010-309,SC45,OnlineRetailQty,10,2,0,false,1.0,1.0,10,1.0,1.0,0.0,10,true
-SC45_20260814-205010-309,SC45,OnlineRetailQty,20,2,0,false,1.0,1.0,20,1.0,1.0,0.0,20,true
-SC45_20260814-205010-309,SC45,OnlineRetailQty,50,2,0,false,1.0,1.0,50,1.0,1.0,0.0,50,true

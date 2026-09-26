@@ -22,7 +22,9 @@ import json
 import sys
 from pathlib import Path
 
-from .oracle_ilp import OccurrenceInstance, solve_exact
+# Run as a script from tools/, so the sibling modules are imported by path.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from oracle_ilp import OccurrenceInstance, solve_exact  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:

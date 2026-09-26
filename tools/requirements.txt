@@ -1,0 +1,20 @@
+# Third-party packages for the Python helpers in tools/. Most helpers need only the
+# standard library; these are the exceptions:
+#   numpy       datagen.py and the gen_*.py dataset generators
+#   pandas      raw_io.py, stats.py, build_online_retail_qty.py
+#   matplotlib  figures.py
+#   pulp        oracle_ilp.py (optional, see below)
+# Pinned so that a rerun a year from now produces the same output. PyPI has wheels
+# for these pins on Python 3.10 to 3.13.
+numpy==2.1.3
+pandas==2.2.3
+matplotlib==3.9.2
+# Exact reference solver for the occurrence-selection check. Optional: oracle_ilp
+# falls back to exhaustive enumeration when it is absent, at a much lower
+# instance-size limit.
+pulp==2.9.0
+
+# The external baselines are third-party Python programs with their own
+# dependencies. Install them in a SEPARATE environment via
+# `python3 tools/fetch_baselines.py`, never alongside the tools here:
+# HANP-Miner needs psutil, HUP-Miner needs pandas and memory_profiler.

@@ -1,8 +1,0 @@
-{
-  "run_id": "QUANTITY-STRUCTURE_20260808-144458-747",
-  "scenario": "QUANTITY-STRUCTURE",
-  "measures": "cv_within and cv_between per dataset; machine-invariant",
-  "python_version": "3.14.6",
-  "os_name": "Darwin",
-  "started_at": "2026-08-08T14:44:59.761485+00:00"
-}

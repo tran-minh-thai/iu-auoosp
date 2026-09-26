@@ -1,4 +1,0 @@
-run_id,scenario,dataset,pool,gap_min,gap_max,span_min,span_max,max_pattern_length,alphabet_size,quantity_cv,sequence_count,threshold,pool_size,pool_cutoff_au,patterns_exact,patterns_traversal,patterns_missed,missed_share,missed_understated_over_half,machine_invariant
-SC35_20260811-195554-382,SC35,SDB6,40,0,17,2,19,2,14,0.5171059926300303,6,807.0,40,807.0,40,33,7,0.175,0,true
-SC35_20260811-195554-382,SC35,SDB6,40,0,17,2,19,2,14,0.5171059926300303,6,1129.3642016639274,40,807.0,20,14,6,0.3,0,true
-SC35_20260811-195554-382,SC35,SDB6,40,0,17,2,19,2,14,0.5171059926300303,6,1580.5,40,807.0,1,0,1,1.0,0,true

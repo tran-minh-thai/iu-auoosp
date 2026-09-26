@@ -148,11 +148,10 @@ session has to be repeated on its own.
 Ran on 2026-09-26 and is published as `iuno-results/20260926-060045` (commit
 `9d97b87`, code `a0dca25`). Nothing further to run for SC48.
 
-Do not run that command again. `run.sh` refuses to measure a run it has already done,
-so `/c/iuoo-traversal-positions` keeps its one run per database, the check passes on
-those old runs, and the publishing step copies them into the repository a second time
-under a new stamp. The manuscript's generator then refuses to read SC48 at all, since
-it finds two runs for one database.
+There is no reason to run that command again, and doing so publishes nothing:
+`run.sh` refuses to measure a run it has already done, and `push_results.sh` then
+refuses with exit code 8, because the runs left in `/c/iuoo-traversal-positions` are
+already published.
 
 ## The rule that matters most: one session at a time
 

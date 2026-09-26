@@ -9,8 +9,8 @@ ever saved.
 Identical copies are reported as well as drifted ones, and identical is NOT a
 pass. It only means the failure has not happened yet.
 
-    python3 kiem_hai_ban.py [dir-a dir-b]
-    python3 kiem_hai_ban.py --self-test
+    python3 tools/check_duplicate_files.py [dir-a dir-b]
+    python3 tools/check_duplicate_files.py --self-test
 
 Exits non-zero when any file name appears in both directories.
 """
@@ -21,8 +21,11 @@ import shutil
 import sys
 import tempfile
 
-DEFAULT_A = "."
-DEFAULT_B = "../../paper/tools"
+# Relative to this file, not to wherever it is started from: from the repository
+# root the old "." and "../../paper/tools" named an empty pair and compared nothing.
+_HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_A = _HERE
+DEFAULT_B = os.path.normpath(os.path.join(_HERE, "..", "..", "paper", "tools"))
 
 
 def digest(path):

@@ -1,7 +1,0 @@
-run_id,scenario,dataset,k,max_pattern_length,gap_max,is_control,jaccard_topk,kendall_tau_b_over_union,union_size,inflation_median,inflation_p90,patterns_with_repeated_item_fraction,patterns_compared,same_top1
-SC45_20260814-204947-729,SC45,VIRUS1_ivtcov,10,1,0,true,1.0,1.0,4,1.0,1.0,0.0,4,true
-SC45_20260814-204947-729,SC45,VIRUS1_ivtcov,20,1,0,true,1.0,1.0,4,1.0,1.0,0.0,4,true
-SC45_20260814-204947-729,SC45,VIRUS1_ivtcov,50,1,0,true,1.0,1.0,4,1.0,1.0,0.0,4,true
-SC45_20260814-204947-729,SC45,VIRUS1_ivtcov,10,4,0,false,1.0,0.9111111111111111,10,1.0,1.0,0.1,10,true
-SC45_20260814-204947-729,SC45,VIRUS1_ivtcov,20,4,0,false,0.9047619047619048,0.8952380952380953,21,1.0,1.2548316652438647,0.3333333333333333,21,true
-SC45_20260814-204947-729,SC45,VIRUS1_ivtcov,50,4,0,false,0.9607843137254902,0.9309803921568628,51,1.0,1.1112543834622808,0.5098039215686274,51,true

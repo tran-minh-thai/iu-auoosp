@@ -1,4 +1,0 @@
-run_id,scenario,dataset,pool,gap_min,gap_max,span_min,span_max,max_pattern_length,sequence_count,quantity_cv,alphabet_size,threshold,pool_size,pool_cutoff_au,patterns_exact,patterns_traversal,patterns_missed,missed_share,missed_understated_over_half,machine_invariant
-SC35_20260811-192948-236,SC35,DNA2_gnomad,40,0,2,2,8,4,1,0.046831388593432284,4,58757.32266666665,40,58757.32266666665,40,39,1,0.025,0,true
-SC35_20260811-192948-236,SC35,DNA2_gnomad,40,0,2,2,8,4,1,0.046831388593432284,4,106347.28703969515,40,58757.32266666665,7,7,0,0.0,0,true
-SC35_20260811-192948-236,SC35,DNA2_gnomad,40,0,2,2,8,4,1,0.046831388593432284,4,192482.31450000007,40,58757.32266666665,1,0,1,1.0,0,true

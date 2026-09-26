@@ -38,6 +38,14 @@ Three details of the original are reproduced deliberately and must not be "fixed
 - Support backtracking reads the last element of the utility-sum array into the
   running maximum before popping it.
 
+## Licence status
+
+MAUE-Miner is published in <https://github.com/wuc567/Pattern-Mining>, which
+carries no licence (GitHub reports none). This port is a derived work of that
+code, so the MIT licence of this repository does **not** extend to
+`MauePort.java`. Before this repository is made public, either obtain the authors'
+permission or remove the port.
+
 ## Attribution
 
 MAUE-Miner is the work of its original authors; this port claims no authorship of the

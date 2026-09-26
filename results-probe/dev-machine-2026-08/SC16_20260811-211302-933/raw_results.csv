@@ -1,3 +1,0 @@
-run_id,scenario,dataset,k,pool_factor,pool_size_returned,gap_min,gap_max,span_min,span_max,max_pattern_length,alphabet_size,quantity_cv,sequence_count,jaccard_topk,intersection_size,baseline_score_at_k,baseline_score_after_k,relative_margin_at_k,crowding_at_k_1pct,crowding_at_k_5pct,top_k_spread,machine_invariant
-SC16_20260811-211302-933,SC16,Yoochoose,20,4,80,0,2,2,8,3,16004,2.658677327327979,234300,0.3793103448275862,11,885762.0,800827.5,0.0958886247095721,1,1,3.4817151785694125,true
-SC16_20260811-211302-933,SC16,Yoochoose,50,4,200,0,2,2,8,3,16004,2.658677327327979,234300,0.2987012987012987,23,552552.0,539908.0,0.022882914187262012,1,9,5.581322662844402,true

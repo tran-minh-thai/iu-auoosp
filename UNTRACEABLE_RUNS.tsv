@@ -1,26 +1,4 @@
 run_id	tree	content_digest	has_timing	scenarios	reason
-DANHMUC_20260812-140757	results-probe	d9ca9236f48ac791	no	(none declared)	written before the runner recorded a commit or code digest
-DANHMUC_20260812-140926	results-probe	ca5c07809bec4b22	no	(none declared)	written before the runner recorded a commit or code digest
-DANHMUC_20260812-141010	results-probe	1c3d204683abd9e6	no	(none declared)	written before the runner recorded a commit or code digest
-DANHMUC_20260813-033644	results-probe	a81f0c4ec387f991	no	(none declared)	written before the runner recorded a commit or code digest
-DANHMUC_20260813-035531	results-probe	07889623ca2288b3	no	(none declared)	written before the runner recorded a commit or code digest
-DANHMUC_20260813-041826	results-probe	af7224f0c2684ebb	no	(none declared)	written before the runner recorded a commit or code digest
-DANHMUC_20260813-042953	results-probe	36f9fa51782bc018	no	(none declared)	written before the runner recorded a commit or code digest
-DANHMUC_20260814-051826	results-probe	9daca9758f7f72d0	no	(none declared)	written before the runner recorded a commit or code digest; digest re-issued 2026-09-25 after a temporary-directory path was redacted to <scratch> (was 95cb975ac7b3ac6b)
-DANHMUC_20260814-055413	results-probe	6eb3ad56e22e4d7f	no	(none declared)	written before the runner recorded a commit or code digest
-DANHMUC_20260814-055438	results-probe	979546346a020a23	no	(none declared)	written before the runner recorded a commit or code digest
-DANHMUC_20260814-055509	results-probe	269f2781c439d3cd	no	(none declared)	written before the runner recorded a commit or code digest
-LP-GAP-WEIGHTED-VS-UNIT_20260808-144810-065	results-probe	80525390c8108bfd	no	LP-GAP	written before the runner recorded a commit or code digest
-MAUE-PORT-VERIFICATION	results-probe	47a7e94e44e30f11	no	(none declared)	written before the runner recorded a commit or code digest
-MAUE-UTILITY-STRUCTURE_20260809-044925-700	results-probe	59305d8b335656c9	no	(none declared)	written before the runner recorded a commit or code digest
-QUANTITY-STRUCTURE_20260808-144458-747	results-probe	56b30cc2953d70e6	no	QUANTITY-STRUCTURE	written before the runner recorded a commit or code digest
-QUANTITY-STRUCTURE_20260808-150352-888	results-probe	611431aeab287e74	no	QUANTITY-STRUCTURE	written before the runner recorded a commit or code digest
-SC10F-LARGE-ALPHABET_20260809-060556-511	results-probe	f98e78d990d24b64	no	(none declared)	written before the runner recorded a commit or code digest; digest re-issued 2026-09-25 after a temporary-directory path was redacted to <scratch> (was fc62ec6653acfaa2)
-SC10F-LARGE-ALPHABET_20260809-082347-460	results-probe	238e40ef6da82c81	no	(none declared)	written before the runner recorded a commit or code digest; digest re-issued 2026-09-25 after a temporary-directory path was redacted to <scratch> (was 64632c2ef08dd23d)
-SC10F-LARGE-ALPHABET_20260809-092933-285	results-probe	635d6135e21d4a78	no	(none declared)	written before the runner recorded a commit or code digest; digest re-issued 2026-09-25 after a temporary-directory path was redacted to <scratch> (was 9c6f2064a556b15a)
-SC14_20260809-040446-105	results-probe	78b6d548e9f91939	no	(none declared)	written before the runner recorded a commit or code digest
-SC14_20260809-040708-120	results-probe	4b02cc4e91ef5f80	no	(none declared)	written before the runner recorded a commit or code digest
-SC15_20260809-043423-908	results-probe	a2bcff20fc298a57	no	(none declared)	written before the runner recorded a commit or code digest; digest re-issued 2026-09-25 after a temporary-directory path was redacted to <scratch> (was ee5ad38c650638fc)
 SC43_20260814-133042	results-invariant	0d0a09cf499ed7b3	no	(none declared)	written before the runner recorded a commit or code digest
 SC43_20260814-133059	results-invariant	ba410fc082cada95	no	(none declared)	written before the runner recorded a commit or code digest
 SC43_20260814-133106	results-invariant	028b54ddf6dea559	no	(none declared)	written before the runner recorded a commit or code digest

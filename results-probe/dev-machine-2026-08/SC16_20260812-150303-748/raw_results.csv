@@ -1,3 +1,0 @@
-run_id,scenario,dataset,k,pool_factor,pool_size_returned,gap_min,gap_max,span_min,span_max,max_pattern_length,alphabet_size,quantity_cv,sequence_count,jaccard_topk,intersection_size,baseline_score_at_k,baseline_score_after_k,relative_margin_at_k,crowding_at_k_1pct,crowding_at_k_5pct,top_k_spread,machine_invariant
-SC16_20260812-150303-748,SC16,DNA2,20,4,80,0,2,2,8,4,4,0.6783715694236281,1,0.6666666666666666,16,2742.6666666666665,2693.3333333333335,0.017987360233349427,2,8,2.308337384540593,true
-SC16_20260812-150303-748,SC16,DNA2,50,4,200,0,2,2,8,4,4,0.6783715694236281,1,0.6949152542372882,41,1743.0,1716.0,0.01549053356282272,1,10,3.6322432587492828,true

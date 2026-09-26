@@ -233,7 +233,7 @@ public final class TimingProtocol {
     }
 
     /**
-     * The tiered rule of the design's  Shorter runs get more repetitions, not
+     * The tiered rule for how many repetitions: shorter runs get more, not
      * fewer: measurement noise is roughly fixed in absolute terms, so it takes a
      * larger share of a shorter measurement.
      */

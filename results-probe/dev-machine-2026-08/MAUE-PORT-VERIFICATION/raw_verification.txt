@@ -1,7 +1,0 @@
-SDB2 python=[11 2618 ] java=[frequent=11 candidates=2618 millis=157.8]
-SDB3 python=[319 843948 ] java=[frequent=319 candidates=843948 millis=68293.1]
-SDB4 python=[187 170674 ] java=[frequent=187 candidates=170674 millis=12789.3]
-SDB5 python=[335 383040 ] java=[frequent=335 candidates=383040 millis=48145.4]
-SDB6 python=[3 1190 ] java=[frequent=3 candidates=1190 millis=68.7]
-SDB7 python=[11 3136 ] java=[frequent=11 candidates=3136 millis=254.9]
-SDB8 python=[446 584570 ] java=[frequent=446 candidates=584570 millis=103515.2]

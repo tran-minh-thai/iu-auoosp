@@ -143,8 +143,8 @@ public final class RunRankingInvariance {
         double rhoBar = barMin <= 0 ? Double.POSITIVE_INFINITY : barMax / barMin;
 
         // A priori bracket: |omega-bar - mu| <= delta, per pattern. A violation refutes it.
-        long theorem17Violations = 0;
-        double worst17 = 0;
+        long aprioriBracketViolations = 0;
+        double worstAprioriSlack = 0;
         double hatMax = 0;
         double hatMin = Double.POSITIVE_INFINITY;
         for (Scored s2 : scored) {
@@ -154,17 +154,17 @@ public final class RunRankingInvariance {
             double bar = s2.auQ() / s2.auFlat();
             double slack = Math.abs(bar - s2.mu()) - s2.delta();
             if (slack > 1e-9 * Math.max(1, bar)) {
-                theorem17Violations++;
-                worst17 = Math.max(worst17, slack);
+                aprioriBracketViolations++;
+                worstAprioriSlack = Math.max(worstAprioriSlack, slack);
             }
             hatMax = Math.max(hatMax, s2.mu() + s2.delta());
             hatMin = Math.min(hatMin, s2.mu() - s2.delta());
         }
         double rhoHat = hatMin > 0 ? hatMax / hatMin : Double.POSITIVE_INFINITY;
 
-        // : the fully item-level bound. Checked for validity first (it must
+        // Item-level bracket: the fully item-level bound. Checked for validity first (it must
         // contain omega-bar), then sized by how many pairs it can decide.
-        long theorem23Violations = 0;
+        long itemBracketViolations = 0;
         double itemMax = 0;
         double itemMin = Double.POSITIVE_INFINITY;
         for (Scored s2 : scored) {
@@ -174,7 +174,7 @@ public final class RunRankingInvariance {
             double bar = s2.auQ() / s2.auFlat();
             if (bar < s2.muLo() - s2.deltaHat() - 1e-9
                     || bar > s2.muHi() + s2.deltaHat() + 1e-9) {
-                theorem23Violations++;
+                itemBracketViolations++;
             }
             itemMax = Math.max(itemMax, s2.muHi() + s2.deltaHat());
             itemMin = Math.min(itemMin, s2.muLo() - s2.deltaHat());
@@ -261,8 +261,8 @@ public final class RunRankingInvariance {
                 pairsDecidedGlobal, pairsTotal,
                 pairsTotal == 0 ? 0.0 : 100.0 * pairsDecidedGlobal / pairsTotal, violationsGlobal);
         System.out.printf("  a priori bracket |mean - mu| <= delta : %s%n",
-                theorem17Violations == 0 ? "holds on all " + scored.size() + " patterns"
-                        : theorem17Violations + " VIOLATIONS (largest gap " + worst17 + ")");
+                aprioriBracketViolations == 0 ? "holds on all " + scored.size() + " patterns"
+                        : aprioriBracketViolations + " VIOLATIONS (largest gap " + worstAprioriSlack + ")");
         System.out.printf("  a priori ratio estimate = %10.4f  -> decided %d/%d pairs (%.1f%%), violations %d%n",
                 rhoHat, pairsDecidedHat, pairsTotal,
                 pairsTotal == 0 ? 0.0 : 100.0 * pairsDecidedHat / pairsTotal, violationsHat);
@@ -281,8 +281,8 @@ public final class RunRankingInvariance {
         System.out.printf("    [diagnostic] median estimate/actual = %.1f   median bracket width / mu = %.3f%n",
                 medDelta, medMu);
         System.out.printf("  item-level bound (linear scan) : %s   rho_item=%s -> decided %d/%d pairs, violations %d%n",
-                theorem23Violations == 0 ? "bracket holds on all " + scored.size() + " patterns"
-                        : theorem23Violations + " VIOLATIONS",
+                itemBracketViolations == 0 ? "bracket holds on all " + scored.size() + " patterns"
+                        : itemBracketViolations + " VIOLATIONS",
                 Double.isInfinite(rhoItem) ? "∞" : String.format("%.4f", rhoItem),
                 pairsDecidedItem, pairsTotal, violationsItem);
         System.out.printf("  [diagnostic] with the attained ratio: decided %d/%d pairs (%.1f%%), violations %d%n",
@@ -319,11 +319,11 @@ public final class RunRankingInvariance {
             measured.put("violations_global_rho", violationsGlobal);
             measured.put("mean_occurrence_redundancy",
                     scored.stream().mapToDouble(Scored::meanRedundancy).average().orElse(1));
-            measured.put("theorem17_violations", theorem17Violations);
+            measured.put("apriori_bracket_violations", aprioriBracketViolations);
             measured.put("rho_hat_apriori", rhoHat);
             measured.put("pairs_decided_rho_hat", pairsDecidedHat);
             measured.put("violations_rho_hat", violationsHat);
-            measured.put("theorem23_violations", theorem23Violations);
+            measured.put("item_bracket_violations", itemBracketViolations);
             measured.put("rho_item_level", rhoItem);
             measured.put("pairs_decided_item_level", pairsDecidedItem);
             measured.put("violations_item_level", violationsItem);

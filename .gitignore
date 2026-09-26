@@ -48,30 +48,10 @@ __pycache__/
 *.pyc
 .venv/
 
+# Operator notes for one machine: kept beside the checkout, never published
+run.txt
+
 # Editor and OS
 .idea/
 .vscode/
-.DS_Store
-
-# Internal measurement tools and notes: they are written in Vietnamese and are
-# not part of what this repository publishes. They live here so that the code
-# Tools that PARSE THE MANUSCRIPT stay out, and the reason is not that they are
-# written in Vietnamese -- that is the symptom. Their Vietnamese sits inside
-# regular expressions that match section names, theorem words and the role column
-# of the data catalogue, so translating them breaks them, and admitting them would
-# mean exempting them from the diacritic, function-word AND paper-number checks at
-# once. The last of those is the rule that keeps manuscript content out of the
-# code, so the exemption would remove the very thing it exists to enforce.
-#
-# Tools that do not parse the manuscript belong in tools/ and are published; six
-# moved there on 2026-08-24. Anything left here should be read as "still coupled
-# to the manuscript", not "not worth publishing".
-# Note: `git clean -xdf` in this working copy would delete these.
-# `scenarios/` is published: after the 2026-08-24 split it holds only what a
-# machine reads -- the registry's dispatch fields and the run scripts. The
-# per-scenario prose and the mapping to the paper's experiment numbers moved to
-# paper/DANH_SO.md, and the tools that parse the draft moved to paper/tools/.
-analysis/
-
-# OS and editor droppings
 .DS_Store
