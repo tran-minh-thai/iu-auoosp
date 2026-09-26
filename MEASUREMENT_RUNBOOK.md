@@ -143,33 +143,16 @@ of work whose output would be unusable.
 The steps below are what it does, written out. Follow them by hand only when a
 session has to be repeated on its own.
 
-## Next run: the positions axis of SC48, on the five one-sequence databases
+## Done: the positions axis of SC48
 
-The full SC48 session ran on 2026-09-25 and is published as
-`iuno-results/20260925-160729`. Its size axis could not act on DNA1, RPL7A and the
-three COV databases: each holds one sequence, so every prefix of the sequence list
-was the whole database. This session measures the replacement axis on those five:
-every sequence cut to its first 20/40/60/80/100% of positions, both arms, three
-warm-ups, five repetitions, one memory call. One command:
+Ran on 2026-09-26 and is published as `iuno-results/20260926-060045` (commit
+`9d97b87`, code `a0dca25`). Nothing further to run for SC48.
 
-```
-cd /c/iu-aunosp && git pull && TRAVERSAL_AXES=positions TRAVERSAL_DATABASES="DNA1_gnomad RPL7A_geuv COV_rna07w COV_rna24w COV_ivtcov" bash run_traversal_baseline.sh
-```
-
-It writes into `/c/iuoo-traversal-positions`, a directory of its own, so the runs of
-the earlier session are not published a second time, and it skips the external
-baseline the suite otherwise adds at the end.
-
-How long: under ten minutes. That is EXTRAPOLATED, not measured: the same five
-databases took about eight minutes for eleven points each in the full session, and
-this one measures five points on smaller cuts of them.
-
-The check refuses to publish unless each of the five databases has exactly one run
-whose `run_meta.json` says `axes: positions`, with every point it lists present for
-both arms, times and memory in every row, and every memory interval true.
-
-Report back: the check table, the log path it prints, the total duration, and the
-idle-check lines for `/c/iuoo-traversal-positions`.
+Do not run that command again. `run.sh` refuses to measure a run it has already done,
+so `/c/iuoo-traversal-positions` keeps its one run per database, the check passes on
+those old runs, and the publishing step copies them into the repository a second time
+under a new stamp. The manuscript's generator then refuses to read SC48 at all, since
+it finds two runs for one database.
 
 ## The rule that matters most: one session at a time
 

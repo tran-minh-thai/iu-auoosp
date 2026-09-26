@@ -150,12 +150,18 @@
     question: >
       What do the exact selector and the queue traversal of HAOP-Miner's support
       routine (extended with gap and span admission) cost in time and peak heap on
-      the same miner, along k, the span upper bound and database size?
-    varies: [selector, k, span_max, size_fraction]
+      the same miner, along k, the span upper bound and database size? On a database
+      of one sequence the size axis cannot act, and the positions axis (a prefix of
+      each sequence) takes its place.
+    varies: [selector, k, span_max, size_fraction, positions_fraction]
     arms: [exact-window-dp, queue-traversal]
+    rounds:
+      - iuno-results/20260925-160729  (axes k, span-max, size; eleven databases)
+      - iuno-results/20260926-060045  (axis positions; the five one-sequence databases)
     in_paper: >
-      Intended for the method-comparison part of the experiments. Times and memory
-      count only from the measurement tree; a run anywhere else writes counters only.
+      Yes: the running-time and memory table and the three-panel ratio figure of the
+      method comparison. Times and memory count only from the measurement tree; a run
+      anywhere else writes counters only.
   SC47:
     runner: tools/audit_complexity_claims.py
   SC46:
