@@ -4,6 +4,13 @@
 # database size.
 #
 #   bash run_traversal_baseline.sh
+#   TRAVERSAL_AXES=positions TRAVERSAL_DATABASES="DNA1_gnomad RPL7A_geuv COV_rna07w COV_rna24w COV_ivtcov" \
+#       bash run_traversal_baseline.sh
+#
+# The second form measures only the positions axis (every sequence cut to its first
+# 20..100% of positions) on the five one-sequence databases, where the size axis
+# cannot act. Each choice of axes writes into its own directory, so a later session
+# never republishes the runs of an earlier one.
 #
 # WHAT RUNS. Scenario SC48, runner RunTraversalBaseline, once per database. Each
 # run measures eleven points (k in 10/20/50/100, span upper bound in 4/6/8/10,
@@ -22,7 +29,12 @@ set -u
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${ROOT}"
-OUT=/c/iuoo-traversal
+AXES="${TRAVERSAL_AXES:-}"
+if [ -z "${AXES}" ]; then
+  OUT=/c/iuoo-traversal
+else
+  OUT="/c/iuoo-traversal-$(printf '%s' "${AXES}" | tr ',' '-')"
+fi
 # Windows Python needs C:/..., not the /c/... that Git Bash hands the shell; see
 # run_rna_ablation.sh for the case where a check found nothing because of this.
 OUT_NATIVE="$(cygpath -m "${OUT}" 2>/dev/null || echo "${OUT}")"
@@ -38,8 +50,7 @@ else
 fi
 LOG="${ROOT}/run-traversal-baseline-$(date +%Y%m%d-%H%M%S).log"
 
-DATABASES="baby DNA1_gnomad RPL7A_geuv COV_rna07w COV_rna24w COV_ivtcov BMS1 SIGN ONLINE_RETAIL_II_QTY ONLINE_RETAIL_II_ALL FIFA"
-POINTS=11
+DATABASES="${TRAVERSAL_DATABASES:-baby DNA1_gnomad RPL7A_geuv COV_rna07w COV_rna24w COV_ivtcov BMS1 SIGN ONLINE_RETAIL_II_QTY ONLINE_RETAIL_II_ALL FIFA}"
 ARMS=2
 
 say () { printf '\n=== %s ===\n' "$*" | tee -a "${LOG}"; }
@@ -55,7 +66,9 @@ die () {
 { echo "run_traversal_baseline.sh"
   echo "started : $(date '+%Y-%m-%d %H:%M:%S %z')"
   echo "host    : $(hostname)"
-  echo "out     : ${OUT}"; } > "${LOG}"
+  echo "out     : ${OUT}"
+  echo "axes    : ${AXES:-runner default (k,span-max,size)}"
+  echo "dbs     : ${DATABASES}"; } > "${LOG}"
 
 say "UPDATE AND BUILD"
 git pull >>"${LOG}" 2>&1 || die "git pull failed. Nothing ran."
@@ -78,7 +91,7 @@ if [ -n "${dirty}" ]; then
   Real content changes: commit or stash them before measuring."
 fi
 
-say "MEASURE -- ${POINTS} points x ${ARMS} arms per database  ($(date '+%H:%M:%S'))"
+say "MEASURE -- axes ${AXES:-k,span-max,size}, ${ARMS} arms per database  ($(date '+%H:%M:%S'))"
 echo "  Estimated duration: see MEASUREMENT_RUNBOOK.md. It is EXTRAPOLATED from a" | tee -a "${LOG}"
 echo "  counters-only probe on the development machine, not measured here." | tee -a "${LOG}"
 started=${SECONDS}
@@ -87,6 +100,7 @@ started=${SECONDS}
 # reads the tree and decides.
 env IUOO_RESULTS_DIR="${OUT}" IUOO_DEDICATED_MACHINE=1 \
     IUOO_EXPERIMENTS=traversal-baseline IUOO_DATABASES="${DATABASES}" \
+    IUOO_TRAVERSAL_AXES="${AXES}" IUOO_SKIP_EXTERNAL_BASELINE=1 \
     bash run_all_experiments.sh >>"${LOG}" 2>&1
 suite_code=$?
 if [ "${suite_code}" -ne 0 ]; then
@@ -94,12 +108,13 @@ if [ "${suite_code}" -ne 0 ]; then
 fi
 printf '  done in %d min\n' "$(( (SECONDS - started) / 60 ))" | tee -a "${LOG}"
 
-say "CHECK -- one run per database, ${POINTS} points x ${ARMS} arms, times and memory present"
+say "CHECK -- one run per database, every point x ${ARMS} arms, times and memory present"
 "${PY}" -c "
-import csv, glob, os, sys
+import csv, glob, json, os, sys
 
 want = '''${DATABASES}'''.split()
-points, arms = ${POINTS}, ${ARMS}
+arms = ${ARMS}
+want_axes = '''${AXES:-k,span-max,size}'''
 files = sorted(glob.glob(os.path.join('''${OUT_NATIVE}''', 'traversal-baseline_*', 'raw_results.csv')))
 if not files:
     print('no traversal-baseline run under ${OUT_NATIVE}. The suite log says why:')
@@ -124,18 +139,26 @@ for name in want:
         bad += 1
         continue
     path, rows = runs[0]
+    # The number of points and the axes come from the run's own metadata, not from
+    # a constant here: a constant is right for one choice of axes and silently
+    # wrong for every other.
+    meta = json.load(open(os.path.join(os.path.dirname(path), 'run_meta.json'), encoding='utf-8-sig'))
+    points = int(meta['points'])
+    axes_ok = meta.get('axes') == want_axes
     statuses = {}
     for r in rows:
         statuses[r['status']] = statuses.get(r['status'], 0) + 1
     timed = sum(1 for r in rows if r.get('time_mean_ms', '') != '')
     memory = [r for r in rows if r.get('memory_peak_heap_upper_bytes', '') != '']
     bracket_broken = sum(1 for r in memory if r.get('memory_bracket_holds') != 'true')
-    ok = (len(rows) == points * arms and 'time_mean_ms' in rows[0]
+    ok = (axes_ok and len(rows) == points * arms and 'time_mean_ms' in rows[0]
           and timed == len(rows) - statuses.get('out_of_memory', 0)
           and bracket_broken == 0)
     detail = ', '.join(f'{k}={v}' for k, v in sorted(statuses.items()))
     print(f'{name:22s} {\"ok  \" if ok else \"FAIL\"}  rows={len(rows)}/{points * arms}  '
           f'timed={timed}  with_memory={len(memory)}  bracket_broken={bracket_broken}  [{detail}]')
+    if not axes_ok:
+        print(f'{\"\":22s}       axes in run_meta.json are {meta.get(\"axes\")!r}, this session asked for {want_axes!r}')
     if 'time_mean_ms' not in rows[0]:
         print(f'{\"\":22s}       NO time column: the run did not see a measurement machine '
               f'(timing_and_memory_reason in run_meta.json says why)')

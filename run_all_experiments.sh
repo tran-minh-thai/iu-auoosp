@@ -60,6 +60,18 @@ REPETITIONS="${IUOO_REPETITIONS:-5}"
 # Empty means every arm.
 ABLATION_ARMS="${IUOO_ABLATION_ARMS:-}"
 
+# Axes of the traversal-baseline scenario, when not all of them are wanted, passed
+# on as --axes. The runner records the axes in its metadata, so a narrowed run
+# cannot be mistaken for a complete one. Empty means the runner's default.
+#
+#   IUOO_TRAVERSAL_AXES="positions"
+TRAVERSAL_AXES="${IUOO_TRAVERSAL_AXES:-}"
+
+# The external baseline below runs at the end of every suite. A session that
+# measures one scenario sets this to 1 so it does not publish a run nobody asked
+# for; the skip is written into the run log like every other outcome.
+SKIP_EXTERNAL="${IUOO_SKIP_EXTERNAL_BASELINE:-}"
+
 RESULTS="${IUOO_RESULTS_DIR:-${ROOT}/results}"
 SUITE="suite_$(date -u +%Y%m%d-%H%M%S)"
 OUT="${RESULTS}/${SUITE}"
@@ -242,6 +254,8 @@ for experiment in ${EXPERIMENTS}; do
   for database in ${DATABASES}; do
     if [ "${experiment}" = "ablation" ] && [ -n "${ABLATION_ARMS}" ]; then
       record "${experiment}" "${database}" --arms "${ABLATION_ARMS}"
+    elif [ "${experiment}" = "traversal-baseline" ] && [ -n "${TRAVERSAL_AXES}" ]; then
+      record "${experiment}" "${database}" --axes "${TRAVERSAL_AXES}"
     else
       record "${experiment}" "${database}"
     fi
@@ -251,7 +265,10 @@ done
 # The external baseline runs on the authors' own data, which is fetched rather
 # than redistributed. Skipped with a message rather than failing the suite if it
 # is not there, since the rest of the table does not depend on it.
-if [ -f "${ROOT}/datasets/upstream/maue/SDB6.txt" ]; then
+if [ "${SKIP_EXTERNAL}" = "1" ]; then
+  echo "--- external-baseline skipped: IUOO_SKIP_EXTERNAL_BASELINE=1 ---"
+  printf "external-baseline\tSDB6\tskipped\t%s\n" "$(date -u +%H:%M:%S)" >> "${LOG}"
+elif [ -f "${ROOT}/datasets/upstream/maue/SDB6.txt" ]; then
   # --baseline maue-java, explicitly. The runner defaults to TKUS, which has no
   # non-overlap constraint and whose class is not built here, so the default
   # produced a row saying the baseline did not run -- recorded honestly, and

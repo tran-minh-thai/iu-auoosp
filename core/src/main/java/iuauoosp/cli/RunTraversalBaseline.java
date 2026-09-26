@@ -47,6 +47,14 @@ import java.util.Set;
  * order-preserving prefixes of the sequence list, never samples: the measure is
  * defined on position order, and a sample would change the object measured.
  *
+ * <p>A fourth axis, {@code positions}, keeps every sequence but only the first
+ * fraction of its positions. It exists because the size axis cannot act on a
+ * database of one sequence — a genome, say — where every prefix of the sequence
+ * list is the whole database; five of the eleven databases of the paper are of
+ * that kind (measured 2026-09-26: the size axis gave the same database at all five
+ * points). The number of distinct size points actually obtained is written into
+ * the metadata, so a reader can tell a degenerate size axis from a flat one.
+ *
  * <h2>Timing and memory are measured apart</h2>
  *
  * <p>Timing follows {@link TimingProtocol} unchanged. Memory is read in one further
@@ -77,7 +85,8 @@ public final class RunTraversalBaseline {
             new Arm("queue-traversal", MinerConfig.SelectorKind.QUEUE_TRAVERSAL));
 
     /** One point of the design: a configuration and the axes it lies on. */
-    private record Point(int k, int spanMax, double sizeFraction, Set<String> axes) {
+    private record Point(int k, int spanMax, double sizeFraction, double positionsFraction,
+                         Set<String> axes) {
     }
 
     /** Outcome of one arm at one point. */
@@ -101,6 +110,8 @@ public final class RunTraversalBaseline {
         List<Integer> ks = integers(parsed.get("k-values", "10,20,50,100"));
         List<Integer> spans = integers(parsed.get("span-max-values", "4,6,8,10"));
         List<Double> fractions = decimals(parsed.get("size-fractions", "0.2,0.4,0.6,0.8,1.0"));
+        List<Double> positionFractions =
+                decimals(parsed.get("positions-fractions", "0.2,0.4,0.6,0.8,1.0"));
         Set<String> axes = new LinkedHashSet<>(List.of(parsed.get("axes", "k,span-max,size").split(",")));
         double budgetMillis = parsed.getInt("cell-budget-minutes", 60) * 60_000.0;
         long sampleMicros = parsed.getInt("memory-sample-us", 1000);
@@ -121,7 +132,9 @@ public final class RunTraversalBaseline {
                         + "by id, so a prefix of the list would then address the wrong ones.");
             }
         }
-        List<Point> points = design(axes, ks, spans, fractions, referenceK, referenceSpanMax);
+        List<Point> points = design(axes, ks, spans, fractions, positionFractions,
+                referenceK, referenceSpanMax);
+        long distinctSizes = fractions.stream().map(f -> sequencesKept(full.size(), f)).distinct().count();
 
         RunMetadata metadata = RunMetadata.create("traversal-baseline", parsed.get("label", ""));
         metadata.put("dataset", datasetName);
@@ -133,8 +146,11 @@ public final class RunTraversalBaseline {
         metadata.put("timing_and_memory_reason", why);
         metadata.put("reference_point", "k=" + referenceK + " span=[" + spanMin + "," + referenceSpanMax
                 + "] gap=[" + gapMin + "," + gapMax + "] max_pattern_length=" + maxPatternLength
-                + " size_fraction=1.0");
+                + " size_fraction=1.0 positions_fraction=1.0");
+        metadata.put("axes", String.join(",", axes));
         metadata.put("points", points.size());
+        metadata.put("size_axis_distinct_databases", distinctSizes);
+        metadata.put("size_axis_fractions", fractions.size());
         metadata.put("cell_budget_minutes", budgetMillis / 60_000.0);
         metadata.put("memory_sample_interval_us", sampleMicros);
         Path runDir = outputDir.resolve(metadata.runId());
@@ -144,8 +160,8 @@ public final class RunTraversalBaseline {
         System.out.println("output: " + why + (measuring
                 ? " -- timing and memory are recorded"
                 : " -- each arm runs once and no time or memory column is written"));
-        System.out.printf("%-6s %5s %5s %6s  %-16s %-10s %10s %12s %14s %14s%n", "axes", "k", "span",
-                "size", "arm", "status", "patterns", "nodes", "mean ms", "peak MB<=");
+        System.out.printf("%-6s %5s %5s %6s %6s  %-16s %-10s %10s %12s %14s %14s%n", "axes", "k", "span",
+                "size", "pos", "arm", "status", "patterns", "nodes", "mean ms", "peak MB<=");
 
         TimingProtocol protocol = new TimingProtocol(
                 parsed.getInt("warmup", 3), parsed.getInt("repetitions", 0), true);
@@ -153,7 +169,7 @@ public final class RunTraversalBaseline {
 
         try (ResultWriter out = new ResultWriter(runDir.resolve("raw_results.csv"), metadata)) {
             for (Point point : points) {
-                QDatabase db = prefix(full, point.sizeFraction());
+                QDatabase db = truncate(prefix(full, point.sizeFraction()), point.positionsFraction());
                 Constraints constraints = new Constraints(gapMin, gapMax, spanMin, point.spanMax());
                 Map<String, Outcome> outcomes = new LinkedHashMap<>();
                 for (Arm arm : ARMS) {
@@ -186,47 +202,104 @@ public final class RunTraversalBaseline {
 
     // ---------------------------------------------------------------- design
 
+    /**
+     * The points of the design, each once, with the axes it lies on. Public for the
+     * test that checks the reference point is shared rather than measured twice.
+     */
+    public static List<String> designKeys(Set<String> axes, List<Integer> ks, List<Integer> spans,
+                                          List<Double> sizes, List<Double> positions,
+                                          int referenceK, int referenceSpan) {
+        List<String> out = new ArrayList<>();
+        for (Point p : design(axes, ks, spans, sizes, positions, referenceK, referenceSpan)) {
+            out.add(p.k() + "/" + p.spanMax() + "/" + p.sizeFraction() + "/" + p.positionsFraction()
+                    + " " + String.join(";", p.axes()));
+        }
+        return out;
+    }
+
     private static List<Point> design(Set<String> axes, List<Integer> ks, List<Integer> spans,
-                                      List<Double> fractions, int referenceK, int referenceSpan) {
+                                      List<Double> fractions, List<Double> positionFractions,
+                                      int referenceK, int referenceSpan) {
         for (String axis : axes) {
-            if (!Set.of("k", "span-max", "size").contains(axis)) {
-                throw new IllegalArgumentException("unknown axis '" + axis + "'; use k, span-max, size");
+            if (!Set.of("k", "span-max", "size", "positions").contains(axis)) {
+                throw new IllegalArgumentException(
+                        "unknown axis '" + axis + "'; use k, span-max, size, positions");
             }
         }
         Map<String, Point> byKey = new LinkedHashMap<>();
         java.util.function.BiConsumer<Point, String> add = (p, axis) -> {
-            String key = p.k() + "/" + p.spanMax() + "/" + p.sizeFraction();
+            String key = p.k() + "/" + p.spanMax() + "/" + p.sizeFraction() + "/" + p.positionsFraction();
             Point existing = byKey.get(key);
             Set<String> on = new LinkedHashSet<>(existing == null ? Set.of() : existing.axes());
             on.add(axis);
-            byKey.put(key, new Point(p.k(), p.spanMax(), p.sizeFraction(), on));
+            byKey.put(key, new Point(p.k(), p.spanMax(), p.sizeFraction(), p.positionsFraction(), on));
         };
         if (axes.contains("k")) {
             for (int k : ks) {
-                add.accept(new Point(k, referenceSpan, 1.0, Set.of()), "k");
+                add.accept(new Point(k, referenceSpan, 1.0, 1.0, Set.of()), "k");
             }
         }
         if (axes.contains("span-max")) {
             for (int s : spans) {
-                add.accept(new Point(referenceK, s, 1.0, Set.of()), "span-max");
+                add.accept(new Point(referenceK, s, 1.0, 1.0, Set.of()), "span-max");
             }
         }
         if (axes.contains("size")) {
             for (double f : fractions) {
-                if (!(f > 0 && f <= 1)) {
-                    throw new IllegalArgumentException("size fraction must lie in (0, 1], got " + f);
-                }
-                add.accept(new Point(referenceK, referenceSpan, f, Set.of()), "size");
+                requireFraction("size", f);
+                add.accept(new Point(referenceK, referenceSpan, f, 1.0, Set.of()), "size");
+            }
+        }
+        if (axes.contains("positions")) {
+            for (double f : positionFractions) {
+                requireFraction("positions", f);
+                add.accept(new Point(referenceK, referenceSpan, 1.0, f, Set.of()), "positions");
             }
         }
         return new ArrayList<>(byKey.values());
+    }
+
+    private static void requireFraction(String axis, double f) {
+        if (!(f > 0 && f <= 1)) {
+            throw new IllegalArgumentException(axis + " fraction must lie in (0, 1], got " + f);
+        }
+    }
+
+    /** Sequences a size fraction keeps: the same rule {@link #prefix} applies. */
+    public static int sequencesKept(int sequences, double fraction) {
+        return fraction >= 1.0 ? sequences : Math.max(1, (int) Math.ceil(fraction * sequences));
+    }
+
+    /**
+     * Every sequence cut to its first {@code ceil(fraction * length)} positions, at
+     * least one; identifiers kept, so the miner still finds each sequence at its index.
+     * A prefix, never a sample, for the same reason as the size axis.
+     */
+    public static QDatabase truncate(QDatabase db, double fraction) {
+        if (fraction >= 1.0) {
+            return db;
+        }
+        List<QSequence> cut = new ArrayList<>(db.size());
+        Map<Integer, Double> external = new LinkedHashMap<>();
+        for (QSequence s : db.sequences()) {
+            int l = Math.max(1, (int) Math.ceil(fraction * s.length()));
+            int[] items = new int[l];
+            double[] quantities = new double[l];
+            for (int i = 0; i < l; i++) {
+                items[i] = s.itemAt(i);
+                quantities[i] = s.quantityAt(i);
+                external.put(items[i], db.externalUtility(items[i]));
+            }
+            cut.add(new QSequence(s.sequenceId(), items, quantities));
+        }
+        return new QDatabase(db.name() + "-p" + fraction, cut, external);
     }
 
     private static QDatabase prefix(QDatabase db, double fraction) {
         if (fraction >= 1.0) {
             return db;
         }
-        int n = Math.max(1, (int) Math.ceil(fraction * db.size()));
+        int n = sequencesKept(db.size(), fraction);
         Map<Integer, Double> external = new LinkedHashMap<>();
         for (QSequence s : db.sequences()) {
             for (int item : s.itemsView()) {
@@ -297,6 +370,7 @@ public final class RunTraversalBaseline {
         row.put("span_max", c.spanMax());
         row.put("max_pattern_length", maxLength);
         row.put("size_fraction", p.sizeFraction());
+        row.put("positions_fraction", p.positionsFraction());
         return row;
     }
 
@@ -393,9 +467,10 @@ public final class RunTraversalBaseline {
         String peak = o.memory() == null ? "-"
                 : String.format("%.1f", o.memory().peakPoolSumBytes() / 1e6);
         Object nodes = o.counters() == null ? "-" : o.counters().asRow().get("nodes_visited");
-        System.out.printf("%-6s %5d %5d %6.2f  %-16s %-10s %10s %12s %14s %14s%n",
-                String.join(";", p.axes()).replace("span-max", "s").replace("size", "n"),
-                p.k(), p.spanMax(), p.sizeFraction(), arm.name(), o.status(),
+        System.out.printf("%-6s %5d %5d %6.2f %6.2f  %-16s %-10s %10s %12s %14s %14s%n",
+                String.join(";", p.axes()).replace("span-max", "s").replace("size", "n")
+                        .replace("positions", "p"),
+                p.k(), p.spanMax(), p.sizeFraction(), p.positionsFraction(), arm.name(), o.status(),
                 o.heap() == null ? "-" : o.heap().sortedDescending().size(), nodes, mean, peak);
     }
 
