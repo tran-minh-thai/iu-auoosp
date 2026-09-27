@@ -81,6 +81,12 @@ public final class RunCorrectness {
             new Setting("m3-g05-s312", new Constraints(0, 5, 3, 12), 3, 3, 8, 16),
             new Setting("m4-g02-s410", new Constraints(0, 2, 4, 10), 2, 4, 8, 16));
 
+    /** Internal utility of each position of a random instance: uniform on this range. */
+    private static final int QUANTITY_MIN = 1;
+    private static final int QUANTITY_MAX = 9;
+    /** External utility of every item of a random instance. */
+    private static final double EXTERNAL_UTILITY = 1.0;
+
     public static void main(String[] args) throws Exception {
         Args parsed = Args.parse(args);
         Path outputDir = Path.of(parsed.get("out", "results"));
@@ -186,6 +192,11 @@ public final class RunCorrectness {
                 configuration.put("gap_max", setting.constraints().gapMax());
                 configuration.put("span_min", setting.constraints().spanMin());
                 configuration.put("span_max", setting.constraints().spanMax());
+                configuration.put("sequence_length_min", setting.minLength());
+                configuration.put("sequence_length_max", setting.maxLength());
+                configuration.put("quantity_min", QUANTITY_MIN);
+                configuration.put("quantity_max", QUANTITY_MAX);
+                configuration.put("external_utility", EXTERNAL_UTILITY);
                 configuration.put("oracle_limit", oracleLimit);
 
                 Map<String, Object> measured = new LinkedHashMap<>();
@@ -540,7 +551,7 @@ public final class RunCorrectness {
         double[] quantities = new double[length];
         for (int i = 0; i < length; i++) {
             items[i] = 1 + random.nextInt(setting.alphabet());
-            quantities[i] = 1 + random.nextInt(9);
+            quantities[i] = QUANTITY_MIN + random.nextInt(QUANTITY_MAX - QUANTITY_MIN + 1);
         }
         int[] patternItems = new int[setting.patternLength()];
         for (int j = 0; j < patternItems.length; j++) {
@@ -562,10 +573,10 @@ public final class RunCorrectness {
         // and the enumerator asks for the utility before discovering that.
         Map<Integer, Double> external = new LinkedHashMap<>();
         for (int item : items) {
-            external.put(item, 1.0);
+            external.put(item, EXTERNAL_UTILITY);
         }
         for (int j = 0; j < pattern.length(); j++) {
-            external.put(pattern.itemAt(j), 1.0);
+            external.put(pattern.itemAt(j), EXTERNAL_UTILITY);
         }
         QDatabase db = new QDatabase("sc1", List.of(sequence), external);
         return new OccurrenceEnumerator(PositionDictionary.build(db), constraints, true, new Counters())
