@@ -52,8 +52,13 @@ import java.util.Map;
  * published rule. {@code --selector greedy-earliest-finish} runs this project's own
  * earliest-finish greedy, which is what this runner used before the flag existed and
  * what it still uses when the flag is absent, so that a command line recorded then
- * still means the same computation. Both return feasible sets, so the pool argument
- * above holds for either. The choice is written into the metadata and every row.
+ * still means the same computation. {@code --selector interval-earliest-finish} and
+ * {@code --selector interval-leftmost-no-retry} are the two readings of BHAN-Miner's
+ * occurrence set: the earliest-finish interval-disjoint set its definition describes,
+ * and the leftmost, no-retry procedure it publishes. All four return feasible sets, so
+ * the pool argument above holds for each. The choice is written into the metadata and
+ * every row, and every row also carries how far below the exact value the baseline
+ * scores the pooled patterns.
  */
 public final class RunThresholdMiss {
 
@@ -85,8 +90,11 @@ public final class RunThresholdMiss {
         MinerConfig.SelectorKind baselineSelector = switch (selectorName) {
             case "queue-traversal" -> MinerConfig.SelectorKind.QUEUE_TRAVERSAL;
             case "greedy-earliest-finish" -> MinerConfig.SelectorKind.GREEDY_EARLIEST_FINISH;
-            default -> throw new IllegalArgumentException("--selector must be queue-traversal or "
-                    + "greedy-earliest-finish, got '" + selectorName + "'");
+            case "interval-earliest-finish" -> MinerConfig.SelectorKind.INTERVAL_EARLIEST_FINISH;
+            case "interval-leftmost-no-retry" -> MinerConfig.SelectorKind.INTERVAL_LEFTMOST_NO_RETRY;
+            default -> throw new IllegalArgumentException("--selector must be queue-traversal, "
+                    + "greedy-earliest-finish, interval-earliest-finish or interval-leftmost-no-retry, "
+                    + "got '" + selectorName + "'");
         };
         MinerConfig traversalConfig = exactConfig.copy();
         traversalConfig.selector = baselineSelector;
@@ -113,6 +121,33 @@ public final class RunThresholdMiss {
                         + "this scenario rests on it. No row from this run may be reported.");
             }
         }
+
+        // How far below the exact value the baseline scores each pooled pattern:
+        // the count of patterns scored lower, and the mean and largest relative
+        // shortfall over the pool. Patterns with an exact value of zero are left out
+        // of the relative figures and counted separately.
+        int shortfallPatterns = 0;
+        int zeroExact = 0;
+        double shortfallSum = 0;
+        double shortfallMax = 0;
+        int relativeCount = 0;
+        for (int i = 0; i < pooled.size(); i++) {
+            if (traversalAu[i] < exactAu[i] - 1e-9) {
+                shortfallPatterns++;
+            }
+            if (exactAu[i] <= 0) {
+                zeroExact++;
+                continue;
+            }
+            double relative = (exactAu[i] - traversalAu[i]) / exactAu[i];
+            shortfallSum += relative;
+            shortfallMax = Math.max(shortfallMax, relative);
+            relativeCount++;
+        }
+        double shortfallMean = relativeCount == 0 ? 0.0 : shortfallSum / relativeCount;
+        System.out.printf("AU shortfall over the pool: %d of %d patterns scored lower; relative mean %.4f, "
+                + "max %.4f (%d patterns with exact AU 0 left out)%n",
+                shortfallPatterns, pooled.size(), shortfallMean, shortfallMax, zeroExact);
 
         // The pool cutoff: the smallest exact AU the pool contains. Thresholds below
         // it would need patterns the search never reached.
@@ -188,6 +223,10 @@ public final class RunThresholdMiss {
                 measured.put("patterns_missed", missed);
                 measured.put("missed_share", missedShare);
                 measured.put("missed_understated_over_half", missedBadly);
+                measured.put("pool_patterns_scored_lower", shortfallPatterns);
+                measured.put("pool_au_shortfall_mean", shortfallMean);
+                measured.put("pool_au_shortfall_max", shortfallMax);
+                measured.put("pool_exact_au_zero", zeroExact);
 
                 out.writeRow(configuration, Map.of(
                                 "sequence_count", db.size(),

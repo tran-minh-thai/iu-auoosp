@@ -45,6 +45,18 @@ public final class MinerConfig {
          */
         QUEUE_TRAVERSAL,
         /**
+         * Earliest-finish selection of interval-disjoint occurrences, the occurrence
+         * set BHAN-Miner defines; see {@code IntervalEarliestFinishSelector}. Feasible
+         * under one-off, never above the exact selector, blind to utility.
+         */
+        INTERVAL_EARLIEST_FINISH,
+        /**
+         * The support procedure BHAN-Miner publishes (leftmost placement, no retry,
+         * stop at the first failure), extended with span admission; see
+         * {@code IntervalLeftmostNoRetrySelector}. Never above the definition above.
+         */
+        INTERVAL_LEFTMOST_NO_RETRY,
+        /**
          * Optimum under the NON-OVERLAPPING relation of the NOSEP line, where a
          * position may be reused at a different pattern index. This is a
          * different problem, not a different algorithm for the same one, so it

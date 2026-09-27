@@ -20,6 +20,8 @@ import iuauoosp.select.AdaptiveExactSelector;
 import iuauoosp.select.ExhaustiveSelector;
 import iuauoosp.select.GreedyEarliestFinish;
 import iuauoosp.select.QueueTraversalSelector;
+import iuauoosp.select.IntervalEarliestFinishSelector;
+import iuauoosp.select.IntervalLeftmostNoRetrySelector;
 import iuauoosp.select.SequenceScanningSelector;
 import iuauoosp.select.MaxWeightMatchingM2;
 import iuauoosp.select.OccurrenceSelector;
@@ -580,6 +582,8 @@ public final class IuooMiner {
             case ENDPOINT_DP -> new WmnosDP();
             case GREEDY_EARLIEST_FINISH -> new GreedyEarliestFinish();
             case QUEUE_TRAVERSAL -> new QueueTraversalSelector(config.constraints);
+            case INTERVAL_EARLIEST_FINISH -> new IntervalEarliestFinishSelector();
+            case INTERVAL_LEFTMOST_NO_RETRY -> new IntervalLeftmostNoRetrySelector(config.constraints);
             case EXHAUSTIVE_ORACLE -> new ExhaustiveSelector();
             case NONOVERLAPPING -> {
                 // The upper bounds of this project are proved safe for the one-off
