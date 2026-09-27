@@ -1,0 +1,22 @@
+{
+  "run_id": "correctness_20260927-113418-093",
+  "scenario": "correctness",
+  "java_vendor": "Oracle Corporation",
+  "java_version": "26.0.1",
+  "jvm_args": "-Xmx8g",
+  "os_name": "Mac OS X",
+  "os_version": "27.0",
+  "os_arch": "aarch64",
+  "hostname": "ThaiTMs-MacBook-Pro.local",
+  "available_processors": 10,
+  "max_heap_bytes": 8589934592,
+  "gc_collectors": "G1 Young Generation, G1 Concurrent GC, G1 Old Generation",
+  "jit_tiered_compilation": "true",
+  "started_at": "2026-09-27T11:34:18.112929+07:00[Asia/Ho_Chi_Minh]",
+  "git_commit": "2185babd504e608e81569dfa91c71540834ee73f",
+  "git_tree": "clean",
+  "trials_per_setting": 4000,
+  "oracle_limit": 20,
+  "seed": 20260808,
+  "measures": "exactness against exhaustive enumeration; all figures machine-invariant"
+}

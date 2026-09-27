@@ -1,0 +1,3 @@
+run_id,scenario,claim_name,instance,claim,workload,size,expected_primary,observed_primary,expected_secondary,observed_secondary,claim_holds,machine_invariant
+correctness_20260927-113418-093,correctness,worked-example-S2,"A B B, q=(1,1,9), pattern AB, gap[0,1] span[2,3]","exact 10, greedy 2: max cardinality cannot separate the two choices",worked-example,2,10.0,10.0,2.0,2.0,true,true
+correctness_20260927-113418-093,correctness,retracted-example-S3,"A B A B, 2000 random quantity assignments, pattern AB, gap[0,2] span[2,4]","greedy is optimal for EVERY quantity (additive), so the earlier S3 case does not exist",worked-example,2000,0.0,0.0,0.0,0.0,true,true
