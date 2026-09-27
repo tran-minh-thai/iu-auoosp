@@ -1,0 +1,3 @@
+run_id,scenario,check,settings,population_kind,secondary_kind,workload,population_size,secondary_value,violations,secondary_violations,holds,machine_invariant
+correctness_20260927-102850-118,correctness,matching-exactness-at-length-two,6,instances,delegated_to_general_selector,synthetic-random,44839,17889,0,0,true,true
+correctness_20260927-102850-118,correctness,bound-never-below-attainable,5,pattern_extension_pairs,candidate2_violations,synthetic-random,8000,0,0,0,true,true
