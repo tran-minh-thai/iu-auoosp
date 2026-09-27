@@ -69,6 +69,88 @@ cover.
   ~/.venvs/iu-auoosp/Scripts/python -m pip install -r tools/requirements.txt   # Windows, Git Bash
   ```
 
+## Setting up a machine
+
+Timings come from a Windows measurement machine; development and probes run on macOS.
+Scripts are always started through the interpreter (`bash script.sh`), so no `chmod`
+and no PowerShell execution-policy change is needed. The package ids, the download
+URL and the checksum below were checked against their sources on 2026-09-27; the
+Windows-only commands of step 5 have not been run by this repository's own tests.
+
+### Windows (measurement machine; Git Bash unless marked PowerShell)
+
+1. Tools (PowerShell):
+
+   ```
+   winget install --id Git.Git -e
+   winget install --id Microsoft.OpenJDK.21 -e
+   winget install --id Python.Python.3.12 -e
+   winget install --id GitHub.cli -e
+   ```
+
+2. Access, while the repository is private:
+
+   ```
+   gh auth login
+   gh auth setup-git
+   ```
+
+3. Clone and data. The two settings keep line endings and file modes from making
+   the tree look modified, which the measurement wrappers refuse:
+
+   ```
+   git clone -c core.autocrlf=input -c core.fileMode=false https://github.com/tran-minh-thai/iu-auoosp.git /c/iu-auoosp
+   cd /c/iu-auoosp && bash datasets/pull.sh
+   ```
+
+4. Maven 3.9.16 inside the checkout, where git ignores it:
+
+   ```
+   cd /c/iu-auoosp && curl -fLO https://dlcdn.apache.org/maven/maven-3/3.9.16/binaries/apache-maven-3.9.16-bin.zip
+   sha512sum apache-maven-3.9.16-bin.zip
+   powershell -Command "Expand-Archive apache-maven-3.9.16-bin.zip -DestinationPath ."
+   PATH="/c/iu-auoosp/apache-maven-3.9.16/bin:$PATH" bash run.sh build clean
+   ```
+
+   The checksum must be
+   `ed41650d42485cfc243fad22158caf9cbb5dc408ce7a09ddb94dd42a019de929ca43065bfa450612cf12bf78b5cafa3884b96c090de326ff590448c933454af3`.
+   Once dlcdn drops this release, the same file is at
+   <https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.16/apache-maven-3.9.16-bin.zip>.
+
+5. Before each measurement campaign (PowerShell, as administrator):
+
+   ```
+   powercfg /setactive SCHEME_MIN
+   powercfg /change standby-timeout-ac 0
+   powercfg /change hibernate-timeout-ac 0
+   Add-MpPreference -ExclusionPath "C:\iu-auoosp"
+   ```
+
+   Then pause Windows Update for the length of the campaign (Settings, Windows
+   Update, Pause updates), keep the machine on mains power, close other
+   applications, and run one session at a time, never in the background.
+
+6. Running and publishing: [`MEASUREMENT_RUNBOOK.md`](MEASUREMENT_RUNBOOK.md) holds the
+   next command. The session wrappers (`run_*.sh`) publish their results themselves
+   once their check passes; `run_all_experiments.sh` does not, and its results are
+   published with `bash push_results.sh <results-directory>`. Stopping with Ctrl+C
+   and repeating the same command resumes: runs that already produced results are
+   refused (exit code 6), a run interrupted halfway is run again.
+
+### macOS (development; probe runs only, never timings)
+
+```
+brew install git openjdk@21 maven python@3.12 gh
+gh auth login
+gh auth setup-git
+git clone https://github.com/tran-minh-thai/iu-auoosp.git ~/work/iu-auoosp
+cd ~/work/iu-auoosp && bash datasets/pull.sh
+python3.12 -m venv ~/.venvs/iu-auoosp && ~/.venvs/iu-auoosp/bin/python -m pip install -r tools/requirements.txt
+bash run.sh build clean
+```
+
+Keep the checkout and the virtual environment outside any cloud-synced folder.
+
 ## Build
 
 ```

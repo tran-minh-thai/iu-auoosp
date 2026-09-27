@@ -11,7 +11,8 @@ WHERE THE PATHS IN THESE ARTIFACTS POINT
 The working tree on the measurement machine moved once, early:
 
   <home>\OneDrive\Desktop\iu-aunosp-main\...   32 runs, 2026-08-14 to 08-15
-  C:\iu-aunosp                                      166 runs, 2026-08-16 onward
+  C:\iu-aunosp                                      169 runs, 2026-08-16 to 09-02
+  C:\iu-auoosp                                       16 runs, 2026-09-25 onward
 
 C:\iu-aunosp is where it still is, verified on the machine itself 2026-08-28:
 the shell there reports /c/iu-aunosp with the repository at commit d1a893c. The
@@ -30,6 +31,14 @@ the measurement.
 The path is not what identifies the input in any case: dataset_sha256 is, and it
 hashes content only, so the same data checked out anywhere gives the same digest.
 That is why the moves cost nothing.
+
+CORRECTION 2026-09-27. The paragraph above that says C:\iu-aunosp "is where it
+still is", and the correction of 2026-08-28 that says C:\iu-auoosp was never
+shown to exist and no artifact names it, were true when written and are not true
+now. After the history rewrite of 2026-09-25 the machine checked the repository
+out again at C:\iu-auoosp, and the 16 runs published on 2026-09-25 and 2026-09-26
+record that path in their run_meta.json. The counts in the table above were
+recounted from every run_meta.json in this tree on 2026-09-27.
 
 The first location sat inside a OneDrive folder, so the code there arrived by
 file sync rather than by git. Measured rather than assumed, that turned out to

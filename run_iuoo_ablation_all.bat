@@ -26,14 +26,14 @@ rem ============================================================
 rem ============================================================
 rem Configuration
 rem ============================================================
-set "REPO_WIN=C:\iu-aunosp"
-set "REPO_BASH=/c/iu-aunosp"
+set "REPO_WIN=C:\iu-auoosp"
+set "REPO_BASH=/c/iu-auoosp"
 
 set "RESULTS_WIN=C:\iuoo-abl14"
 set "RESULTS_BASH=/c/iuoo-abl14"
 
 rem Your original Maven location. The build step also tries two fallbacks.
-set "MAVEN_BASH=/c/iu-aunosp/apache-maven-3.9.16/bin"
+set "MAVEN_BASH=/c/iu-auoosp/apache-maven-3.9.16/bin"
 
 set "ARMS=bound=none,bound=candidate1,posdict,raise,patternjoin,incdp,matching2,reachable-extensions,lemmaA=endpoints,feasibility-test,parent-link,index-intersection,bitset-lemmaA,primitive-table"
 set "DATASETS=RPL7A_geuv DNA1_gnomad baby BMS1 SIGN COV_ivtcov ONLINE_RETAIL_II_ALL ONLINE_RETAIL_II_QTY FIFA"
@@ -72,7 +72,7 @@ echo.
 echo ============================================================
 echo [2/5] Clean build
 echo ============================================================
-"%BASH_EXE%" -lc "cd '%REPO_BASH%' && M='%MAVEN_BASH%'; if [ ! -f \"${M}/mvn\" ] && [ ! -f \"${M}/mvn.cmd\" ]; then if [ -f '/c/iu-aunosp/apache-maven-3.9.16/bin/mvn' ] || [ -f '/c/iu-aunosp/apache-maven-3.9.16/bin/mvn.cmd' ]; then M='/c/iu-aunosp/apache-maven-3.9.16/bin'; elif [ -f '/c/apache-maven-3.9.16/bin/mvn' ] || [ -f '/c/apache-maven-3.9.16/bin/mvn.cmd' ]; then M='/c/apache-maven-3.9.16/bin'; else echo 'ERROR: Maven 3.9.16 not found.' >&2; exit 20; fi; fi; PATH=\"${M}:$PATH\" bash run.sh build clean"
+"%BASH_EXE%" -lc "cd '%REPO_BASH%' && M='%MAVEN_BASH%'; if [ ! -f \"${M}/mvn\" ] && [ ! -f \"${M}/mvn.cmd\" ]; then if [ -f '/c/iu-auoosp/apache-maven-3.9.16/bin/mvn' ] || [ -f '/c/iu-auoosp/apache-maven-3.9.16/bin/mvn.cmd' ]; then M='/c/iu-auoosp/apache-maven-3.9.16/bin'; elif [ -f '/c/apache-maven-3.9.16/bin/mvn' ] || [ -f '/c/apache-maven-3.9.16/bin/mvn.cmd' ]; then M='/c/apache-maven-3.9.16/bin'; else echo 'ERROR: Maven 3.9.16 not found.' >&2; exit 20; fi; fi; PATH=\"${M}:$PATH\" bash run.sh build clean"
 if errorlevel 1 goto :fail
 
 echo.

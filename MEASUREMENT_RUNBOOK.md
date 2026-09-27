@@ -34,7 +34,7 @@ cleanup at the end empties the stash list, so `git stash list` must print
 nothing before you go on:
 
 ```bash
-cd /c/iu-aunosp
+cd /c/iu-auoosp
 git status
 git stash list
 git merge --abort 2>/dev/null || true
@@ -91,47 +91,19 @@ in the section below, resolve through `COMMIT_MAP.tsv`.
 
 ## One command runs all of it
 
-```bash
-> The directory is `iu-aunosp`, one letter o, while the GitHub repository is
-> `iu-auoosp` with two. That is not a typo to fix: the checkout on the
-> measurement machine predates the rename of the algorithm from AUNOSP to
-> AUOOSP and was never renamed, and every artifact it has written records the
-> old spelling. Renaming it now would make the paths in 198 artifacts point at
-> a directory that no longer exists, for no gain. Verified on the machine
-> 2026-08-28: `/c/iu-aunosp`, repository at commit d1a893c.
+> The checkout on the measurement machine is `C:\iu-auoosp` (`/c/iu-auoosp` in Git Bash),
+> spelled like the GitHub repository. The sessions published on 2026-09-25 and 2026-09-26 ran
+> from there: their `run_meta.json` files (16 runs) record it. Older artifacts record
+> `C:\iu-aunosp`, the checkout used before the history rewrite of 2026-09-25; their paths stay
+> as written.
 >
-> An earlier version of this file said `/c/iu-auoosp` in eleven places, so every
-> command here failed at the first `cd`.
+> CORRECTION 2026-09-27. This note said the directory was `iu-aunosp`, one letter o, verified on
+> the machine on 2026-08-28, and that `/c/iu-auoosp` had never existed. That was true on
+> 2026-08-28 and stopped being true when the machine checked out again after the rewrite; the
+> commands below said `cd /c/iu-aunosp` until this correction.
 
-cd /c/iu-aunosp && git pull && bash run_pending_sessions.sh
-
-## Next run: the ablation the two genome databases still need
-
-One command. It pulls, builds, refuses a dirty tree, runs fourteen arms per
-database in a single run, checks that they really landed in one run against one
-reference, and publishes and pushes only if that check passes.
-
-```
-cd /c/iu-aunosp && git pull && bash run_rna_ablation.sh
-```
-
-## Next run: the gate measurement RPL7A still needs
-
-One command. Same shape as above: it pulls, builds, refuses a dirty tree, runs,
-checks that RPL7A came back at every k the other ten databases were measured at,
-and publishes and pushes only if that check passes.
-
-```
-cd /c/iu-aunosp && git pull && bash run_rpl7a_gate.sh
-```
-
-This one has to run there rather than on a laptop: the scenario writes sixteen
-wall-clock columns beside the two ranking numbers the manuscript quotes, and a
-row is machine-dependent if any of its columns is.
-
-If the check fails the results stay in `/c/iuoo-rna-abl` and nothing is
-published, which is the intended outcome: a column stitched from two runs would
-make the manuscript's own sentence about that column false.
+```bash
+cd /c/iu-auoosp && git pull && bash run_pending_sessions.sh
 ```
 
 That script does the pull, the build, all five sessions in order, the column
@@ -143,6 +115,33 @@ of work whose output would be unusable.
 The steps below are what it does, written out. Follow them by hand only when a
 session has to be repeated on its own.
 
+## Next run: the ablation the two genome databases still need
+
+One command. It pulls, builds, refuses a dirty tree, runs fourteen arms per
+database in a single run, checks that they really landed in one run against one
+reference, and publishes and pushes only if that check passes.
+
+```
+cd /c/iu-auoosp && git pull && bash run_rna_ablation.sh
+```
+
+## Next run: the gate measurement RPL7A still needs
+
+One command. Same shape as above: it pulls, builds, refuses a dirty tree, runs,
+checks that RPL7A came back at every k the other ten databases were measured at,
+and publishes and pushes only if that check passes.
+
+```
+cd /c/iu-auoosp && git pull && bash run_rpl7a_gate.sh
+```
+
+This one has to run there rather than on a laptop: the scenario writes sixteen
+wall-clock columns beside the two ranking numbers the manuscript quotes, and a
+row is machine-dependent if any of its columns is.
+
+If the check fails the results stay in `/c/iuoo-rna-abl` and nothing is
+published, which is the intended outcome: a column stitched from two runs would
+make the manuscript's own sentence about that column false.
 ## Done: the positions axis of SC48
 
 Ran on 2026-09-26 and is published as `iuno-results/20260926-060045` (commit
@@ -174,13 +173,13 @@ machine is busy, which is why the reference check below is not optional.
 ## Step 0 — update and build, before every session
 
 ```bash
-cd /c/iu-aunosp && git pull && PATH="/c/iu-aunosp/apache-maven-3.9.16/bin:$PATH" bash run.sh build clean
+cd /c/iu-auoosp && git pull && PATH="/c/iu-auoosp/apache-maven-3.9.16/bin:$PATH" bash run.sh build clean
 ```
 
 Confirm the pull actually arrived:
 
 ```bash
-cd /c/iu-aunosp && git log --oneline -1 && ls datasets/nettree/COV_rna24w.seq datasets/nettree/COV_rna07w.seq
+cd /c/iu-auoosp && git log --oneline -1 && ls datasets/nettree/COV_rna24w.seq datasets/nettree/COV_rna07w.seq
 ```
 
 Both dataset files must be listed. If they are not, stop and report — the pull
@@ -200,13 +199,13 @@ time that had to be found by comparing two runs from different days by hand.
 **Session 5** — 13 arms, no pattern join, roughly 20-40 minutes:
 
 ```bash
-cd /c/iu-aunosp && IUOO_RESULTS_DIR=/c/iuoo-bms1 IUOO_DEDICATED_MACHINE=1 IUOO_EXPERIMENTS=ablation IUOO_ABLATION_ARMS="bound=none,bound=candidate1,posdict,raise,incdp,matching2,reachable-extensions,lemmaA=endpoints,feasibility-test,parent-link,index-intersection,bitset-lemmaA,primitive-table" IUOO_DATABASES="BMS1" bash run_all_experiments.sh
+cd /c/iu-auoosp && IUOO_RESULTS_DIR=/c/iuoo-bms1 IUOO_DEDICATED_MACHINE=1 IUOO_EXPERIMENTS=ablation IUOO_ABLATION_ARMS="bound=none,bound=candidate1,posdict,raise,incdp,matching2,reachable-extensions,lemmaA=endpoints,feasibility-test,parent-link,index-intersection,bitset-lemmaA,primitive-table" IUOO_DATABASES="BMS1" bash run_all_experiments.sh
 ```
 
 **Session 6** — pattern join alone, 2 repetitions, roughly 1-1.5 hours:
 
 ```bash
-cd /c/iu-aunosp && IUOO_RESULTS_DIR=/c/iuoo-bms1 IUOO_DEDICATED_MACHINE=1 IUOO_REPETITIONS=2 IUOO_EXPERIMENTS=ablation IUOO_ABLATION_ARMS="patternjoin" IUOO_DATABASES="BMS1" bash run_all_experiments.sh
+cd /c/iu-auoosp && IUOO_RESULTS_DIR=/c/iuoo-bms1 IUOO_DEDICATED_MACHINE=1 IUOO_REPETITIONS=2 IUOO_EXPERIMENTS=ablation IUOO_ABLATION_ARMS="patternjoin" IUOO_DATABASES="BMS1" bash run_all_experiments.sh
 ```
 
 Write to the new tree `/c/iuoo-bms1`, not into an existing one. The table builder
@@ -224,19 +223,19 @@ which is the case the method is about.
 **Session 7** — database table and regime, roughly 10-20 minutes:
 
 ```bash
-cd /c/iu-aunosp && IUOO_RESULTS_DIR=/c/iuoo-rna IUOO_DEDICATED_MACHINE=1 IUOO_EXPERIMENTS="internal-utility-gate regime-probe support-ranking" IUOO_DATABASES="COV_rna24w COV_rna07w" bash run_all_experiments.sh
+cd /c/iu-auoosp && IUOO_RESULTS_DIR=/c/iuoo-rna IUOO_DEDICATED_MACHINE=1 IUOO_EXPERIMENTS="internal-utility-gate regime-probe support-ranking" IUOO_DATABASES="COV_rna24w COV_rna07w" bash run_all_experiments.sh
 ```
 
 **Session 8** — 13 arms, roughly 1-2 hours:
 
 ```bash
-cd /c/iu-aunosp && IUOO_RESULTS_DIR=/c/iuoo-rna IUOO_DEDICATED_MACHINE=1 IUOO_EXPERIMENTS=ablation IUOO_ABLATION_ARMS="bound=none,bound=candidate1,posdict,raise,incdp,matching2,reachable-extensions,lemmaA=endpoints,feasibility-test,parent-link,index-intersection,bitset-lemmaA,primitive-table" IUOO_DATABASES="COV_rna24w COV_rna07w" bash run_all_experiments.sh
+cd /c/iu-auoosp && IUOO_RESULTS_DIR=/c/iuoo-rna IUOO_DEDICATED_MACHINE=1 IUOO_EXPERIMENTS=ablation IUOO_ABLATION_ARMS="bound=none,bound=candidate1,posdict,raise,incdp,matching2,reachable-extensions,lemmaA=endpoints,feasibility-test,parent-link,index-intersection,bitset-lemmaA,primitive-table" IUOO_DATABASES="COV_rna24w COV_rna07w" bash run_all_experiments.sh
 ```
 
 **Session 9** — pattern join alone, 2 repetitions, duration unknown:
 
 ```bash
-cd /c/iu-aunosp && IUOO_RESULTS_DIR=/c/iuoo-rna IUOO_DEDICATED_MACHINE=1 IUOO_REPETITIONS=2 IUOO_EXPERIMENTS=ablation IUOO_ABLATION_ARMS="patternjoin" IUOO_DATABASES="COV_rna24w COV_rna07w" bash run_all_experiments.sh
+cd /c/iu-auoosp && IUOO_RESULTS_DIR=/c/iuoo-rna IUOO_DEDICATED_MACHINE=1 IUOO_REPETITIONS=2 IUOO_EXPERIMENTS=ablation IUOO_ABLATION_ARMS="patternjoin" IUOO_DATABASES="COV_rna24w COV_rna07w" bash run_all_experiments.sh
 ```
 
 The estimates for sessions 8 and 9 are **extrapolated from a twelve-second probe
@@ -251,7 +250,7 @@ all nine databases re-run at the new limit to stay comparable.
 ## After every session — check the machine was idle at the start
 
 ```bash
-cd /c/iu-aunosp && grep -A8 "Load at the start" /c/iuoo-bms1/suite_*/environment.md /c/iuoo-rna/suite_*/environment.md 2>/dev/null | grep -iE "cpu load|java"
+cd /c/iu-auoosp && grep -A8 "Load at the start" /c/iuoo-bms1/suite_*/environment.md /c/iuoo-rna/suite_*/environment.md 2>/dev/null | grep -iE "cpu load|java"
 ```
 
 CPU load must be low and no `java` line may appear. A `java` line means a previous
@@ -260,7 +259,7 @@ session is still running; wait for it and run this session again.
 ## After session 5 — check the new columns were written
 
 ```bash
-cd /c/iu-aunosp && python -c "
+cd /c/iu-auoosp && python -c "
 import csv,glob,os
 for d in sorted(glob.glob('/c/iuoo-bms1/ablation_*')):
     rows=list(csv.DictReader(open(os.path.join(d,'raw_results.csv'),encoding='utf-8-sig')))
@@ -277,7 +276,7 @@ machine is running an older build — go back to step 0.
 ## Publishing the results — once, after everything is done
 
 ```bash
-cd /c/iu-aunosp && bash push_results.sh /c/iuoo-bms1 && bash push_results.sh /c/iuoo-rna
+cd /c/iu-auoosp && bash push_results.sh /c/iuoo-bms1 && bash push_results.sh /c/iuoo-rna
 ```
 
 ## What to report back

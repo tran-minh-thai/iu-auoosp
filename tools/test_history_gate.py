@@ -32,7 +32,7 @@ GATE = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else \
     HERE / "history_gate.sh"
 RUNBOOK = REPO / "MEASUREMENT_RUNBOOK.md"
 SECTION = "## First: resynchronise after the history rewrite"
-MACHINE_CHECKOUT = "/c/iu-aunosp"
+MACHINE_CHECKOUT = "/c/iu-auoosp"
 MARKER = "session-path-that-must-go"
 
 ENV = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.org",
