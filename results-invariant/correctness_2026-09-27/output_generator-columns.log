@@ -1,0 +1,17 @@
+run_id=correctness_20260927-113347-045
+setting        instances  windowDP  endpointDP      greedy certificate  occ/instance
+m2-g02-s28          3818     match  short 1032  short 1756       valid           6.1
+m2-g01-s23          3806     match   short 835  short 1414       valid           4.6
+m3-g02-s38          3322     match   short 786  short 1962       valid           7.3
+m3-g00-s34          2563     match     short 0   short 169       valid           1.5
+m3-g05-s312         2857     match   short 623  short 1645       valid           7.0
+m4-g02-s410         2702     match   short 402  short 1818       valid           8.8
+
+Bound safety  44839 instances, 17889 delegated, 0 mismatches
+Bound     8000 (pattern, extension) pairs, violations: candidate 1 = 0, candidate 2 = 0
+
+S2  occurrences=2  exact=10.0  greedy=2.0  matches design: true
+S3  2000 random quantity draws, greedy below optimum 0 times -> retraction stands: true
+
+ilp_instances=<home>/My Drive/Researching/Project_HUSPM/10_Project_IU-AUOOSP/IU-AUOOSP Code/results-invariant/correctness_2026-09-27/correctness_20260927-113347-045/ilp_instances.jsonl  (475 instances)
+raw_results=<home>/My Drive/Researching/Project_HUSPM/10_Project_IU-AUOOSP/IU-AUOOSP Code/results-invariant/correctness_2026-09-27/correctness_20260927-113347-045/raw_results.csv

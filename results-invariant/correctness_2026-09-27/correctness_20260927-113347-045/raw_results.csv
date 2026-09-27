@@ -1,0 +1,7 @@
+run_id,scenario,setting,pattern_length,alphabet,gap_min,gap_max,span_min,span_max,sequence_length_min,sequence_length_max,quantity_min,quantity_max,external_utility,oracle_limit,workload,instances,occurrences_per_instance,window_dp_disagreements,window_dp_certificate_failures,endpoint_dp_below_optimum,endpoint_dp_above_optimum,greedy_below_optimum,greedy_above_optimum,endpoint_dp_mean_ratio,greedy_mean_ratio,machine_invariant
+correctness_20260927-113347-045,correctness,m2-g02-s28,2,2,0,2,2,8,6,14,1,9,1.0,20,synthetic-random,3818,6.140125720272394,0,0,1032,0,1756,0,0.9320719391409553,0.9228195294711564,true
+correctness_20260927-113347-045,correctness,m2-g01-s23,2,2,0,1,2,3,6,14,1,9,1.0,20,synthetic-random,3806,4.620861797162375,0,0,835,0,1414,0,0.9452820686565322,0.9417211342683641,true
+correctness_20260927-113347-045,correctness,m3-g02-s38,3,2,0,2,3,8,6,14,1,9,1.0,20,synthetic-random,3322,7.251655629139073,0,0,786,0,1962,0,0.9335921124912975,0.8843023569436407,true
+correctness_20260927-113347-045,correctness,m3-g00-s34,3,2,0,0,3,4,6,14,1,9,1.0,20,synthetic-random,2563,1.5052672649239174,0,0,0,0,169,0,1.0,0.9869100297600529,true
+correctness_20260927-113347-045,correctness,m3-g05-s312,3,3,0,5,3,12,8,16,1,9,1.0,20,synthetic-random,2857,7.033251662583129,0,0,623,0,1645,0,0.9337757913700421,0.8793468260729198,true
+correctness_20260927-113347-045,correctness,m4-g02-s410,4,2,0,2,4,10,8,16,1,9,1.0,20,synthetic-random,2702,8.776091783863805,0,0,402,0,1818,0,0.9546081963805251,0.864007401652712,true
