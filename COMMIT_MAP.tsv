@@ -4,7 +4,7 @@
 # into a temporary session directory with the literal <scratch> in 96 files.
 # 2026-11-28: every commit was rewritten before publication, to replace machine home
 # directories with <home> in artifacts and logs, and to drop material taken from a
-# repository without a licence (see the README, section on third-party material).
+# repository without a licence (see the README, "Licence and third-party material").
 # Messages, authors and dates were kept, and each final tree equals the last old one.
 #
 # Artifacts record the commit that produced them (git_commit in run_meta.json) and

@@ -285,6 +285,6 @@ echo
 echo "Before quoting any number from this suite:"
 echo "  1. Answer the load question at the end of environment.md."
 echo "  2. Check the non-zero exit codes in the run log."
-echo "  3. Every timing claim has to pass all four rules in the README:"
+echo "  3. Every timing claim has to pass all four rules in docs/MEASUREMENT.md:"
 echo "     a SEPARATED verdict, five or more repetitions, arms compared inside one"
 echo "     JVM, and one arm per JVM below roughly twenty percent."

@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Generate the README sections that list experiments, scenarios, defaults, constants and data.
+"""Generate the documentation tables that list experiments, scenarios, defaults, constants and data.
 
-    python3 tools/readme_tables.py              # rewrite the generated sections of README.md
-    python3 tools/readme_tables.py --check      # exit 1 if README.md disagrees with the source
+The tables live in README.md (experiments), docs/REFERENCE.md (scenarios, constants, runner
+flags) and datasets/README.md (dataset trees).
+
+    python3 tools/readme_tables.py              # rewrite the generated sections
+    python3 tools/readme_tables.py --check      # exit 1 if a file disagrees with the source
     python3 tools/readme_tables.py --self-test  # inject faults and require each to be caught
 
 WHY GENERATED. A default typed into a README is right on the day it is typed and
@@ -350,6 +353,8 @@ def render_trees(root: Path) -> str:
 TARGETS = {
     "README.md": {
         "experiments": render_experiments,
+    },
+    "docs/REFERENCE.md": {
         "scenarios": render_scenarios,
         "defaults": render_defaults,
         "constants": render_constants,
@@ -414,8 +419,8 @@ def self_test() -> int:
     failures = 0
     with tempfile.TemporaryDirectory() as tmp:
         mirror = Path(tmp) / "repo"
-        for rel in ("run.sh", "run_all_experiments.sh", "README.md", "scenarios/scenarios.yaml",
-                    "datasets/README.md", "datasets/pull.sh"):
+        for rel in ("run.sh", "run_all_experiments.sh", "README.md", "docs/REFERENCE.md",
+                    "scenarios/scenarios.yaml", "datasets/README.md", "datasets/pull.sh"):
             (mirror / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / rel, mirror / rel)
         shutil.copytree(ROOT / JAVA_MAIN, mirror / JAVA_MAIN)

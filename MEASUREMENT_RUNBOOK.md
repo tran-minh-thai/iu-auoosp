@@ -93,9 +93,11 @@ the previous block again.
 After the 2026-11-28 rewrite, two more steps, still in Git Bash in the checkout.
 The `baby` databases are no longer stored in the repository (their source
 publishes no licence), so the reset above removed them; rebuild them from the
-authors' file, which the tool downloads and checks byte for byte:
+authors' file, which the tool downloads and checks byte for byte (it needs the pinned
+`numpy` of `tools/requirements.txt`):
 
 ```bash
+python -m pip install -r tools/requirements.txt
 python tools/build_baby.py
 ```
 
