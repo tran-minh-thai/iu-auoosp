@@ -64,14 +64,18 @@ def convert(seq_source, eui_source, out_dir, name, itemset_order="item-asc"):
         if positions:
             sequences.append(positions)
 
+    # newline="\n": in text mode Python on Windows writes "\r\n", so the
+    # measurement machine got different bytes from the same release. The dataset
+    # identity no longer depends on that (tools/dataset_digest.sh removes CRs),
+    # but the files themselves should be the same on every machine.
     seq_path = out_dir / f"{name}.seq"
-    with seq_path.open("w") as handle:
+    with seq_path.open("w", encoding="utf-8", newline="\n") as handle:
         for positions in sequences:
             handle.write(" ".join(f"{item}:{quantity}" for item, quantity in positions))
             handle.write("\n")
 
     util_path = out_dir / f"{name}.util"
-    with util_path.open("w") as handle:
+    with util_path.open("w", encoding="utf-8", newline="\n") as handle:
         handle.write("# item unit_profit\n")
         for item in sorted(external):
             handle.write(f"{item} {external[item]}\n")

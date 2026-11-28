@@ -152,19 +152,30 @@ if [[ "${FORCE}" -eq 1 ]]; then set -- ${FILTERED}; fi
 sha() { shasum -a 256 "$@" 2>/dev/null | awk '{print $1}'; }
 
 # Dataset identity by content, not by name: a rebuilt `data/` under the same
-# filename is a different dataset, and the name would hide that.
-DATA_SHA="$( { sha "${SEQ}"; sha "${UTIL}"; } | sha | cut -c1-16 || true)"
+# filename is a different dataset, and the name would hide that. The "c2:"
+# scheme, shared with run.sh, gives the same value on Windows and macOS; see
+# tools/dataset_digest.sh. Until 2026-11-28 this line wrote a bare hex value of
+# the raw bytes, which differed on the Windows machine because its datasets
+# carry CRLF; and its `|| true` would have recorded an empty identity on failure.
+. "${ROOT}/tools/dataset_digest.sh"
+DATA_SHA="$(dataset_digest "${SEQ}" "${UTIL}")" \
+  || { echo "could not compute the dataset identity; nothing was run" >&2; exit 1; }
+# The value the old line would have recorded, kept only so the duplicate-run
+# guard below still recognises runs written before c2. It is never recorded.
+DATA_SHA_OLD="$( { sha "${SEQ}"; sha "${UTIL}"; } | sha | cut -c1-16 || true)"
 # Code identity by the bytes of every class file. `git_commit` cannot serve
 # here — this tree is not under version control, so it records "unknown".
 CODE_SHA="$(find "${CLASSES}" -name '*.class' -type f -exec shasum -a 256 {} \; 2>/dev/null \
             | awk '{print $1}' | sort | sha | cut -c1-16 || true)"
 CMDLINE="${SCENARIO} ${DATASET}${*:+ $*}"
 RUN_KEY="$(printf '%s|%s|%s' "${CMDLINE}" "${DATA_SHA}" "${CODE_SHA}" | sha | cut -c1-16)"
+RUN_KEY_OLD="$(printf '%s|%s|%s' "${CMDLINE}" "${DATA_SHA_OLD}" "${CODE_SHA}" | sha | cut -c1-16)"
 
 # `|| true` is load-bearing: grep exits 1 when nothing matches, and under
 # `set -e -o pipefail` that killed the script silently — no output, no run, no
 # error. A guard that fails closed and says nothing is worse than no guard.
-PRIOR="$(grep -ls "\"run_key\": \"${RUN_KEY}\"" "${RESULTS_DIR}"/*/run_meta.json 2>/dev/null | head -1 || true)"
+# Either key: a run written before c2 carries the key built from the old value.
+PRIOR="$(grep -lsE "\"run_key\": \"(${RUN_KEY}|${RUN_KEY_OLD})\"" "${RESULTS_DIR}"/*/run_meta.json 2>/dev/null | head -1 || true)"
 if [[ -n "${PRIOR}" && "${FORCE}" -eq 0 ]]; then
   echo "This run already exists -- same scenario, flags, data and code." >&2
   echo "  ran at : $(dirname "${PRIOR}")" >&2

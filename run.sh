@@ -159,14 +159,22 @@ done
 # measured quantities instead. Reading from stdin makes the tool print "-" in
 # place of the path, so only bytes reach the digest.
 #
-# The "c1:" prefix marks the scheme. Artifacts written before this change carry
-# a bare hex digest computed the old way, and the two are not comparable; the
-# prefix makes that visible instead of looking like the data changed.
-DATA_SHA="c1:$( { $SHA < "${SEQ}"; $SHA < "${SEQ%.seq}.util"; } | $SHA | cut -c1-16 )"
+# The prefix marks the scheme. "c1:" (above, until 2026-11-28) still depended on
+# the operating system: the raw bytes included CRLF on the Windows machine, and
+# the hashed lines included Git Bash's " *-" marker. "c2:" removes carriage
+# returns and hashes only the hex digests, so one dataset has one identity on
+# every machine. The scheme and its reasons live in tools/dataset_digest.sh.
+. "${ROOT}/tools/dataset_digest.sh"
+DATA_SHA="$(dataset_digest "${SEQ}" "${SEQ%.seq}.util")" \
+  || { echo "could not compute the dataset identity; nothing was run" >&2; exit 1; }
+# The c1 value this machine would have recorded, kept only so the duplicate-run
+# guard below still recognises runs written under c1. It is never recorded.
+DATA_SHA_C1="c1:$( { $SHA < "${SEQ}"; $SHA < "${SEQ%.seq}.util"; } | $SHA | cut -c1-16 )"
 CODE_SHA="$(find "${CLASSES}" -name '*.class' -type f -exec $SHA {} \; 2>/dev/null \
             | awk '{print $1}' | sort | $SHA | cut -c1-16)"
 CMDLINE="${EXPERIMENT} ${DATASET}${*:+ $*}"
 RUN_KEY="$(printf '%s|%s|%s' "${CMDLINE}" "${DATA_SHA}" "${CODE_SHA}" | $SHA | cut -c1-16)"
+RUN_KEY_C1="$(printf '%s|%s|%s' "${CMDLINE}" "${DATA_SHA_C1}" "${CODE_SHA}" | $SHA | cut -c1-16)"
 
 # Refuse a run that has already been done: same experiment, same flags, same data,
 # same code. Repeating it only produces a second number for a question already
@@ -177,7 +185,8 @@ if [ "${IUOO_FORCE:-}" != "1" ]; then
   # starts, and matching on it alone would lock out the retry -- which is the
   # failure this guard exists to avoid, arriving from the other direction.
   prior=""
-  for candidate in $(grep -ls "\"run_key\": \"${RUN_KEY}\"" "${OUT}"/*/run_meta.json 2>/dev/null); do
+  # Either key: a run written before c2 carries the key built from its c1 value.
+  for candidate in $(grep -lsE "\"run_key\": \"(${RUN_KEY}|${RUN_KEY_C1})\"" "${OUT}"/*/run_meta.json 2>/dev/null); do
     results="$(dirname "${candidate}")/raw_results.csv"
     if [ -s "${results}" ]; then prior="${candidate}"; break; fi
   done

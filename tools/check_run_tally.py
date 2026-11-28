@@ -44,6 +44,7 @@ def repetitions_of(meta):
 UNREADABLE = []
 REPAIRED = []
 LEGACY_HASH = []
+C1_HASH = []
 
 # Runs written before 2026-08-16 put Windows paths into JSON without escaping the
 # backslash, so those files are not valid JSON and every reader drops them. That
@@ -96,8 +97,15 @@ def load(root):
         # property of the data, so it is counted and reported: otherwise a clean
         # tally would be read as "everything agreed" when the comparison could not
         # have happened at all.
+        # The "c1:" scheme dropped the path but still depended on the operating
+        # system (CRLF on the Windows machine, Git Bash's " *-" marker), so a c1
+        # run from Windows and one from macOS on identical data fall into two
+        # groups. "c2:" (tools/dataset_digest.sh) is the same on both. Both
+        # older kinds are counted rather than dropped in silence.
         digest_of_data = str(meta.get("dataset_sha256", "?"))
-        if not digest_of_data.startswith("c1:"):
+        if digest_of_data.startswith("c1:"):
+            C1_HASH.append(os.path.basename(path))
+        elif not digest_of_data.startswith("c2:"):
             LEGACY_HASH.append(os.path.basename(path))
         identity = (
             dataset,
@@ -186,7 +194,7 @@ def inspect(roots):
     return dict(runs=len(runs), identities=len(by_identity), compared_cells=compared_cells,
                 compared_pairs=compared_pairs, dropped_reference=dropped_reference,
                 disagreements=disagreements, unreadable=list(UNREADABLE),
-                repaired=list(REPAIRED), legacy_hash=list(LEGACY_HASH),
+                repaired=list(REPAIRED), legacy_hash=list(LEGACY_HASH), c1_hash=list(C1_HASH),
                 duplicates=duplicates, mislabelled=mislabelled)
 
 
@@ -194,6 +202,7 @@ def report(roots, quiet=False):
     UNREADABLE.clear()
     REPAIRED.clear()
     LEGACY_HASH.clear()
+    C1_HASH.clear()
     r = inspect(roots)
     if not quiet:
         for dataset, cell, ranked in r["disagreements"]:
@@ -220,6 +229,8 @@ def report(roots, quiet=False):
         print(f"  runs dropped, reference off : {r['dropped_reference']}")
         print(f"  runs on a path-folded hash  : {len(r['legacy_hash'])}  "
               f"(cannot be compared across paths; exclusion is structural)")
+        print(f"  runs on an OS-dependent hash: {len(r['c1_hash'])}  "
+              f"(c1: comparable only with runs from the same operating system)")
         print(f"  metadata repaired in memory : {len(r['repaired'])}  (unescaped Windows paths; artifacts untouched)")
         print(f"  runs with unreadable metadata: {len(r['unreadable'])}")
         for run_id, kind, detail in r["unreadable"][:3]:

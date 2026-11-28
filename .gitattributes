@@ -6,8 +6,15 @@
 # disagree about which data produced a number, for no reason but a checkout rule.
 # The same applies to result files, where a line ending has already once been the
 # only surviving evidence of which run wrote a file.
-datasets/*.seq  -text
-datasets/*.util -text
+# The top-level databases are text with LF line endings everywhere. They used
+# to be "-text", which keeps whatever bytes arrive; "text eol=lf" also refuses to
+# let a CRLF copy into the index and checks out LF even where core.autocrlf is
+# set. The release databases are not tracked at all -- datasets/pull.sh writes
+# them -- so this rule does not reach those; tools/spmf_release_to_internal.py
+# writes LF itself, and the recorded dataset identity ("c2:", see
+# tools/dataset_digest.sh) ignores carriage returns either way.
+datasets/*.seq  text eol=lf
+datasets/*.util text eol=lf
 results/**      -text
 iuno-results/** -text
 results-invariant/** -text
