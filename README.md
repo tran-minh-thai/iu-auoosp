@@ -1106,11 +1106,12 @@ python3 tools/test_emit_missing_runs.py
 
 ## Commit identifiers recorded in results
 
-The history of this repository was rewritten once, before it was made public, to
-remove machine paths and material from a repository without a licence (see the next
-section). Every commit received a new identifier. The `git_commit` field of results
-written before that rewrite holds the old identifier; `COMMIT_MAP.tsv` gives the new
-one for each of the 135 commits (`old_commit<TAB>new_commit`).
+The history of this repository was rewritten twice: on 2026-09-25, to remove a path
+into a temporary directory from 96 artifact files, and on 2026-11-28, before it was
+made public, to remove machine paths and material from a repository without a
+licence (see the next section). The `git_commit` field of results written before a
+rewrite holds an old identifier; `COMMIT_MAP.tsv` (`old_commit<TAB>new_commit<TAB>subject`)
+maps every old identifier from either rewrite to the commit of the current history.
 
 ## Third-party material
 

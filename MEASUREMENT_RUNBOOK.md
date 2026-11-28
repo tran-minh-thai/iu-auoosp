@@ -8,14 +8,20 @@ saying which version a run used.
 The runbook lives in the repository for the same reason the code does. Sessions
 already completed are not repeated here; the run log records them.
 
-## First: resynchronise after the history rewrite (2026-09-25)
+## First: resynchronise after a history rewrite (2026-09-25, 2026-11-28)
 
-On 2026-09-25 commits 62 to 112 of `main` were rewritten to remove an absolute
-path from 96 artifact files, and the GitHub repository was deleted and created
-again. Nothing else in those commits changed; `COMMIT_MAP.tsv` pairs each old
-hash with its new one. A checkout made before that date still holds the old
-commits, and every command below this section starts with `git pull`, so
-**do this once before anything else**.
+The history of `main` was rewritten twice, and both times the GitHub repository
+was deleted and created again:
+
+- 2026-09-25: commits 62 to 112, to remove an absolute path from 96 artifact files;
+- 2026-11-28, before the repository was made public: **every** commit, to replace
+  machine home directories with `<home>` in artifacts and logs, and to drop material
+  taken from a repository without a licence.
+
+Messages, authors, dates and the final tree were kept; `COMMIT_MAP.tsv` maps every
+old hash from either rewrite to the current one. A checkout made before
+2026-11-28 still holds the old commits, and every command below this section
+starts with `git pull`, so **do this once before anything else**.
 
 **Symptoms.** `git pull` stops with *"Need to specify how to reconcile divergent
 branches"*, or with merge conflicts in `results-probe/` and `datasets/`. If it
@@ -84,9 +90,28 @@ For each one: if it holds work of its own, cherry-pick that work onto `main` as
 above; then delete it (`git branch -D <name>`, or `git tag -d <name>`) and run
 the previous block again.
 
-If `git pull` had already succeeded because this machine pulls with rebase
-(`pull.rebase=true`), git dropped the old commits itself: run only the last
-block. Commit hashes this runbook quotes from before 2026-09-25, such as the one
+After the 2026-11-28 rewrite, two more steps, still in Git Bash in the checkout.
+The `baby` databases are no longer stored in the repository (their source
+publishes no licence), so the reset above removed them; rebuild them from the
+authors' file, which the tool downloads and checks byte for byte:
+
+```bash
+python tools/build_baby.py
+```
+
+Commits put back with `cherry-pick` were written by the old code, which recorded
+absolute paths. Before publishing them, replace the home directory in the files
+they touch; the command prints what it changed, and those changes are committed:
+
+```bash
+git diff --name-only origin/main HEAD | tr '\n' '\0' | xargs -0 -r python tools/scrub_local_paths.py --in-place
+git commit -am "Replace the home directory in carried-over results" || true
+```
+
+After the 2026-09-25 rewrite only: if `git pull` had already succeeded because
+this machine pulls with rebase (`pull.rebase=true`), git dropped the old commits
+itself, so only the last block was needed. After 2026-11-28 every commit differs,
+so a rebase stops on conflicts instead: abort it and follow the steps above. Commit hashes this runbook quotes from before 2026-09-25, such as the one
 in the section below, resolve through `COMMIT_MAP.tsv`.
 
 ## One command runs all of it

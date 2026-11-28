@@ -50,9 +50,9 @@ refuse_if_history_was_rewritten () {
   if [ -n "${gate_found}" ]; then
     gate_count="$(echo "${gate_found}" | wc -l | tr -d ' ')"
     echo "REFUSED: HEAD still contains ${gate_count} of the ${gate_rewritten} commits the" >&2
-    echo "2026-09-25 history rewrite removed, for example:" >&2
+    echo "history rewrites (2026-09-25, 2026-11-28) removed, for example:" >&2
     echo "${gate_found}" | head -3 | sed 's/^/  /' >&2
-    echo "Publishing would put them back on GitHub. This checkout predates the" >&2
+    echo "Publishing would put them back on GitHub. This checkout predates a" >&2
     echo "rewrite: follow ${gate_section}," >&2
     echo "then run this again. Nothing was published." >&2
     exit "${gate_code}"
