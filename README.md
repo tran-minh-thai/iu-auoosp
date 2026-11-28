@@ -1104,6 +1104,14 @@ python3 tools/test_analyze_suite.py
 python3 tools/test_emit_missing_runs.py
 ```
 
+## Commit identifiers recorded in results
+
+The history of this repository was rewritten once, before it was made public, to
+remove machine paths and material from a repository without a licence (see the next
+section). Every commit received a new identifier. The `git_commit` field of results
+written before that rewrite holds the old identifier; `COMMIT_MAP.tsv` gives the new
+one for each of the 135 commits (`old_commit<TAB>new_commit`).
+
 ## Third-party material
 
 <https://github.com/wuc567/Pattern-Mining> publishes no licence, so no code or curated
