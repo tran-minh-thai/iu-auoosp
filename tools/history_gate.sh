@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Refuse to publish a history that still contains commits the 2026-09-25
 # rewrite removed. Shared by push_results.sh, the one script that runs git push.
 #

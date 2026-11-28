@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Builds ``foodmart`` into the internal format as one time-ordered sequence.
 
 Why this file and not ``spmf_to_internal``. That module reads SPMF's quantitative

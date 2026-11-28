@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Inject faults into check_artifact_metadata.py and check that it catches each one.
 
 The checker once defaulted to a relative "results" directory that exists

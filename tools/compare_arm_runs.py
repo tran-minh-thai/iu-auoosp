@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Compare two ablation runs of the same dataset, arm by arm.
 
 An ablation run reports, for each arm, the wall time of that arm over the wall

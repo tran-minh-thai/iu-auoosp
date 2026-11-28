@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Generate the README sections that list experiments, scenarios, defaults, constants and data.
 
     python3 tools/readme_tables.py              # rewrite the generated sections of README.md
@@ -305,7 +306,7 @@ TREE_MEANING = {
     "tierB": "transaction databases converted from SPMF",
     "uci": "Online Retail with recovered quantities",
     "coverage": "raw depth tracks and the scripts that build genome sets from them",
-    "maue": "the baseline authors' own datasets, converted unchanged",
+    "maue": "checksums and build script only; fetch_upstream.sh downloads the MAUE-Miner data",
 }
 
 

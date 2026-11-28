@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Fetch the shared HUSPM databases into this directory.
 #
 # The databases are attached to releases rather than tracked in git, so cloning

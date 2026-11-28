@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.cli;
 
 import iuauoosp.compare.RankingComparison;
@@ -235,7 +236,7 @@ public final class RunThresholdMiss {
                         measured, Map.of("machine_invariant", true));
             }
         }
-        System.out.println("raw_results=" + runDir.resolve("raw_results.csv").toAbsolutePath());
+        System.out.println("raw_results=" + RunMetadata.portable(runDir.resolve("raw_results.csv")));
     }
 
     private RunThresholdMiss() {

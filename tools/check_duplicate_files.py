@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Refuse a source file that exists in two directories at once.
 
 Two copies of one file drift, and the drift is silent: the copy that is edited

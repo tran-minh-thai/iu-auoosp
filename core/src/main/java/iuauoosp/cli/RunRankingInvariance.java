@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.cli;
 
 import iuauoosp.compare.RankingComparison;
@@ -338,7 +339,7 @@ public final class RunRankingInvariance {
                             "alphabet_size", db.characteristics().alphabetSize()),
                     measured, Map.of("machine_invariant", true));
         }
-        System.out.println("raw_results=" + runDir.resolve("raw_results.csv").toAbsolutePath());
+        System.out.println("raw_results=" + RunMetadata.portable(runDir.resolve("raw_results.csv")));
     }
 
     /** Exact |O_i(P)| by dynamic programming inside the span window. */

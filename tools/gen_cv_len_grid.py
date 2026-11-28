@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """A two-way grid: within-item cv x sequence length.
 
 WHY THIS GRID, and why NOT a grid of cv x evenness (planned, then dropped):

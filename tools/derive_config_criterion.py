@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """SC48 - which measurable property of a database predicts which configuration to use.
 
 The ablation says different things on different databases, and not by a little:

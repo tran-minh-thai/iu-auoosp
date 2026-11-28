@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Fetch the baseline authors' own datasets from their repository.
 #
 # These files are not redistributed here. They are the authors' work, published

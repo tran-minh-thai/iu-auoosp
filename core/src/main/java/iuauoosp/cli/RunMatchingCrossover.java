@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.cli;
 
 import iuauoosp.index.PositionDictionary;
@@ -134,7 +135,7 @@ public final class RunMatchingCrossover {
                         measured, timings);
             }
         }
-        System.out.println("raw_results=" + runDir.resolve("raw_results.csv").toAbsolutePath());
+        System.out.println("raw_results=" + RunMetadata.portable(runDir.resolve("raw_results.csv")));
     }
 
     /**

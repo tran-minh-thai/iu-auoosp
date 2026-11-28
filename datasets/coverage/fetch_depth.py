@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Pull per-base coverage for wuhCor1 (= NC_045512.2) out of the UCSC bigWig API.
 
 The API returns run-length intervals, not one row per base, so positions the

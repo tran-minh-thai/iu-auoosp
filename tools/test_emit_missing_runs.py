@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Inject faults into emit_missing_runs.py and check that it catches each one.
 
 A checker nobody has injected a fault into has not been shown to catch anything.

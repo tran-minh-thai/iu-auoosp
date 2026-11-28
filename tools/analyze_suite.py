@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Read a finished suite and print what it does and does not establish.
 
 Point it at one suite, a results tree the dedicated machine published:

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.cli;
 
 import iuauoosp.compare.RankingComparison;
@@ -173,7 +174,7 @@ public final class RunRankingMargin {
                         measured, Map.of("machine_invariant", true));
             }
         }
-        System.out.println("raw_results=" + runDir.resolve("raw_results.csv").toAbsolutePath());
+        System.out.println("raw_results=" + RunMetadata.portable(runDir.resolve("raw_results.csv")));
     }
 
     /** Pooled patterns whose score lies within {@code tolerance} of the k-th score. */

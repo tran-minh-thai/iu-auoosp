@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Dataset identity recorded as dataset_sha256 in run_meta.json, shared by run.sh
 # and scenarios/run_scenario.sh.
 #

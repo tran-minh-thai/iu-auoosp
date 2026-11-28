@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.cli;
 
 import iuauoosp.baseline.HanpIuGreedy;
@@ -202,8 +203,8 @@ public final class RunNonOverlapBaselines {
         System.out.println("No timing here. The three external arms (HANP-Miner, HUP-Miner,");
         System.out.println("HAOP-Miner) run as separate processes and need the timing rules on");
         System.out.println("a dedicated machine; they are NOT run here.");
-        System.out.println("raw_results=" + runDir.resolve("raw_results.csv").toAbsolutePath());
-        System.out.println("common_pool=" + runDir.resolve("common_pool.csv").toAbsolutePath());
+        System.out.println("raw_results=" + RunMetadata.portable(runDir.resolve("raw_results.csv")));
+        System.out.println("common_pool=" + RunMetadata.portable(runDir.resolve("common_pool.csv")));
     }
 
     /**

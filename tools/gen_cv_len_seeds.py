@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Five seeds for every cell of the within-item cv x sequence length grid.
 
 WHY: at first each cell had one seed, so differences of 0.05-0.2 between cells could

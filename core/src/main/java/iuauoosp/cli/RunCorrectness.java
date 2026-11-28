@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.cli;
 
 import iuauoosp.index.PositionDictionary;
@@ -240,8 +241,8 @@ public final class RunCorrectness {
         }
 
         System.out.println();
-        System.out.println("ilp_instances=" + ilpInstances.toAbsolutePath() + "  (" + ilpExported + " instances)");
-        System.out.println("raw_results=" + runDir.resolve("raw_results.csv").toAbsolutePath());
+        System.out.println("ilp_instances=" + RunMetadata.portable(ilpInstances) + "  (" + ilpExported + " instances)");
+        System.out.println("raw_results=" + RunMetadata.portable(runDir.resolve("raw_results.csv")));
     }
 
     /**

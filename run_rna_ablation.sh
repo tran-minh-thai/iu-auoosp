@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # The ablation the two genome databases still need, in one run each.
 #
 #   bash run_rna_ablation.sh

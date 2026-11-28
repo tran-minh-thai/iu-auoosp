@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Refuse source that is not English, or that carries paper numbering.
 
 Published source is English-only, and it must not name a section, equation,

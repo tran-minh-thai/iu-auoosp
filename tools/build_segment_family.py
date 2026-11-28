@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Build a family that varies sequence length while holding everything else fixed.
 
 The configuration criterion has one axis it cannot identify. Every small-alphabet

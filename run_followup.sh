@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Two follow-up runs, sequential.
 #
 #   bash run_followup.sh

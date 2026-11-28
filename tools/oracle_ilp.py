@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Exact reference solver for WMNOS.
 
 Formulation. One binary variable per occurrence, one constraint per position:

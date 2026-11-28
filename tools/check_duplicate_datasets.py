@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Detects datasets that are the same sequence under two names.
 
 Why this exists. The dataset table listed eight Tier C datasets. Two of them, ``COV`` and

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.io;
 
 import iuauoosp.model.QDatabase;

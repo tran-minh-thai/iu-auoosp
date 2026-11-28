@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Data generation: Tier D synthetic sequences and Tier C utility assignment.
 
 Determinism rules, both learned the hard way and both enforced here:

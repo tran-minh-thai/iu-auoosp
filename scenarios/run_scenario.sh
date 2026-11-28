@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Runs one scenario. Invoke through the interpreter (bash run_scenario.sh ...)
 # rather than as ./run_scenario.sh: the executable bit does not survive zip
 # archives or synced drives, and a permission error on someone else's machine is

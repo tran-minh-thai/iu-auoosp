@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Second rough library, from a source unrelated to the SARS-CoV-2 tracks: bacterial
 # ribosome profiling, aligned here from raw reads rather than taken from a browser
 # track.  Doing the alignment locally is the point — it is what makes the quantity

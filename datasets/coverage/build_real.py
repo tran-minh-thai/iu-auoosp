@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Build IU-AUNOSP datasets whose internal utility is measured, not generated.
 
 Only the quantity column changes.  The item sequence and the external-utility

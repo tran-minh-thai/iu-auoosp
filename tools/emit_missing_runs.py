@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Emit the commands for the cells that have not been measured yet.
 
 Read, do not hand-write. The list of missing cells changes every time an

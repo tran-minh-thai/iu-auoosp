@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.model;
 
 import java.util.List;

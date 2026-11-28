@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Per-base depth straight from single-sample alignments, which is the only way to
 # get a quantity that has not been averaged across samples.  Both files are read
 # over HTTPS through their index, so only the requested slice is transferred —

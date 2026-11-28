@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """One index over every experiment artifact, and a consistency report on it.
 
 Three trees hold results, written over months by two machines through several

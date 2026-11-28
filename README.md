@@ -21,9 +21,9 @@ condition can credit a pattern with more utility than the sequence contains.
 
 ## Licence
 
-MIT, see [`LICENSE`](LICENSE), for everything in this repository except the
-third-party material listed at the end of this file, which the MIT licence does not
-cover.
+MIT, see [`LICENSE`](LICENSE). What the experiments need from other authors'
+repositories is downloaded rather than included; see the section on third-party
+material at the end of this file.
 
 ## What is here
 
@@ -225,7 +225,7 @@ Every experiment `run.sh` knows, with the command that runs it (generated from
 | `bound-criterion` | `RunBoundCriterion` | is the a priori bound usable | `bash run.sh bound-criterion <dataset>` |
 | `regime-probe` | `RunProbes` | which regime makes the gap large | `bash run.sh regime-probe <dataset>` |
 | `adaptive-selector` | `RunAdaptiveSelector` | adaptive selector, three exact routes | `bash run.sh adaptive-selector <dataset>` |
-| `external-baseline` | `RunExternalBaseline` | comparison against MAUE-Miner | `bash run.sh external-baseline <dataset> --maue-sequences <maue-sequences> --maue-utilities <maue-utilities>` |
+| `external-baseline` | `RunExternalBaseline` | comparison against an external baseline (TKUS) | `bash run.sh external-baseline <dataset>` |
 | `dataset-profile` | `RunDatasetTable` | size, alphabet, quantity spread, roughness | `bash run.sh dataset-profile <dataset>` |
 | `traversal-baseline` | `RunTraversalBaseline` | queue-traversal baseline: time and memory vs k, span, size | `bash run.sh traversal-baseline <dataset>` |
 <!-- generated:experiments:end -->
@@ -537,7 +537,7 @@ Every flag each runner reads, with its default (generated from the runners). A
 </details>
 
 <details>
-<summary>`external-baseline` (RunExternalBaseline): 19 flags</summary>
+<summary>`external-baseline` (RunExternalBaseline): 15 flags</summary>
 
 | flag | default |
 |---|---|
@@ -556,10 +556,6 @@ Every flag each runner reads, with its default (generated from the runners). A
 | `--max-pattern-length` | `4` |
 | `--baseline-classes` | `"/tmp/tkus-classes"` |
 | `--timeout-seconds` | `600` |
-| `--maue-sequences` | `required` |
-| `--maue-utilities` | `required` |
-| `--min-eau` | `"1500"` |
-| `--max-time-seconds` | `10800` |
 
 </details>
 
@@ -1007,19 +1003,9 @@ bash run.sh ranking-invariance   <dataset>    # the invariance certificate
 bash run.sh bound-criterion      <dataset>    # whether the a priori bound is usable
 ```
 
-Comparison against MAUE-Miner needs its data and its shipped configuration:
-
-```
-bash datasets/fetch_upstream.sh
-bash run.sh external-baseline SDB6 \
-  --maue-sequences datasets/upstream/maue/SDB6.txt \
-  --maue-utilities datasets/upstream/maue/SDB6_NoExt.txt \
-  --min-eau 1500 --max-time-seconds 10800 --repetitions 5
-```
-
-Read [`third_party/maue/PORT_NOTICE.md`](third_party/maue/PORT_NOTICE.md) before
-using that comparison for anything: the port exists only to make a timing comparison
-possible, and it must not be used for claims about what the original computes.
+A timing comparison against MAUE-Miner was made during development with a Java port
+of the authors' code. That code is published without a licence, so the port is not
+distributed here; see [`third_party/maue/NOTICE.md`](third_party/maue/NOTICE.md).
 
 ## The whole suite at once
 
@@ -1120,16 +1106,21 @@ python3 tools/test_emit_missing_runs.py
 
 ## Third-party material
 
-The MIT licence of this repository does not extend to the following, which remain
-the work of their authors:
+<https://github.com/wuc567/Pattern-Mining> publishes no licence, so no code or curated
+data from it is redistributed here. The one exception is factual: the genome
+sequences under `datasets/nettree/` (COV, DNA1 to DNA3, SARS2, VIRUS1, VIRUS2 and the
+databases built on them) were converted from the sequence files in HANP-Miner's
+`DataSet` folder at commit `e39c27e`. They are segments of public reference genomes
+(COV is the SARS-CoV-2 reference NC_045512.2, 29,903 bases); the quantities on them
+come from the public depth tracks named in `datasets/coverage/`. Everything else the
+experiments need from that repository is downloaded and converted by scripts here:
 
-- `core/src/main/java/iuauoosp/baseline/MauePort.java`, a port of MAUE-Miner; see
-  [`third_party/maue/PORT_NOTICE.md`](third_party/maue/PORT_NOTICE.md).
-- The excerpt of HAOP-Miner's `no_que` routine in `third_party/haop/rf_probe.py`; see
-  [`third_party/haop/NOTICE.md`](third_party/haop/NOTICE.md).
-- The MAUE-Miner datasets under `datasets/maue/`, converted unchanged from the
-  authors' files.
+- `baby` (HANP-Miner's `DataSet/baby.txt`, pinned): `python3 tools/build_baby.py`
+  rebuilds `datasets/nettree/baby*` byte for byte (checked against the files the
+  results were measured on).
+- the MAUE-Miner datasets `SDB2` to `SDB8`: `bash datasets/fetch_upstream.sh`.
+- HAOP-Miner's `common.py`, which `third_party/haop/rf_probe.py` calls unmodified;
+  see [`third_party/haop/NOTICE.md`](third_party/haop/NOTICE.md).
 
-All three come from <https://github.com/wuc567/Pattern-Mining>, which publishes no
-licence. `datasets/fetch_upstream.sh` downloads the authors' original files from that
-repository rather than from here.
+The MAUE-Miner Java port used during development is not distributed; see
+[`third_party/maue/NOTICE.md`](third_party/maue/NOTICE.md).

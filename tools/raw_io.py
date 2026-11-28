@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Reading raw result files and run metadata.
 
 Every table and figure gets its run-describing parameters from ``run_meta.json``

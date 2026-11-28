@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """SC44 - is the measure sound? How far can a selection rule exceed what exists?
 
 SC43 established that the three compatibility conditions give different values.

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """SC47 - audit of the complexity claims made about the three conditions.
 
 Three claims have been written into code comments, the scenario registry and a
@@ -221,7 +222,8 @@ def main(argv):
         "run_id": run_id, "scenario": "SC47",
         "title": "Audit of the complexity claims about the three conditions",
         "measurement_class": "proposition check; machine-invariant, no timing",
-        "tool": tool, "tool_sha256": digest.hexdigest()[:16],
+        "tool": os.path.relpath(tool, os.path.dirname(os.path.dirname(tool))).replace(os.sep, "/"),
+        "tool_sha256": digest.hexdigest()[:16],
         "python_version": sys.version.split()[0], "cmdline": " ".join(argv),
         "seed": options.seed, "fault_injected": options.inject_fault,
         "started_at": datetime.now(timezone.utc).isoformat(),

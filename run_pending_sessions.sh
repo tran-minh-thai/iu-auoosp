@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Pull, build and run every session that is still owed, one after another.
 #
 # Sequential on purpose. Two runs once overlapped for their whole duration and

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.cli;
 
 import iuauoosp.instrument.Counters;
@@ -108,7 +109,7 @@ public final class RunScenario {
 
         System.out.println("repetitions=" + measuredRuns + "  wall=" + measured.cell() + " ms");
         System.out.println("run_id=" + metadata.runId());
-        System.out.println("raw_results=" + runDir.resolve("raw_results.csv").toAbsolutePath());
+        System.out.println("raw_results=" + RunMetadata.portable(runDir.resolve("raw_results.csv")));
     }
 
     /**

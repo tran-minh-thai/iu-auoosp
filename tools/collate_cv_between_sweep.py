@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Collates the extended cv_between sweep into one citable run.
 
 The sweep is thirty separate ``RunGate`` runs plus a generator manifest. The

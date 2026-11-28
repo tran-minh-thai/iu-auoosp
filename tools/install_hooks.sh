@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Point this clone's hooks at tools/hooks, and prove the result fires.
 #
 #   bash tools/install_hooks.sh

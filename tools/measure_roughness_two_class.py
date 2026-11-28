@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Test local roughness as a TWO-CLASS separator, not as a cross-database ranker.
 
 The data catalogue established that the roughness statistic separates smooth

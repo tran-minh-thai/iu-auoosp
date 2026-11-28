@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Convert a shared-release database pair into the format this loader reads.
 
 The two conventions carry the same model with different syntax, so this is a

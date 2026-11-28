@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Writes the quantity-structure columns of the dataset table as a standard raw result.
 
 Why this exists. The two coefficients of variation were measured with

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The dataset identity recorded as dataset_sha256, for readers.
 
 The runners compute it with tools/dataset_digest.sh; this is the same scheme in

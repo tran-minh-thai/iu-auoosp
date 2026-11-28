@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Decide, before any mining run, whether a dataset can exhibit the contribution.
 
 The measure of this problem separates from plain counting only when two

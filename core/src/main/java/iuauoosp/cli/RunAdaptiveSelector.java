@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.cli;
 
 import iuauoosp.compare.RankingComparison;
@@ -152,7 +153,7 @@ public final class RunAdaptiveSelector {
                         measured, Map.of("machine_invariant", false));
             }
         }
-        System.out.println("raw_results=" + runDir.resolve("raw_results.csv").toAbsolutePath());
+        System.out.println("raw_results=" + RunMetadata.portable(runDir.resolve("raw_results.csv")));
     }
 
     private static double share(Map<String, Long> routes, String key, long total) {

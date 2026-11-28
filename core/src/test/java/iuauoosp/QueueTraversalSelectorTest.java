@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp;
 
 import iuauoosp.model.Constraints;
@@ -25,9 +26,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * extension against hand-checked cases.
  *
  * <p>The reference is not this port and not a model of it: the expected outputs
- * were produced by the upstream {@code no_que} routine (the verbatim copy kept in
- * {@code third_party/haop/rf_probe.py}) and
- * written to a fixture by {@code tools/make_queue_traversal_fixture.py}.
+ * were produced by the upstream {@code no_que} routine, called unmodified through
+ * {@code third_party/haop/rf_probe.py}, and written to a fixture by
+ * {@code tools/make_queue_traversal_fixture.py}.
  */
 class QueueTraversalSelectorTest {
 

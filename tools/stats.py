@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Aggregation rules for the experimental protocol.
 
 Two rules are enforced here rather than left to discipline:

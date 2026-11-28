@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.cli;
 
 import iuauoosp.instrument.Counters;
@@ -167,7 +168,7 @@ public final class RunPhaseBreakdown {
             System.out.println("WARNING: the checksum changed between repetitions, so these shares belong "
                     + "to DIFFERENT computations and must not be read as one breakdown.");
         }
-        System.out.println("raw_results=" + runDir.resolve("raw_results.csv").toAbsolutePath());
+        System.out.println("raw_results=" + RunMetadata.portable(runDir.resolve("raw_results.csv")));
     }
 
     private static double mean(List<Map<String, Object>> rows, String key) {

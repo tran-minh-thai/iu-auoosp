@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Convert the MAUE-Miner authors' two-file databases into this project's format.
 
 Their data is fetched, never redistributed, so it arrives in their layout and has

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Inject faults into the history gate, and run the runbook's resync commands.
 
 Two things are tested, both on synthetic repositories built to reproduce the

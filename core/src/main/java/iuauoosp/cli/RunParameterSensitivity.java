@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.cli;
 
 import iuauoosp.compare.RankingComparison;
@@ -180,7 +181,7 @@ public final class RunParameterSensitivity {
         System.out.println("No timing here: timing sensitivity is a separate scenario and is a probe.");
         System.out.println("The cv_q axis cannot be swept with a flag; re-run this scenario on the synthetic "
                 + "cvq*/cvb*.");
-        System.out.println("raw_results=" + runDir.resolve("raw_results.csv").toAbsolutePath());
+        System.out.println("raw_results=" + RunMetadata.portable(runDir.resolve("raw_results.csv")));
     }
 
     private RunParameterSensitivity() {

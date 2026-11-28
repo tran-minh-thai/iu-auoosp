@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Repair the two artifact faults that can be repaired, and refuse the rest.
 
 Two faults in the artifact trees are mechanical and provably lossless to fix:

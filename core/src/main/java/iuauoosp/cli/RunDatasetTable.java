@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.cli;
 
 import iuauoosp.index.PositionDictionary;
@@ -156,11 +157,11 @@ public final class RunDatasetTable {
                 measured.put("occurrences_per_length2_candidate", occ2);
                 measured.put("occurrences_per_length3_candidate", occ3);
 
-                out.writeRow(configuration, Map.of("source", base),
+                out.writeRow(configuration, Map.of("source", RunMetadata.portable(Path.of(base))),
                         measured, Map.of("machine_invariant", true));
             }
         }
-        System.out.println("raw_results=" + runDir.resolve("raw_results.csv").toAbsolutePath());
+        System.out.println("raw_results=" + RunMetadata.portable(runDir.resolve("raw_results.csv")));
     }
 
     /**

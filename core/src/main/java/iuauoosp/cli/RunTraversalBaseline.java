@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.cli;
 
 import iuauoosp.instrument.Counters;
@@ -197,7 +198,7 @@ public final class RunTraversalBaseline {
         System.out.println(measuring
                 ? "Times and memory are measurements of this machine; counters are machine-invariant."
                 : "Counters only. Re-run into the measurement tree for times and memory.");
-        System.out.println("raw_results=" + runDir.resolve("raw_results.csv").toAbsolutePath());
+        System.out.println("raw_results=" + RunMetadata.portable(runDir.resolve("raw_results.csv")));
     }
 
     // ---------------------------------------------------------------- design

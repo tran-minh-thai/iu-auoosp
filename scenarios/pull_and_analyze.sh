@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Pull whatever the dedicated machine has published, and read it.
 #
 #   bash scenarios/pull_and_analyze.sh

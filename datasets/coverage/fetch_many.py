@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Pull many per-base bigWig tracks so the roughness axis can be sampled.
 
 Positions the track never covers are recorded as 0 rather than dropped: a

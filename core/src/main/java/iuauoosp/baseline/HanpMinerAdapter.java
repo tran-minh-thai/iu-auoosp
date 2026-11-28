@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.baseline;
 
 import iuauoosp.model.Constraints;
@@ -126,7 +127,7 @@ public final class HanpMinerAdapter extends NettreePythonAdapter {
         Path patched = workingDirectory.resolve("HANP_Miner_patched.py");
         Files.writeString(patched, patchedText.toString());
         Files.writeString(workingDirectory.resolve("HANP_Miner_patch.txt"),
-                "Patched copy of " + source.toAbsolutePath() + "\n"
+                "Patched copy of " + iuauoosp.instrument.RunMetadata.portable(source) + "\n"
                         + "Upstream is read only and never modified.\n"
                         + "1. Replaced " + utilitySites + " hard-coded my_dict assignments with the "
                         + mapping.size() + " item utilities of this database.\n"

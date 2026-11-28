@@ -1,4 +1,5 @@
 @echo off
+REM SPDX-License-Identifier: MIT
 setlocal EnableExtensions
 title IUOO 14-arm ablation runner
 

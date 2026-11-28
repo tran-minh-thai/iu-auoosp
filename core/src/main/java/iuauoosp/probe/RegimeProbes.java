@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.probe;
 
 import iuauoosp.index.PositionDictionary;

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.measure;
 
 import iuauoosp.model.Pattern;

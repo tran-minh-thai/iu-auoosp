@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Build a quantitative sequence database from UCI Online Retail II.
 
 Unlike the copy circulating in the HUSPM literature, this keeps the *measured*
@@ -131,7 +132,9 @@ def main():
     median = statistics.median(quantities)
     report = {
         "name": args.name,
-        "source": str(pathlib.Path(args.source).resolve()),
+        # The file name, not the absolute path: the path carried the home directory of the machine
+        # that built the database, and the checksum below already identifies the file.
+        "source": pathlib.Path(args.source).name,
         "source_sha256": sha256_of(args.source),
         "quantity_protocol": "measured (UCI Quantity column, unmodified)",
         "external_utility_protocol": "measured (UCI Price column, median per StockCode)",

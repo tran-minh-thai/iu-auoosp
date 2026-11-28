@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Inject faults into analyze_suite.py's choice of suite and check each is caught.
 
 The fixture is built so that every wrong rule picks a different suite than the

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Every run_meta.json must be machine-readable, and must say where its code came from.
 
 This exists because a whole external suite arrived with 34 of its 38 metadata

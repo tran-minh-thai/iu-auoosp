@@ -32,6 +32,17 @@ datasets/*
 # file, checked before and after they were brought in.
 !datasets/nettree/
 !datasets/maue/
+# Built from wuc567/Pattern-Mining, which publishes no licence, rather than stored:
+# tools/build_baby.py writes the baby databases, datasets/fetch_upstream.sh the MAUE
+# data. Their checksum manifests stay tracked so a build is checked byte for byte.
+datasets/nettree/baby.*
+datasets/nettree/baby_flat.*
+!datasets/nettree/baby.sha256
+datasets/maue/SDB*
+datasets/tierD/ordershuf/baby_ordshuf.*
+datasets/tierD/ordershuf/SDB2_ordshuf.*
+datasets/tierD/shuffle/SDB2_shuf*
+datasets/tierD/shuffle/baby_shuf*
 !datasets/tierD/
 !datasets/tierB/
 !datasets/uci/

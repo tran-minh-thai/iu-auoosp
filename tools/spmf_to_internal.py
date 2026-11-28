@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Convert SPMF quantitative-sequence datasets into the internal format.
 
 The SPMF format stores one number per occurrence, ``item[utility]``, and that

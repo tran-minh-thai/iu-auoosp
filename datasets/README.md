@@ -19,10 +19,10 @@ regenerates this table):
 | tree | databases | files | manifest entries | size | what it is |
 |---|---|---|---|---|---|
 | `coverage/` | 0 | 44 | 36 | 19.2 MB | raw depth tracks and the scripts that build genome sets from them |
-| `maue/` | 7 | 30 | 28 | 0.1 MB | the baseline authors' own datasets, converted unchanged |
-| `nettree/` | 87 | 340 | 338 | 6.8 MB | genome databases with measured quantity |
+| `maue/` | 0 | 2 | 28 | 0.0 MB | checksums and build script only; fetch_upstream.sh downloads the MAUE-Miner data |
+| `nettree/` | 85 | 333 | 330 | 6.6 MB | genome databases with measured quantity |
 | `tierB/` | 8 | 27 | 24 | 40.6 MB | transaction databases converted from SPMF |
-| `tierD/` | 266 | 555 | 552 | 151.2 MB | generated probe families |
+| `tierD/` | 260 | 543 | 540 | 151.0 MB | generated probe families |
 | `uci/` | 1 | 4 | 3 | 5.8 MB | Online Retail with recovered quantities |
 | this directory | 6 | 12 | -- | -- | committed databases whitelisted by name, plus the shared release `v1.2.1-measured-quantity` that `pull.sh` fetches and git ignores |
 <!-- generated:trees:end -->
@@ -56,5 +56,7 @@ be made with `generate_two_point` in `tools/datagen.py`, whose spec records the 
 parameters as well and whose check regenerates twice and compares bytes rather than
 statistics.
 
-`maue/` holds the MAUE-Miner authors' own datasets, converted unchanged;
-`fetch_upstream.sh` downloads the originals from their repository.
+`maue/` holds only the build script and the checksums of the converted MAUE-Miner
+datasets: their repository publishes no licence, so `fetch_upstream.sh` downloads the
+originals and converts them. Likewise `nettree/baby*` is built by
+`python3 tools/build_baby.py` and checked against `nettree/baby.sha256`.

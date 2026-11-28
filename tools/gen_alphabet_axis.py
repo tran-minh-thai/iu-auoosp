@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """The alphabet axis, in the regime where `Yoochoose` sits.
 
 WHY: the two-variable criterion (within-item cv x sequence length) does NOT explain

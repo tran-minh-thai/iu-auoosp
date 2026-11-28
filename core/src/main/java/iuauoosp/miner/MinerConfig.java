@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.miner;
 
 import iuauoosp.measure.AverageUtility;

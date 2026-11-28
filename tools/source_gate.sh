@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # The source check as a gate, shared by run.sh, run_all_experiments.sh and
 # push_results.sh.
 #

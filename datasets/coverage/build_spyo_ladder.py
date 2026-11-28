@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Rebuild the bacterial ladder from the deeper alignment.
 
 The point of the extra reads is reach, not precision: at 1e6 reads no window was

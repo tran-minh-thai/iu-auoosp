@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """SC43 - separation between the nonoverlapping, one-off and disjoint conditions.
 
 Three conditions circulate in this literature under names that are easy to read

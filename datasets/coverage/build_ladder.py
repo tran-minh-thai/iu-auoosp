@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Build a roughness ladder from one measured coverage track.
 
 The knob is the resolution the track is read at: the quantity at a position is

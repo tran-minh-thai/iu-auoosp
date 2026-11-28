@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Run one experiment.
 #
 #   bash run.sh <experiment> <dataset> [extra flags...]
@@ -79,7 +80,7 @@ rank-shift             RunRankShift             which patterns move, and why
 bound-criterion        RunBoundCriterion        is the a priori bound usable
 regime-probe           RunProbes                which regime makes the gap large
 adaptive-selector      RunAdaptiveSelector      adaptive selector, three exact routes
-external-baseline      RunExternalBaseline      comparison against MAUE-Miner
+external-baseline      RunExternalBaseline      comparison against an external baseline (TKUS)
 dataset-profile        RunDatasetTable          size, alphabet, quantity spread, roughness
 traversal-baseline     RunTraversalBaseline     queue-traversal baseline: time and memory vs k, span, size
 "

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """The recorded dataset identity must not depend on the operating system.
 
     python3 tools/test_dataset_digest.py

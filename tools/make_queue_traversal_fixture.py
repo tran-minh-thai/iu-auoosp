@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Expected outputs of HAOP-Miner's queue traversal, for the Java port's test.
 
     python3 tools/make_queue_traversal_fixture.py            # rewrite the fixture
@@ -6,20 +7,11 @@
 
 WHERE THE REFERENCE COMES FROM. HAOP-Miner counts one-off occurrences with
 ``common.no_que`` (wuc567/Pattern-Mining/HAOP-Miner/Python/common.py). The upstream
-file is not in this repository. What is here is ``third_party/haop/rf_probe.py``,
-which carries ``no_que_traced``: the statements of the upstream routine unchanged
-apart from whitespace, with two changes -- the final queue-clearing loop removed
-and the queues returned alongside the count -- so the chosen occurrences can be
-read. When that probe ran, every instance went through both the upstream routine
-and the copy, and the run stopped on any difference in the count.
-
-This tool does not import that file, because its first import is the upstream
-module that is not here. It reads the file's syntax tree and executes exactly two
-function definitions from it, ``no_que_traced`` and ``selected_occurrences``,
-unchanged. The one piece it supplies itself is ``Creat_ptn``, which in the
-upstream code only builds the list of per-index slots; ``_slots`` below builds the
-same list (an object per pattern item with ``name`` and an empty ``que_pan``).
-That substitution is the whole of what is not upstream code.
+file carries no licence, so it is not in this repository. This tool imports it from
+the directory given by ``--upstream`` (default ``third_party/haop/``), refuses any
+file whose git blob id differs from the pinned one, and calls it unmodified through
+``third_party/haop/rf_probe.py``, which reads the chosen occurrences from the slot
+lists the routine filled. ``python3 tools/fetch_baselines.py`` downloads the file.
 
 WHAT IS GENERATED. Seeded random instances: sequences of length 1 to 24 over two
 to four letters, patterns of length 2 to 4. Length one is left out on purpose:
@@ -27,57 +19,53 @@ upstream ``no_que`` returns the sequence length for any length-one pattern, whic
 the Java port deliberately does not reproduce.
 """
 import argparse
-import ast
+import hashlib
+import importlib
 import os
 import random
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PROBE = os.path.join(ROOT, "third_party", "haop", "rf_probe.py")
+PROBE_DIR = os.path.join(ROOT, "third_party", "haop")
 FIXTURE = os.path.join(ROOT, "core", "src", "test", "resources", "queue_traversal_no_que.tsv")
-FUNCTIONS = ("no_que_traced", "selected_occurrences")
+# common.py at commit 0b3d4e51565abc1aff70c1c39f47785ad5c0d480 (2022-11-25), see third_party/haop/NOTICE.md.
+PINNED_BLOB = "8917323ab4ed75e4d00b616ac11b1e88e85c1287"
 SEED = 20260925
 INSTANCES = 3000
 
 
-class _Slot:
-    def __init__(self, name):
-        self.name = name
-        self.que_pan = []
+def _git_blob_id(data):
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
-def _slots(pattern):
-    """Stand-in for upstream Creat_ptn: one slot per pattern item."""
-    return [_Slot(c) for c in pattern]
+def load_probe(upstream):
+    common = os.path.join(upstream, "common.py")
+    if not os.path.isfile(common):
+        raise SystemExit(f"REFUSED: no {os.path.abspath(common)}. Fetch HAOP-Miner/Python with "
+                         f"tools/fetch_baselines.py and pass its directory with --upstream.")
+    blob = _git_blob_id(open(common, "rb").read())
+    if blob != PINNED_BLOB:
+        raise SystemExit(f"REFUSED: {os.path.abspath(common)} has blob id {blob}, "
+                         f"expected the pinned {PINNED_BLOB}")
+    os.environ["HAOP_UPSTREAM"] = os.path.abspath(upstream)
+    sys.path[:0] = [os.path.abspath(upstream), PROBE_DIR]
+    return importlib.import_module("rf_probe")
 
 
-def load_upstream_functions():
-    source = open(PROBE, encoding="utf-8").read()
-    tree = ast.parse(source, filename=PROBE)
-    wanted = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in FUNCTIONS]
-    found = sorted(n.name for n in wanted)
-    if found != sorted(FUNCTIONS):
-        raise SystemExit(f"REFUSED: {PROBE} defines {found}, expected {sorted(FUNCTIONS)}")
-    module = ast.Module(body=wanted, type_ignores=[])
-    namespace = {"__builtins__": __builtins__}
-    exec(compile(module, PROBE, "exec"), namespace)
-    return namespace["no_que_traced"], namespace["selected_occurrences"]
-
-
-def generate():
-    no_que_traced, selected_occurrences = load_upstream_functions()
+def generate(upstream):
+    probe = load_probe(upstream)
     rng = random.Random(SEED)
     lines = []
     for i in range(INSTANCES):
         letters = "ABCD"[:rng.randint(2, 4)]
         sequence = "".join(rng.choice(letters) for _ in range(rng.randint(1, 24)))
         pattern = "".join(rng.choice(letters) for _ in range(rng.randint(2, 4)))
-        count, queues = no_que_traced(sequence, _slots(pattern), len(pattern))
-        occurrences = selected_occurrences(pattern, sequence, queues, count)
+        count, queues = probe.run_no_que(sequence, pattern)
+        occurrences = probe.selected_occurrences(pattern, sequence, queues, count)
         rendered = ";".join(",".join(str(p) for p in o) for o in occurrences)
         lines.append(f"{i}\t{sequence}\t{pattern}\t{count}\t{rendered}")
-    header = ("# Generated by tools/make_queue_traversal_fixture.py from the no_que copy in\n"
-              "# third_party/haop/rf_probe.py. Do not edit.\n"
+    header = ("# Generated by tools/make_queue_traversal_fixture.py from HAOP-Miner's no_que\n"
+              "# (common.py blob " + PINNED_BLOB[:12] + "), called unmodified. Do not edit.\n"
               "# id\tsequence\tpattern\tcount\toccurrences (0-based positions)\n")
     return header + "\n".join(lines) + "\n"
 
@@ -85,8 +73,10 @@ def generate():
 def main(argv):
     ps = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ps.add_argument("--check", action="store_true", help="exit 1 if the fixture is stale")
+    ps.add_argument("--upstream", default=PROBE_DIR,
+                    help="directory holding their common.py at the pinned commit")
     options = ps.parse_args(argv[1:])
-    text = generate()
+    text = generate(options.upstream)
     counts = [int(line.split("\t")[3]) for line in text.splitlines() if line and not line.startswith("#")]
     summary = (f"{len(counts)} instances, {sum(1 for c in counts if c > 0)} with at least one "
                f"occurrence, {sum(counts)} occurrences in total")

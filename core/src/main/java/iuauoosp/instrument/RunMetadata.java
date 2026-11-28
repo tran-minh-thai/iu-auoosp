@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.instrument;
 
 import java.io.IOException;
@@ -166,6 +167,15 @@ public final class RunMetadata {
             StringBuilder sb = new StringBuilder("{\n");
             Map<String, Object> map = asMap();
             int i = 0;
+            int[] replaced = {0};
+            Map<String, Object> scrubbed = new LinkedHashMap<>();
+            for (Map.Entry<String, Object> e : map.entrySet()) {
+                Object v = e.getValue();
+                scrubbed.put(e.getKey(), v instanceof Number || v instanceof Boolean || v == null
+                        ? v : portableText(String.valueOf(v), replaced));
+            }
+            scrubbed.put("path_placeholders", replaced[0]);
+            map = scrubbed;
             for (Map.Entry<String, Object> e : map.entrySet()) {
                 sb.append("  \"").append(jsonEscape(e.getKey())).append("\": ");
                 Object v = e.getValue();
@@ -184,9 +194,50 @@ public final class RunMetadata {
     }
 
     /**
+     * A path as it may appear in an artifact or a log: the repository root is
+     * written {@code <repo>} and the user's home directory {@code <home>}.
+     *
+     * <p>Every runner recorded its input files with {@code toAbsolutePath()}, so
+     * each {@code run_meta.json} carried the home directory of the machine that
+     * wrote it, the development machine and the Windows measurement
+     * machine alike, and a public repository
+     * would have published both. The relative part is kept: it is what tells a
+     * reader which file was read.
+     */
+    public static String portable(Path path) {
+        return portableText(path.toAbsolutePath().toString(), new int[1]);
+    }
+
+    /** {@link #portable(Path)} applied to free text; {@code count[0]} grows by one per replacement. */
+    static String portableText(String text, int[] count) {
+        String out = text;
+        Path repository = GitBridge.repositoryRoot();
+        if (repository != null) {
+            out = replaceCounted(out, repository.toAbsolutePath().normalize().toString(), "<repo>", count);
+        }
+        String home = System.getProperty("user.home");
+        if (home != null && home.length() > 1) {
+            out = replaceCounted(out, Path.of(home).toAbsolutePath().normalize().toString(), "<home>", count);
+        }
+        return out;
+    }
+
+    private static String replaceCounted(String text, String prefix, String placeholder, int[] count) {
+        // Both separators: a Windows path may be written with either.
+        for (String form : new String[] {prefix, prefix.replace('\\', '/')}) {
+            int at;
+            while ((at = text.indexOf(form)) >= 0) {
+                text = text.substring(0, at) + placeholder + text.substring(at + form.length());
+                count[0]++;
+            }
+        }
+        return text;
+    }
+
+    /**
      * Escapes a value for JSON. The backslash must be handled first, and it is
      * the character that broke this file in practice: a suite run on Windows
-     * wrote {@code "<home>\..."} verbatim into every {@code run_meta.json},
+     * wrote a Windows path (drive letter, backslashes) verbatim into every {@code run_meta.json},
      * and 34 of 38 files were unparseable as a result. The previous version
      * escaped the double quote only, which is correct on POSIX paths and silently
      * wrong everywhere else — the provenance survived only because a human could
@@ -355,7 +406,7 @@ public final class RunMetadata {
          * directory. Where the operator stood when they typed the command is not
          * a property of the code that ran.
          */
-        private static Path repositoryRoot() {
+        static Path repositoryRoot() {
             try {
                 Path here = Path.of(RunMetadata.class.getProtectionDomain()
                         .getCodeSource().getLocation().toURI());

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Refuse a table cell whose verdict is the minority reading across runs.
 
 A cell measured more than once can come back two ways. Choosing the run that

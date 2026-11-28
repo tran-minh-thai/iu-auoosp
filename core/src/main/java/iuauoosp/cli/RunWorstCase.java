@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.cli;
 
 import iuauoosp.index.PositionDictionary;
@@ -185,7 +186,7 @@ public final class RunWorstCase {
                         : String.valueOf(firstRefusingSpan));
         System.out.println("Fallback on refusal: greedy earliest-finish, which always runs;");
         System.out.println("the 'greedy short' column is the price of that fallback, measured on the ANSWER, not on time.");
-        System.out.println("raw_results=" + runDir.resolve("raw_results.csv").toAbsolutePath());
+        System.out.println("raw_results=" + RunMetadata.portable(runDir.resolve("raw_results.csv")));
     }
 
     /**

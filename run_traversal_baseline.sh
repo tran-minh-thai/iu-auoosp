@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Time and peak memory of the queue-traversal baseline against the exact selector,
 # on the eleven databases of the ablation tables, along k, the span upper bound and
 # database size.

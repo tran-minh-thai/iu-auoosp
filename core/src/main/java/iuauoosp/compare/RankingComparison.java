@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.compare;
 
 import iuauoosp.instrument.Counters;

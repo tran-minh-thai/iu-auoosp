@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Publish a finished results directory to main.
 #
 #   bash push_results.sh /c/iuno-results

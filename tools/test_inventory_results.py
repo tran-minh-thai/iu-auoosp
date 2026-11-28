@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Inject faults into inventory_results.py and check that it catches each one.
 
 Six checks all reporting ok is worth nothing until each has been made to fail on

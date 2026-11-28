@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.cli;
 
 import iuauoosp.instrument.Counters;
@@ -323,7 +324,7 @@ public final class RunAblation {
             System.out.println("SKIPPED (not measured, not to be read as measured-and-dull): "
                     + String.join(", ", skipped));
         }
-        System.out.println("raw_results=" + runDir.resolve("raw_results.csv").toAbsolutePath());
+        System.out.println("raw_results=" + RunMetadata.portable(runDir.resolve("raw_results.csv")));
     }
 
     /**

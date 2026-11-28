@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.cli;
 
 import iuauoosp.instrument.Counters;
@@ -187,7 +188,7 @@ public final class RunScalability {
         }
         System.out.println();
         System.out.println("Work counts are machine-invariant; the ms column is a PROBE.");
-        System.out.println("raw_results=" + runDir.resolve("raw_results.csv").toAbsolutePath());
+        System.out.println("raw_results=" + RunMetadata.portable(runDir.resolve("raw_results.csv")));
     }
 
     private static QDatabase prefixOfSequences(QDatabase db, int n) {

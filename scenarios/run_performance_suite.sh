@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Run the FULL performance suite on an INDEPENDENT MACHINE.
 #
 # Do NOT run this on a machine that is also being used for development. Every timing
@@ -146,11 +147,12 @@ for sc in "${SCENARIOS[@]}"; do
   done
 done
 
-# External-baseline comparison, on the baseline authors' own data.
-run_one SC40 SDB6 --baseline maue-java \
-  --maue-sequences third_party/maue/DataSets/SDB6.txt \
-  --maue-utilities third_party/maue/DataSets/SDB6_NoExt.txt \
-  --min-eau 1500 --max-time-seconds 10800
+# The external comparison against MAUE-Miner used a Java port of code published without
+# a licence; the port is not distributed (third_party/maue/NOTICE.md).
+
+# Console output repeats absolute paths (input files, Maven's own messages); the artifact
+# keeps the relative part only.
+python3 "${ROOT}/tools/scrub_local_paths.py" --in-place "${OUT}/output.log" "${OUT}/environment.md"
 
 echo
 echo "=== DONE ==="

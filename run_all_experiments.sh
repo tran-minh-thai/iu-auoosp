@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Run the whole timing suite on a machine dedicated to it.
 #
 # Timing figures produced while anything else runs are not measurements, so this
@@ -262,25 +263,15 @@ for experiment in ${EXPERIMENTS}; do
   done
 done
 
-# The external baseline runs on the authors' own data, which is fetched rather
-# than redistributed. Skipped with a message rather than failing the suite if it
-# is not there, since the rest of the table does not depend on it.
-if [ "${SKIP_EXTERNAL}" = "1" ]; then
-  echo "--- external-baseline skipped: IUOO_SKIP_EXTERNAL_BASELINE=1 ---"
-  printf "external-baseline\tSDB6\tskipped\t%s\n" "$(date -u +%H:%M:%S)" >> "${LOG}"
-elif [ -f "${ROOT}/datasets/upstream/maue/SDB6.txt" ]; then
-  # --baseline maue-java, explicitly. The runner defaults to TKUS, which has no
-  # non-overlap constraint and whose class is not built here, so the default
-  # produced a row saying the baseline did not run -- recorded honestly, and
-  # useless. The maue-* flags below only mean something for the MAUE arm.
-  record external-baseline SDB6 --baseline maue-java \
-    --maue-sequences "${ROOT}/datasets/upstream/maue/SDB6.txt" \
-    --maue-utilities "${ROOT}/datasets/upstream/maue/SDB6_NoExt.txt" \
-    --min-eau 1500 --max-time-seconds 10800
-else
-  echo "--- external-baseline skipped: run  bash datasets/fetch_upstream.sh  first ---"
-  printf "external-baseline\tSDB6\tskipped\t%s\n" "$(date -u +%H:%M:%S)" >> "${LOG}"
-fi
+# The external comparison against MAUE-Miner used a Java port of the authors' code.
+# That code is published without a licence, so the port is not distributed and the
+# comparison is not part of this suite (third_party/maue/NOTICE.md).
+echo "--- external-baseline (MAUE-Miner) not included: see third_party/maue/NOTICE.md ---"
+printf "external-baseline\tSDB6\tskipped\t%s\n" "$(date -u +%H:%M:%S)" >> "${LOG}"
+
+# Console output repeats absolute paths (input files, Maven's own messages); the artifact
+# keeps the relative part only.
+python3 "${ROOT}/tools/scrub_local_paths.py" --in-place "${OUT}/output.log" "${OUT}/environment.md"
 
 failed=$(awk -F'\t' 'NR > 1 && $3 != "0" && $3 != "skipped"' "${LOG}" | wc -l | tr -d ' ')
 

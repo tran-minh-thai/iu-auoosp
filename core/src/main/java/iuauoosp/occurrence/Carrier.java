@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.occurrence;
 
 import iuauoosp.model.Occurrence;

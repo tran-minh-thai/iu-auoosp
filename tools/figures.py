@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Figure builders.
 
 Conventions fixed here because changing them later means redrawing everything:

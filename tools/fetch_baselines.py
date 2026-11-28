@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Fetch the external baseline implementations and their databases.
 
 The sources live in the authors' own repository, ``wuc567/Pattern-Mining``.

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Turn MAUE-Miner's own datasets into this project's format, changing nothing.
 
 Their files pair position-by-position: SDBn.txt carries one event character per

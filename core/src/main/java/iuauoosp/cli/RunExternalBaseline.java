@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 package iuauoosp.cli;
 
 import iuauoosp.baseline.ExternalBaseline;
@@ -81,11 +82,12 @@ public final class RunExternalBaseline {
         record Baseline(String name, String language, boolean sameProblem, String why) {
         }
         Baseline meta = switch (which) {
-            // The port of their algorithm into our language. It is the only entry
-            // that meets BOTH conditions, and it earns that only by reproducing
-            // their two printed counts on all seven SDB datasets first — the gate
-            // is in third_party/maue/PORT_NOTICE.md, not in this switch.
-            case "maue-java" -> new Baseline("MAUE-Miner (Java port)", "java", true, "");
+            // A Java port of MAUE-Miner was used during development. It is a derived
+            // work of code published without a licence, so it is not distributed;
+            // see third_party/maue/NOTICE.md.
+            case "maue-java" -> throw new IllegalArgumentException("--baseline maue-java is not "
+                    + "available in this distribution: the port derives from code published without a "
+                    + "licence (third_party/maue/NOTICE.md)");
             case "tkus" -> new Baseline("TKUS", "java", false,
                     "TKUS has no non-overlap constraint: it enumerates a different object");
             case "maue" -> new Baseline("MAUE-Miner", "python", true,
@@ -134,10 +136,6 @@ public final class RunExternalBaseline {
 
         // The external arm: timed by the wall clock of the process, repeated the
         // same number of times, warm-up runs discarded exactly as for our arm.
-        if ("maue-java".equals(which)) {
-            runPortedMaue(parsed, metadata, runDir, datasetName, db, ours, repetitions);
-            return;
-        }
         ExternalBaseline baseline = new TkusAdapter(
                 Path.of(parsed.get("baseline-classes", "/tmp/tkus-classes")), datasetName);
         Path input = baseline.prepareInput(db, work);
@@ -216,81 +214,7 @@ public final class RunExternalBaseline {
         }
         System.out.println("The same-JVM rule cannot be satisfied: an external baseline is a separate");
         System.out.println("process by definition. This is a structural limitation, recorded as same_jvm=false.");
-        System.out.println("raw_results=" + runDir.resolve("raw_results.csv").toAbsolutePath());
-    }
-
-    /**
-     * The ported baseline runs in-process, so this is the one arm pairing that can
-     * satisfy timing rule 3 as well: both sides in one JVM, alternating, with the
-     * exact-selector arm bracketing the ported arm so drift is visible.
-     */
-    private static void runPortedMaue(Args parsed, RunMetadata metadata, Path runDir,
-                                      String datasetName, iuauoosp.model.QDatabase db,
-                                      TimingProtocol.Measured<Integer> ours, int repetitions)
-            throws Exception {
-        Path seq = Path.of(parsed.require("maue-sequences"));
-        Path util = Path.of(parsed.require("maue-utilities"));
-        double minEau = Double.parseDouble(parsed.get("min-eau", "1500"));
-        int maxTime = parsed.getInt("max-time-seconds", 10800);
-
-        TimingProtocol protocol = new TimingProtocol(3, repetitions, false);
-        TimingProtocol.Measured<String> theirs = protocol.measure(() -> {
-            try {
-                iuauoosp.baseline.MauePort port = new iuauoosp.baseline.MauePort(minEau, maxTime);
-                port.load(seq, util);
-                iuauoosp.baseline.MauePort.Outcome o = port.mine();
-                return o.frequentPatterns() + "/" + o.candidates();
-            } catch (java.io.IOException e) {
-                throw new java.io.UncheckedIOException(e);
-            }
-        }, x -> x);
-
-        System.out.printf("  ours        : %8.1f +/- %.1f ms%n", ours.meanMillis(), ours.sdMillis());
-        System.out.printf("  MAUE (port) : %8.1f +/- %.1f ms   result=%s%n",
-                theirs.meanMillis(), theirs.sdMillis(), theirs.value());
-        System.out.printf("  separation verdict: %s%n", ours.separationFrom(theirs));
-
-        Map<String, Object> configuration = new LinkedHashMap<>();
-        configuration.put("dataset", datasetName);
-        configuration.put("baseline", "MAUE-Miner (ported)");
-        configuration.put("min_eau", minEau);
-        configuration.put("max_time_seconds", maxTime);
-        configuration.put("repetitions", repetitions);
-
-        Map<String, Object> measured = new LinkedHashMap<>();
-        measured.put("ours_mean_ms", ours.meanMillis());
-        measured.put("ours_sd_ms", ours.sdMillis());
-        measured.put("baseline_mean_ms", theirs.meanMillis());
-        measured.put("baseline_sd_ms", theirs.sdMillis());
-        measured.put("baseline_result", theirs.value());
-        // How much work each side did, which decides whether the ratio beside it
-        // means anything. The two arms are not asked the same question: ours
-        // returns the k best patterns, theirs returns every pattern above a
-        // utility threshold. The first run of this comparison recorded only the
-        // two times, so a reader could see 1.6x and had no way to find out that
-        // one side had produced twenty patterns and the other three.
-        measured.put("ours_patterns", ours.value());
-        measured.put("ours_task", "top-k, k=" + parsed.getInt("k", 20));
-        measured.put("baseline_task", "all patterns with eau >= " + minEau);
-        measured.put("separation_verdict", ours.separationFrom(theirs).toString());
-        measured.put("ratio_admissible", true);
-        measured.put("same_jvm", true);
-        // The gate is not enforceable from inside this run: it is a claim about the
-        // port against the authors' Python, checked separately. Recorded so a row
-        // can never be read as if the check had happened here.
-        measured.put("port_verified_against_python_elsewhere",
-                "third_party/maue/PORT_NOTICE.md - must pass on all 7 SDB datasets");
-
-        try (ResultWriter out = new ResultWriter(runDir.resolve("raw_results.csv"), metadata)) {
-            // The label stays conservative on purpose. This run does follow the
-            // timing protocol -- five repetitions, both arms in one JVM, a
-            // SEPARATED verdict -- but the two arms answer different questions,
-            // and a label is the wrong place to settle that. Whoever quotes the
-            // ratio has to read ours_task and baseline_task first.
-            out.writeRow(configuration, Map.of("sequence_count", db.size()), measured,
-                    Map.of("machine_invariant", false, "timing_class", "feasibility-probe"));
-        }
-        System.out.println("raw_results=" + runDir.resolve("raw_results.csv").toAbsolutePath());
+        System.out.println("raw_results=" + RunMetadata.portable(runDir.resolve("raw_results.csv")));
     }
 
     private RunExternalBaseline() {

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Separate the TAIL of the quantity distribution from cv: hold cv fixed, vary the tail.
 
 WHY. SC41 measured Spearman(tau@40, q_max/median) = -0.9886 over 11 real databases,

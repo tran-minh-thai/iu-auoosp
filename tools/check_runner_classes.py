@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Every `runner:` in the scenario registry must name something that exists.
 
 This exists because the registry spent the whole rename from the old project
