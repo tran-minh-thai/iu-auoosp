@@ -112,6 +112,14 @@ public final class RunProbes {
         metadata.writeTo(runDir);
 
         RegimeProbes probes = new RegimeProbes(db);
+        java.io.PrintWriter instanceOut = null;
+        if (parsed.get("export-instances", "").equals("true")) {
+            instanceOut = new java.io.PrintWriter(
+                    java.nio.file.Files.newBufferedWriter(runDir.resolve("instances.csv")));
+            instanceOut.println(RegimeProbes.INSTANCE_HEADER);
+            final java.io.PrintWriter sink = instanceOut;
+            probes.instanceSink = sink::println;
+        }
         Map<String, Object> measured = new LinkedHashMap<>();
         measured.putAll(probes.constraintActivity(patterns, constraints, pairLimit));
         measured.putAll(probes.utilityHeterogeneity(patterns, constraints));
@@ -146,6 +154,9 @@ public final class RunProbes {
             out.writeRow(configuration, datasetProperties, measured, Map.of());
         }
 
+        if (instanceOut != null) {
+            instanceOut.close();
+        }
         System.out.println("run_id=" + metadata.runId());
         for (Map.Entry<String, Object> e : measured.entrySet()) {
             System.out.printf("  %-42s %s%n", e.getKey(), e.getValue());

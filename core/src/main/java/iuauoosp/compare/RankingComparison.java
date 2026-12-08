@@ -223,6 +223,27 @@ public final class RankingComparison {
                 understates, overstates);
     }
 
+    /**
+     * Pair counts behind {@link #kendallTauB}: {concordant, discordant, tied in both,
+     * tied in x only, tied in y only}. Exported so a reported tau can be accompanied
+     * by how many of its pairs were ties; the coefficient itself is unchanged.
+     */
+    public static long[] pairCounts(double[] x, double[] y) {
+        long[] c = new long[5];
+        for (int i = 0; i < x.length; i++) {
+            for (int j = i + 1; j < x.length; j++) {
+                double dx = Math.signum(x[i] - x[j]);
+                double dy = Math.signum(y[i] - y[j]);
+                if (dx == 0 && dy == 0) c[2]++;
+                else if (dx == 0) c[3]++;
+                else if (dy == 0) c[4]++;
+                else if (dx * dy > 0) c[0]++;
+                else c[1]++;
+            }
+        }
+        return c;
+    }
+
     public static double percentile(List<Double> values, double q) {
         if (values.isEmpty()) {
             return 0;

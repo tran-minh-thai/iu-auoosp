@@ -56,7 +56,14 @@ public final class ThresholdRaiser {
                                 Function<Pattern, IuooMiner.Evaluation> evaluator,
                                 int maxPairsEvaluated) {
         for (Pattern p : singles) {
-            heap.offer(p, evaluator.apply(p).averageUtility());
+            // A pattern without an occurrence under the constraints has value 0 and is not
+            // a candidate (with a span minimum above 1 no single item has one). Offering
+            // it would fill an unfilled heap with zero-valued entries and return them as
+            // results when fewer than k patterns are eligible.
+            double value = evaluator.apply(p).averageUtility();
+            if (value > 0) {
+                heap.offer(p, value);
+            }
         }
 
         int evaluated = 0;
@@ -75,7 +82,10 @@ public final class ThresholdRaiser {
                 skippedByBound = pairs.size() - i;
                 break;
             }
-            heap.offer(pair.pattern(), evaluator.apply(pair.pattern()).averageUtility());
+            double value = evaluator.apply(pair.pattern()).averageUtility();
+            if (value > 0) {
+                heap.offer(pair.pattern(), value);
+            }
             evaluated++;
         }
 

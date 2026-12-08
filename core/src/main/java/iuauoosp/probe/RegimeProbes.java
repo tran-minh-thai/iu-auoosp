@@ -42,6 +42,17 @@ public final class RegimeProbes {
     private final PositionDictionary dictionary;
     private final Counters counters = new Counters();
 
+    /**
+     * Optional per-instance export. When set, every instance that selectionGaps
+     * measures is written as one CSV line, so a table row can be traced back to
+     * the (pattern, sequence) pairs and the pattern lengths behind it. Null by
+     * default, which leaves every existing measurement unchanged.
+     */
+    public java.util.function.Consumer<String> instanceSink;
+    public static final String INSTANCE_HEADER =
+            "pattern,pattern_length,sequence_id,occurrences,eligible,greedy_selected,"
+            + "exact_selected,greedy_utility,exact_utility";
+
     public RegimeProbes(QDatabase db) {
         this.db = db;
         this.dictionary = PositionDictionary.build(db);
@@ -223,6 +234,16 @@ public final class RegimeProbes {
                 // one set of occurrences answers both.
                 SelectionResult greedyPick = greedy.select(occ, false);
                 undercountInstances++;
+                if (instanceSink != null) {
+                    instanceSink.accept(String.join(",",
+                            p.toString().replace(",", ";").replace(" ", ""),
+                            String.valueOf(p.length()), String.valueOf(s.sequenceId()),
+                            String.valueOf(occ.size()), "1",
+                            String.valueOf(greedyPick.selectedCount()),
+                            String.valueOf(best.selectedCount()),
+                            String.valueOf(greedyPick.totalUtility()),
+                            String.valueOf(best.totalUtility())));
+                }
                 exactCardinalityTotal += best.selectedCount();
                 greedyCardinalityTotal += greedyPick.selectedCount();
                 if (greedyPick.selectedCount() < best.selectedCount()) {

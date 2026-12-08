@@ -1,0 +1,5 @@
+run_id,scenario,dataset,k,sequence_count,jaccard_topk,intersection_size,union_size,kendall_tau_b_score_over_union,score_pairs_concordant,score_pairs_discordant,score_pairs_tied_both,score_pairs_tied_with_quantities_only,score_pairs_tied_quantities_one_only,kendall_tau_b_rank_missing_shared,rank_pairs_tied_both,rank_pairs_tied_with_quantities_only,rank_pairs_tied_quantities_one_only,machine_invariant
+ranking-export_20261208-201418-968,ranking-export,RQ_perm00,10,5767,0.0,0,20,-0.6485037698140662,32,151,6,0,1,-0.6896551724137931,0,45,45,true
+ranking-export_20261208-201418-968,ranking-export,RQ_perm00,20,5767,0.0,0,40,-0.6149769408679375,145,609,25,0,1,-0.6779661016949152,0,190,190,true
+ranking-export_20261208-201418-968,ranking-export,RQ_perm00,50,5767,0.02040816326530612,2,98,-0.5885027640852799,950,3668,134,0,1,-0.6419310344827586,0,1128,1128,true
+ranking-export_20261208-201418-968,ranking-export,RQ_perm00,100,5767,0.030927835051546393,6,194,-0.3711216437824593,5818,12701,147,0,55,-0.6114982578397212,0,4371,4371,true

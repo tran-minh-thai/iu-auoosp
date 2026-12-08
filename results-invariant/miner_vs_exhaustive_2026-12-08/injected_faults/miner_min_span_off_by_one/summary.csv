@@ -1,0 +1,13 @@
+configurations_compared,4204
+mismatching_configurations,1135
+count_checks_min_k_nplus,4204
+count_failures,1135
+duplicate_pattern_failures,0
+ordered_patterns_compared,24668
+configs_with_tie_at_rank_k_default_variant,305
+configs_with_prefix_below_min_span_and_eligible_descendant,1045
+configs_with_repeated_item_pattern_in_candidates,1043
+configs_with_fewer_than_k_eligible_patterns,180
+databases_skipped_reference_cap,8
+tie_mutation,none
+seed,20261208

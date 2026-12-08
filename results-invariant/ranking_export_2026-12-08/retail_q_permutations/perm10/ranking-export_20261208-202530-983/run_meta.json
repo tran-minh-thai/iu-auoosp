@@ -1,0 +1,21 @@
+{
+  "run_id": "ranking-export_20261208-202530-983",
+  "scenario": "ranking-export",
+  "java_vendor": "Eclipse Adoptium",
+  "java_version": "25.0.4.1",
+  "jvm_args": "-Xmx6g",
+  "os_name": "Mac OS X",
+  "os_version": "27.2.1",
+  "os_arch": "aarch64",
+  "hostname": "ThaiTMs-MacBook-Pro.local",
+  "available_processors": 10,
+  "max_heap_bytes": 6442450944,
+  "gc_collectors": "G1 Young Generation, G1 Concurrent GC, G1 Old Generation",
+  "jit_tiered_compilation": "true",
+  "started_at": "2026-12-08T20:25:31.017690+07:00[Asia/Ho_Chi_Minh]",
+  "git_commit": "aa053015b0a1a7c91984368b5d26c19056a26ecd",
+  "git_tree": "MODIFIED (7 files: core/src/main/java/iuauoosp/cli/RunProbes.java, core/src/main/java/iuauoosp/cli/RunRankingExport.java, core/src/main/java/iuauoosp/compare/RankingComparison.java, core/src/main/java/iuauoosp/probe/RegimeProbes.java, results-invariant/twotier_instances_2026-12-08/, third_party/maue/NOTICE.md, and 1 more; fingerprint 5dddec0c569b77df)",
+  "dataset": "RQ_perm10",
+  "sequence_file": "RQ_perm10.seq",
+  "path_placeholders": 0
+}

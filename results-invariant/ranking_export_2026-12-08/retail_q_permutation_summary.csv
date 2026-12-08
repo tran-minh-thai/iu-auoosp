@@ -1,0 +1,5 @@
+k,permutations,jaccard_min,jaccard_median,jaccard_max,kendall_min,kendall_median,kendall_max,kendall_all_negative
+10,20,0.0000,0.0000,0.0000,-0.7127,-0.6193,-0.4973,True
+20,20,0.0000,0.0000,0.0256,-0.7173,-0.6303,-0.5851,True
+50,20,0.0101,0.0204,0.0204,-0.6475,-0.6032,-0.5758,True
+100,20,0.0152,0.0256,0.0309,-0.4353,-0.3707,-0.3385,True
