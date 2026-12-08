@@ -22,6 +22,7 @@ import iuauoosp.select.ExhaustiveSelector;
 import iuauoosp.select.GreedyEarliestFinish;
 import iuauoosp.select.QueueTraversalSelector;
 import iuauoosp.select.IntervalEarliestFinishSelector;
+import iuauoosp.select.IntervalWeightedExactSelector;
 import iuauoosp.select.IntervalLeftmostNoRetrySelector;
 import iuauoosp.select.SequenceScanningSelector;
 import iuauoosp.select.MaxWeightMatchingM2;
@@ -584,6 +585,7 @@ public final class IuooMiner {
             case GREEDY_EARLIEST_FINISH -> new GreedyEarliestFinish();
             case QUEUE_TRAVERSAL -> new QueueTraversalSelector(config.constraints);
             case INTERVAL_EARLIEST_FINISH -> new IntervalEarliestFinishSelector();
+            case INTERVAL_EXACT_WEIGHTED -> new IntervalWeightedExactSelector();
             case INTERVAL_LEFTMOST_NO_RETRY -> new IntervalLeftmostNoRetrySelector(config.constraints);
             case EXHAUSTIVE_ORACLE -> new ExhaustiveSelector();
             case NONOVERLAPPING -> {

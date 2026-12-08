@@ -52,6 +52,12 @@ public final class MinerConfig {
          */
         INTERVAL_EARLIEST_FINISH,
         /**
+         * Exact weighted interval scheduling: the optimum of the interval-disjoint
+         * relation; see {@code IntervalWeightedExactSelector}. Feasible under one-off,
+         * never above the exact selector, never below the greedy interval selector.
+         */
+        INTERVAL_EXACT_WEIGHTED,
+        /**
          * The support procedure BHAN-Miner publishes (leftmost placement, no retry,
          * stop at the first failure), extended with span admission; see
          * {@code IntervalLeftmostNoRetrySelector}. Never above the definition above.
