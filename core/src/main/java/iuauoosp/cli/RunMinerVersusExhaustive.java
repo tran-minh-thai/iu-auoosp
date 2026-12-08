@@ -55,7 +55,17 @@ public final class RunMinerVersusExhaustive {
         long seed = Long.parseLong(parsed.get("seed", "20261208"));
         String mutation = parsed.get("tie-mutation", "none"); // "reverse-tie": harness self-test
 
-        List<Setting> settings = List.of(
+        // --sweep true: the scaling check of item D. Span maximum and pattern length vary on a
+        // grid over small databases; the fixed settings and the hand-built cases are not run.
+        boolean sweep = Boolean.parseBoolean(parsed.get("sweep", "false"));
+        List<Setting> sweepSettings = new ArrayList<>();
+        for (int span : new int[] {2, 3, 4, 5, 6, 8, 10}) {
+            for (int len = 2; len <= 4; len++) {
+                sweepSettings.add(new Setting("sweep_g0-2_s2-" + span + "_L" + len + "_a2_k8",
+                        new Constraints(0, 2, 2, span), 2, len, 8, 12));
+            }
+        }
+        List<Setting> settings = sweep ? sweepSettings : List.of(
                 new Setting("g0-2_s2-8_L3_a3_k10", new Constraints(0, 2, 2, 8), 3, 3, 10, 12),
                 new Setting("g0-1_s2-6_L4_a2_k8", new Constraints(0, 1, 2, 6), 2, 4, 8, 12),
                 new Setting("g0-3_s2-10_L3_a2_k5", new Constraints(0, 3, 2, 10), 2, 3, 5, 12),
@@ -83,7 +93,7 @@ public final class RunMinerVersusExhaustive {
                     work.add(new Object[] {s, randomDatabase(random, s, "r" + t), "r" + t});
                 }
             }
-            for (Object[] hand : handCrafted()) {
+            for (Object[] hand : sweep ? List.<Object[]>of() : handCrafted()) {
                 work.add(hand);
             }
             for (Object[] w : work) {
@@ -176,6 +186,7 @@ public final class RunMinerVersusExhaustive {
         summary.add("databases_skipped_reference_cap," + capHits);
         summary.add("tie_mutation," + mutation);
         summary.add("seed," + seed);
+        summary.add("sweep," + sweep);
         Files.write(runDir.resolve("summary.csv"), summary);
         Files.write(runDir.resolve("failures.txt"), failures);
         summary.forEach(System.out::println);

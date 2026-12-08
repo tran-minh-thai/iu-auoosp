@@ -1,0 +1,23 @@
+{
+  "run_id": "window-states_20261208-213552-124",
+  "scenario": "window-states",
+  "java_vendor": "Eclipse Adoptium",
+  "java_version": "25.0.4.1",
+  "jvm_args": "-Xmx8g",
+  "os_name": "Mac OS X",
+  "os_version": "27.2.1",
+  "os_arch": "aarch64",
+  "hostname": "ThaiTMs-MacBook-Pro.local",
+  "available_processors": 10,
+  "max_heap_bytes": 8589934592,
+  "gc_collectors": "G1 Young Generation, G1 Concurrent GC, G1 Old Generation",
+  "jit_tiered_compilation": "true",
+  "started_at": "2026-12-08T21:35:52.145561+07:00[Asia/Ho_Chi_Minh]",
+  "git_commit": "b43b8057976f9ce46052db31c56cc4963fe4a613",
+  "git_tree": "MODIFIED (6 files: core/src/main/java/iuauoosp/cli/RunMinerVersusExhaustive.java, core/src/main/java/iuauoosp/cli/RunWindowStates.java, core/src/main/java/iuauoosp/select/WmnosWindowDP.java, core/src/test/java/iuauoosp/WindowObserverLiveStatesTest.java, results-invariant/window_states_2026-12-08/, third_party/maue/NOTICE.md; fingerprint d76ddb2f818db078)",
+  "dataset": "BMS1",
+  "sequence_file": "<repo>/datasets/BMS1.seq",
+  "cap": 24,
+  "work_budget_states": 2000000000,
+  "path_placeholders": 0
+}

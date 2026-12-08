@@ -73,6 +73,15 @@ public final class WmnosWindowDP implements OccurrenceSelector {
      */
     public interface WindowObserver {
         void onWindow(int trackedPositions, int occurrencesEndingHere);
+
+        /**
+         * Called once the states of a window are filled: how many of its
+         * {@code 2^trackedPositions} states hold a reachable value. Read off the table the
+         * algorithm built, not recomputed. Counting costs one pass over the table, so it is
+         * done only when an observer is attached.
+         */
+        default void onLiveStates(int trackedPositions, long liveStates) {
+        }
     }
 
     private final int spanMax;
@@ -195,6 +204,15 @@ public final class WmnosWindowDP implements OccurrenceSelector {
                 }
             }
 
+            if (windowObserver != null) {
+                long live = 0;
+                for (double v : nextValue) {
+                    if (v != Double.NEGATIVE_INFINITY) {
+                        live++;
+                    }
+                }
+                windowObserver.onLiveStates(nextTracked.length, live);
+            }
             if (reconstruct) {
                 trace.add(new Step(nextTracked.length, fromState, takenOccurrence));
             }
