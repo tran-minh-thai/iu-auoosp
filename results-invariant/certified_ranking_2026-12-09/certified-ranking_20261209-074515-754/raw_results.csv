@@ -1,0 +1,5 @@
+run_id,scenario,dataset,arm,pool_k,top,gap_min,gap_max,span_min,span_max,max_pattern_length,sequence_count,alphabet_size,occurrences_enumerated,occurrences_solved,weighted_solves_patterns,cardinality_solves_patterns,patterns_evaluated_exactly,pairs_in_cut,pairs_undecided,same_top_values_as_direct,same_top_set_as_direct,same_top_order_as_direct
+certified-ranking_20261209-074515-754,certified-ranking,COV_rna24w,direct,100,20,0,2,2,8,4,1,4,154392,154392,100,0,100,0,0,true,true,true
+certified-ranking_20261209-074515-754,certified-ranking,COV_rna24w,certified-occurrence,100,20,0,2,2,8,4,1,4,308784,308784,100,100,100,1790,1790,true,true,true
+certified-ranking_20261209-074515-754,certified-ranking,COV_rna24w,certified-extrema,100,20,0,2,2,8,4,1,4,308784,154392,100,0,100,1790,1790,true,true,true
+certified-ranking_20261209-074515-754,certified-ranking,COV_rna24w,certified-item,100,20,0,2,2,8,4,1,4,154392,154392,100,0,100,1790,1790,true,true,true

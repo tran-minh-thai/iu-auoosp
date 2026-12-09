@@ -1,0 +1,421 @@
+// SPDX-License-Identifier: MIT
+package iuauoosp.cli;
+
+import iuauoosp.compare.RankingComparison;
+import iuauoosp.index.PositionDictionary;
+import iuauoosp.instrument.Counters;
+import iuauoosp.instrument.ResultWriter;
+import iuauoosp.instrument.RunMetadata;
+import iuauoosp.instrument.TimingProtocol;
+import iuauoosp.io.DatabaseLoader;
+import iuauoosp.miner.MinerConfig;
+import iuauoosp.model.Constraints;
+import iuauoosp.model.Occurrence;
+import iuauoosp.model.Pattern;
+import iuauoosp.model.QDatabase;
+import iuauoosp.model.QSequence;
+import iuauoosp.occurrence.OccurrenceEnumerator;
+import iuauoosp.select.WmnosWindowDP;
+
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * End-to-end ranking by average utility when the candidate set is chosen without looking at the
+ * quantities, with and without the rank-invariance certificate.
+ *
+ * <p>Candidates are the top {@code --pool-k} patterns of the external-only ranking (quantities
+ * forced to one), so the candidate set does not depend on the weighted ranking. The question is
+ * which weighted top-{@code --top} the user gets and what it costs to get it:
+ *
+ * <ul>
+ *   <li><b>direct</b>: enumerate the occurrences of every candidate and solve the weighted
+ *       selection exactly, then sort.</li>
+ *   <li><b>certified-occurrence</b>: enumerate once, solve the maximum-cardinality selection, bracket
+ *       the realised mean weight of each candidate by the occurrence extremes and by the a priori
+ *       mean-and-deviation bracket, and solve the weighted selection only for candidates that
+ *       belong to a pair the bracket cannot order and that can still change the top set or its
+ *       order.</li>
+ *   <li><b>certified-extrema</b>: enumerate once and bracket by the occurrence extremes alone, with
+ *       no selection solved for the bracket.</li>
+ *   <li><b>certified-item</b>: the same, but with the item-level bracket that reads each sequence
+ *       once and enumerates no occurrence for a candidate whose pairs are all decided.</li>
+ * </ul>
+ *
+ * <p>A certified arm must return the direct arm's top set and order; the run stops otherwise.
+ * Work counters (occurrences enumerated, occurrences passed to the selector, exact weighted
+ * solves) are machine-invariant; times are written only into a measurement tree.
+ */
+public final class RunCertifiedRanking {
+
+    /** Per-candidate quantities every arm needs. */
+    private record Candidate(Pattern pattern, double bigU, double flat) {
+    }
+
+    /** Work done by one arm, in machine-invariant units. */
+    private static final class Work {
+        long occurrencesEnumerated;
+        long occurrencesSolved;
+        long weightedSolves;
+        long cardinalitySolves;
+        long pairsTotal;
+        long pairsUndecided;
+        long patternsEvaluated;
+    }
+
+    /** What an arm returns: the top patterns in order with their exact values. */
+    private record Answer(List<Pattern> top, double[] values, Work work, double[] phaseMillis) {
+        String checksum() {
+            return top.toString();
+        }
+    }
+
+    private static final String[] PHASES = {"candidates", "enumerate_and_bracket", "weighted_solve", "sort"};
+
+    public static void main(String[] args) throws Exception {
+        Args parsed = Args.parse(args);
+        Path sequenceFile = Path.of(parsed.require("sequences"));
+        Path utilityFile = Path.of(parsed.require("utilities"));
+        String datasetName = parsed.get("dataset", sequenceFile.getFileName().toString());
+        Path outputDir = Path.of(parsed.get("out", "results-probe"));
+        Constraints constraints = new Constraints(
+                parsed.getInt("gap-min", 0), parsed.getInt("gap-max", 2),
+                parsed.getInt("span-min", 2), parsed.getInt("span-max", 8));
+        int poolK = parsed.getInt("pool-k", 100);
+        int top = parsed.getInt("top", 20);
+        int maxPatternLength = parsed.getInt("max-pattern-length", 4);
+        boolean injectFault = parsed.flag("inject-fault");
+        double budgetMillis = parsed.getInt("cell-budget-minutes", 60) * 60_000.0;
+        if (top > poolK) {
+            throw new IllegalArgumentException("--top " + top + " exceeds --pool-k " + poolK);
+        }
+
+        String role = RunTraversalBaseline.treeRole(outputDir);
+        boolean declared = "1".equals(System.getenv("IUOO_DEDICATED_MACHINE"));
+        boolean measuring = RunTraversalBaseline.recordsTiming(role, declared);
+
+        QDatabase db = DatabaseLoader.load(datasetName, sequenceFile, utilityFile);
+        PositionDictionary dictionary = PositionDictionary.build(db);
+        QDatabase unit = DatabaseLoader.withQuantitiesForcedToOne(db);
+
+        RunMetadata metadata = RunMetadata.create("certified-ranking", parsed.get("label", ""));
+        metadata.put("dataset", datasetName);
+        metadata.put("sequence_file", sequenceFile.toAbsolutePath().toString());
+        metadata.put("utility_file", utilityFile.toAbsolutePath().toString());
+        metadata.put("arms", "direct, certified-occurrence, certified-extrema, certified-item");
+        metadata.put("output_tree_role", role);
+        metadata.put("timing_recorded", measuring);
+        metadata.put("candidate_rule", "top pool-k of the external-only ranking (quantities forced to one)");
+        metadata.put("fault_injected", injectFault);
+        Path runDir = outputDir.resolve(metadata.runId());
+        metadata.writeTo(runDir);
+
+        System.out.println("run_id=" + metadata.runId());
+        System.out.println(measuring ? "timing recorded (measurement tree)"
+                : "counters only; time columns are written only into a measurement tree");
+
+        TimingProtocol protocol = new TimingProtocol(
+                parsed.getInt("warmup", 3), parsed.getInt("repetitions", 0), true);
+        String[] arms = {"direct", "certified-occurrence", "certified-extrema", "certified-item"};
+        Answer reference = null;
+        try (ResultWriter out = new ResultWriter(runDir.resolve("raw_results.csv"), metadata)) {
+            for (String arm : arms) {
+                java.util.function.Supplier<Answer> action = () -> run(arm, db, unit, dictionary,
+                        constraints, poolK, top, maxPatternLength, injectFault);
+                Answer answer;
+                TimingProtocol.Measured<Answer> timing = null;
+                if (measuring) {
+                    timing = protocol.measure(action, Answer::checksum, budgetMillis);
+                    answer = timing.value();
+                } else {
+                    answer = action.get();
+                }
+                double[] filled = answer.values().clone();
+                for (int r = 0; r < filled.length; r++) {
+                    if (Double.isNaN(filled[r])) {
+                        Pattern pattern = answer.top().get(r);
+                        double bigU = 0;
+                        for (int j = 0; j < pattern.length(); j++) {
+                            bigU += db.externalUtility(pattern.itemAt(j));
+                        }
+                        filled[r] = weighted(db, dictionary, constraints,
+                                new Candidate(pattern, bigU, 0), new Work());
+                    }
+                }
+                answer = new Answer(answer.top(), filled, answer.work(), answer.phaseMillis());
+                if (reference == null) {
+                    reference = answer;
+                }
+                boolean sameValues = sameValues(reference.values(), answer.values());
+                boolean sameSet = new java.util.HashSet<>(reference.top()).equals(new java.util.HashSet<>(answer.top()));
+                boolean sameOrder = reference.top().equals(answer.top());
+                Work w = answer.work();
+                Map<String, Object> configuration = new LinkedHashMap<>();
+                configuration.put("dataset", datasetName);
+                configuration.put("arm", arm);
+                configuration.put("pool_k", poolK);
+                configuration.put("top", top);
+                configuration.put("gap_min", constraints.gapMin());
+                configuration.put("gap_max", constraints.gapMax());
+                configuration.put("span_min", constraints.spanMin());
+                configuration.put("span_max", constraints.spanMax());
+                configuration.put("max_pattern_length", maxPatternLength);
+                Map<String, Object> counters = new LinkedHashMap<>();
+                counters.put("occurrences_enumerated", w.occurrencesEnumerated);
+                counters.put("occurrences_solved", w.occurrencesSolved);
+                counters.put("weighted_solves_patterns", w.weightedSolves);
+                counters.put("cardinality_solves_patterns", w.cardinalitySolves);
+                counters.put("patterns_evaluated_exactly", w.patternsEvaluated);
+                counters.put("pairs_in_cut", w.pairsTotal);
+                counters.put("pairs_undecided", w.pairsUndecided);
+                counters.put("same_top_values_as_direct", sameValues);
+                counters.put("same_top_set_as_direct", sameSet);
+                counters.put("same_top_order_as_direct", sameOrder);
+                Map<String, Object> timings = new LinkedHashMap<>();
+                if (measuring && timing != null) {
+                    timings.putAll(timing.asRow("time"));
+                    for (int i = 0; i < PHASES.length; i++) {
+                        timings.put("phase_" + PHASES[i] + "_ms_last_run", answer.phaseMillis()[i]);
+                    }
+                }
+                out.writeRow(configuration, Map.of("sequence_count", db.size(),
+                        "alphabet_size", db.characteristics().alphabetSize()), counters, timings);
+                System.out.printf("%-22s evaluated=%4d  enumerated=%10d  solved=%10d  undecided=%d/%d  top-values %s%s%n",
+                        arm, w.patternsEvaluated, w.occurrencesEnumerated, w.occurrencesSolved,
+                        w.pairsUndecided, w.pairsTotal, sameValues ? "match" : "DIFFER",
+                        sameOrder ? "" : (sameSet ? "  (order differs on ties)" : "  (SET DIFFERS)"));
+                if (!sameValues) {
+                    throw new IllegalStateException(arm + " returned weighted top values different from "
+                            + "the direct arm; the certificate is wrong or the direct arm is.");
+                }
+            }
+        }
+    }
+
+    private static boolean sameValues(double[] a, double[] b) {
+        if (a.length != b.length) {
+            return false;
+        }
+        for (int i = 0; i < a.length; i++) {
+            if (Math.abs(a[i] - b[i]) > 1e-9 * Math.max(1, Math.abs(a[i]))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static Answer run(String arm, QDatabase db, QDatabase unit, PositionDictionary dictionary,
+                              Constraints constraints, int poolK, int top, int maxPatternLength,
+                              boolean injectFault) {
+        Work work = new Work();
+        double[] phase = new double[PHASES.length];
+        long t0 = System.nanoTime();
+
+        MinerConfig config = new MinerConfig();
+        config.constraints = constraints;
+        config.k = poolK;
+        config.maxPatternLength = maxPatternLength;
+        config.quantitiesForcedToOne = true;
+        RankingComparison.Scored pool = RankingComparison.mine(unit, config);
+        List<Candidate> candidates = new ArrayList<>();
+        for (Pattern p : pool.ranking()) {
+            double bigU = 0;
+            for (int j = 0; j < p.length(); j++) {
+                bigU += db.externalUtility(p.itemAt(j));
+            }
+            candidates.add(new Candidate(p, bigU, pool.scoreOf(p)));
+        }
+        int n = candidates.size();
+        int t = Math.min(top, n);
+        long t1 = System.nanoTime();
+        phase[0] = (t1 - t0) / 1e6;
+
+        double[] exact = new double[n];
+        boolean[] evaluated = new boolean[n];
+        long t2;
+
+        if (arm.equals("direct")) {
+            for (int i = 0; i < n; i++) {
+                exact[i] = weighted(db, dictionary, constraints, candidates.get(i), work);
+                evaluated[i] = true;
+            }
+            t2 = System.nanoTime();
+            phase[2] = (t2 - t1) / 1e6;
+            work.patternsEvaluated = n;
+        } else {
+            double[] lo = new double[n];
+            double[] hi = new double[n];
+            for (int i = 0; i < n; i++) {
+                double[] bracket = arm.equals("certified-item")
+                        ? itemBracket(db, constraints, candidates.get(i))
+                        : occurrenceBracket(db, dictionary, constraints, candidates.get(i), work,
+                                !arm.equals("certified-extrema"));
+                lo[i] = bracket[0];
+                hi[i] = bracket[1];
+            }
+            long t1b = System.nanoTime();
+            phase[1] = (t1b - t1) / 1e6;
+            // Pairs with a member of the flat top: undecided pairs force both to be solved exactly.
+            boolean[] need = new boolean[n];
+            for (int i = 0; i < t; i++) {
+                for (int j = i + 1; j < n; j++) {
+                    work.pairsTotal++;
+                    boolean decided = lo[i] * candidates.get(i).flat() > hi[j] * candidates.get(j).flat();
+                    if (injectFault) {
+                        decided = decided || lo[i] * candidates.get(i).flat() * 2.0 > hi[j] * candidates.get(j).flat();
+                    }
+                    if (!decided) {
+                        work.pairsUndecided++;
+                        need[i] = true;
+                        need[j] = true;
+                    }
+                }
+            }
+            for (int i = 0; i < n; i++) {
+                if (need[i]) {
+                    exact[i] = weighted(db, dictionary, constraints, candidates.get(i), work);
+                    evaluated[i] = true;
+                    work.patternsEvaluated++;
+                }
+            }
+            t2 = System.nanoTime();
+            phase[2] = (t2 - t1b) / 1e6;
+        }
+
+        // Order the flat top plus every exactly solved pattern. Two solved patterns compare by
+        // exact value; any other pair was decided, so the flat order is the true order.
+        List<Integer> members = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            if (i < t || evaluated[i]) {
+                members.add(i);
+            }
+        }
+        members.sort((a, b) -> {
+            if (evaluated[a] && evaluated[b]) {
+                int c = Double.compare(exact[b], exact[a]);
+                return c != 0 ? c : Integer.compare(a, b);
+            }
+            return Integer.compare(a, b);
+        });
+        List<Pattern> topPatterns = new ArrayList<>();
+        double[] values = new double[t];
+        for (int r = 0; r < t; r++) {
+            int i = members.get(r);
+            topPatterns.add(candidates.get(i).pattern());
+            // A pattern never solved exactly has a decided order and no value. The caller fills the
+            // value in after the timed region, so that it neither costs time nor counts as work.
+            values[r] = evaluated[i] ? exact[i] : Double.NaN;
+        }
+        phase[3] = (System.nanoTime() - t2) / 1e6;
+        return new Answer(topPatterns, values, work, phase);
+    }
+
+    /** Exact weighted average utility of a pattern: enumerate, then the exact selector per sequence. */
+    private static double weighted(QDatabase db, PositionDictionary dictionary, Constraints constraints,
+                                   Candidate c, Work work) {
+        OccurrenceEnumerator enumerator =
+                new OccurrenceEnumerator(dictionary, constraints, true, new Counters());
+        WmnosWindowDP solver = new WmnosWindowDP(constraints);
+        double total = 0;
+        for (QSequence sequence : db.sequences()) {
+            List<Occurrence> occ = enumerator.enumerate(c.pattern(), sequence);
+            if (occ.isEmpty()) {
+                continue;
+            }
+            work.occurrencesEnumerated += occ.size();
+            work.occurrencesSolved += occ.size();
+            total += solver.select(occ, false).totalUtility();
+        }
+        work.weightedSolves++;
+        return total / c.pattern().length();
+    }
+
+    /**
+     * Bracket of the realised mean weight (AU / AU_flat) from enumerated occurrences: the
+     * intersection of the occurrence extremes and the a priori mean-and-deviation bracket.
+     * Also checks the flat value against its definition U * N / m.
+     */
+    private static double[] occurrenceBracket(QDatabase db, PositionDictionary dictionary,
+                                              Constraints constraints, Candidate c, Work work,
+                                              boolean withCardinality) {
+        OccurrenceEnumerator enumerator =
+                new OccurrenceEnumerator(dictionary, constraints, true, new Counters());
+        WmnosWindowDP solver = new WmnosWindowDP(constraints);
+        double omegaMin = Double.POSITIVE_INFINITY;
+        double omegaMax = 0;
+        long cardinality = 0;
+        double muWeighted = 0;
+        double deltaWeighted = 0;
+        for (QSequence sequence : db.sequences()) {
+            List<Occurrence> occ = enumerator.enumerate(c.pattern(), sequence);
+            if (occ.isEmpty()) {
+                continue;
+            }
+            work.occurrencesEnumerated += occ.size();
+            if (!withCardinality) {
+                for (Occurrence o : occ) {
+                    double omega = o.utility() / c.bigU();
+                    omegaMin = Math.min(omegaMin, omega);
+                    omegaMax = Math.max(omegaMax, omega);
+                }
+                continue;
+            }
+            List<Occurrence> ones = new ArrayList<>(occ.size());
+            double sum = 0;
+            for (Occurrence o : occ) {
+                ones.add(new Occurrence(o.positions(), 1.0));
+                double omega = o.utility() / c.bigU();
+                omegaMin = Math.min(omegaMin, omega);
+                omegaMax = Math.max(omegaMax, omega);
+                sum += omega;
+            }
+            work.occurrencesSolved += occ.size();
+            work.cardinalitySolves++;
+            long ni = solver.select(ones, false).selectedCount();
+            cardinality += ni;
+            if (ni >= 1) {
+                double mu = sum / occ.size();
+                double var = 0;
+                for (Occurrence o : occ) {
+                    double d = o.utility() / c.bigU() - mu;
+                    var += d * d;
+                }
+                double sd = Math.sqrt(var / occ.size());
+                double r = (double) occ.size() / ni;
+                muWeighted += ni * mu;
+                deltaWeighted += ni * sd * Math.sqrt(Math.max(0, r - 1));
+            }
+        }
+        if (!withCardinality) {
+            return new double[] {omegaMin == Double.POSITIVE_INFINITY ? 0 : omegaMin, omegaMax};
+        }
+        double fromDefinition = c.bigU() * cardinality / c.pattern().length();
+        if (Math.abs(fromDefinition - c.flat()) > 1e-9 * Math.max(1, Math.abs(c.flat()))) {
+            throw new IllegalStateException("flat value of " + c.pattern() + " is " + c.flat()
+                    + " but U*N/m is " + fromDefinition);
+        }
+        if (cardinality == 0) {
+            return new double[] {0, Double.POSITIVE_INFINITY};
+        }
+        double mu = muWeighted / cardinality;
+        double delta = deltaWeighted / cardinality;
+        return new double[] {Math.max(omegaMin, mu - delta), Math.min(omegaMax, mu + delta)};
+    }
+
+    /** Item-level bracket: one scan per sequence, no occurrence enumerated. */
+    private static double[] itemBracket(QDatabase db, Constraints constraints, Candidate c) {
+        double[] b = RunRankingInvariance.itemLevelBound(db, constraints, c.pattern(), c.bigU());
+        double lower = b[0] - b[2];
+        double upper = b[1] + b[2];
+        if (Double.isNaN(lower) || Double.isNaN(upper)) {
+            return new double[] {0, Double.POSITIVE_INFINITY};
+        }
+        return new double[] {Math.max(0, lower), upper};
+    }
+
+    private RunCertifiedRanking() {
+    }
+}

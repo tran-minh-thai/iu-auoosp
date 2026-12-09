@@ -69,6 +69,7 @@ clone with `-c core.autocrlf=input -c core.fileMode=false`.
 | `ranking-export` | `RunRankingExport` | full-model versus quantities-one ranking, with tie counts | `bash run.sh ranking-export <dataset>` |
 | `selector-ladder` | `RunSelectorLadder` | queue traversal, greedy and exact interval selectors against the window DP | `bash run.sh selector-ladder <dataset>` |
 | `window-states` | `RunWindowStates` | live and allocated window-DP states over span and pattern length | `bash run.sh window-states <dataset>` |
+| `certified-ranking` | `RunCertifiedRanking` | end-to-end weighted top-k from external-only candidates, with and without the certificate | `bash run.sh certified-ranking <dataset>` |
 <!-- generated:experiments:end -->
 
 Each run writes `<results tree>/<run_id>/` with `raw_results.csv` (one row per configuration:

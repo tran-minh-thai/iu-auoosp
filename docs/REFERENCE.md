@@ -167,6 +167,30 @@ default of `0` leaves the count to the tiered rule in the constants table.
 </details>
 
 <details>
+<summary>`certified-ranking` (RunCertifiedRanking): 16 flags</summary>
+
+| flag | default |
+|---|---|
+| `--sequences` | `required` |
+| `--utilities` | `required` |
+| `--dataset` | `file name of --sequences` |
+| `--out` | `"results-probe"` |
+| `--gap-min` | `0` |
+| `--gap-max` | `2` |
+| `--span-min` | `2` |
+| `--span-max` | `8` |
+| `--pool-k` | `100` |
+| `--top` | `20` |
+| `--max-pattern-length` | `4` |
+| `--inject-fault` | `switch, off unless given` |
+| `--cell-budget-minutes` | `60` |
+| `--label` | `""` |
+| `--warmup` | `3` |
+| `--repetitions` | `0` |
+
+</details>
+
+<details>
 <summary>RunConditionRanking (run with java directly): 11 flags</summary>
 
 | flag | default |

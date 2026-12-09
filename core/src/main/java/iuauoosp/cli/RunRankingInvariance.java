@@ -387,7 +387,7 @@ public final class RunRankingInvariance {
      * per-item quantity extremes, per-item counts, the widest window count, and the
      * block count — so nothing here enumerates occurrences.
      */
-    private static double[] itemLevelBound(QDatabase db, Constraints constraints,
+    static double[] itemLevelBound(QDatabase db, Constraints constraints,
                                            Pattern pattern, double bigU) {
         int m = pattern.length();
         int span = constraints.spanMax();

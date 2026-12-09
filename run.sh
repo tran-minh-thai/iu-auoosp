@@ -86,6 +86,7 @@ traversal-baseline     RunTraversalBaseline     queue-traversal baseline: time a
 ranking-export         RunRankingExport         full-model versus quantities-one ranking, with tie counts
 selector-ladder        RunSelectorLadder        queue traversal, greedy and exact interval selectors against the window DP
 window-states          RunWindowStates          live and allocated window-DP states over span and pattern length
+certified-ranking      RunCertifiedRanking      end-to-end weighted top-k from external-only candidates, with and without the certificate
 "
 
 class_for () {

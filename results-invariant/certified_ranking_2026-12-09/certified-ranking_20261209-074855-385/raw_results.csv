@@ -1,0 +1,5 @@
+run_id,scenario,dataset,arm,pool_k,top,gap_min,gap_max,span_min,span_max,max_pattern_length,sequence_count,alphabet_size,occurrences_enumerated,occurrences_solved,weighted_solves_patterns,cardinality_solves_patterns,patterns_evaluated_exactly,pairs_in_cut,pairs_undecided,same_top_values_as_direct,same_top_set_as_direct,same_top_order_as_direct
+certified-ranking_20261209-074855-385,certified-ranking,baby,direct,100,20,0,2,2,8,4,359,6,223520,223520,100,0,100,0,0,true,true,true
+certified-ranking_20261209-074855-385,certified-ranking,baby,certified-occurrence,100,20,0,2,2,8,4,359,6,356554,356554,44,30214,44,1790,431,true,true,true
+certified-ranking_20261209-074855-385,certified-ranking,baby,certified-extrema,100,20,0,2,2,8,4,359,6,447040,223520,100,0,100,1790,1784,true,true,true
+certified-ranking_20261209-074855-385,certified-ranking,baby,certified-item,100,20,0,2,2,8,4,359,6,223520,223520,100,0,100,1790,1790,true,true,true
