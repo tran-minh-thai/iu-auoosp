@@ -162,6 +162,27 @@ every database at 60 minutes. A database that already has a run in
 the same line again continues where it stopped. Run it alone, as with every session
 here.
 
+## Next run: the pattern-join arm with five repetitions
+
+One command. It pulls, builds, refuses a dirty tree, measures the arm that disables
+pattern join on BMS1, FIFA and ONLINE_RETAIL_II_QTY, one after another, shortest first,
+each in a run of its own against its own reference, and publishes and pushes only if the
+check passes: exactly one row per database, 5 repetitions for the arm and for the
+reference, and the arm not cut by its time budget.
+
+```
+cd /c/iu-auoosp && git pull && bash run_patternjoin_repeats.sh
+```
+
+The published tables have 3 repetitions of this arm on BMS1 and 2 on the other two
+databases; every other cell has 5 or more. The estimate is about 25 hours in all (BMS1
+about 1.5, FIFA about 8, ONLINE_RETAIL_II_QTY about 15), extrapolated from the single
+repetition already published, not measured. The runner's time budget for an arm is raised
+to 8000 times the reference mean (default 1000, which would cut the last database short);
+the multiplier is written into every row. If the command is interrupted, run the same line
+again: a database that already has a run in `/c/iuoo-patternjoin-repeats` is skipped. Run
+it alone, as with every session here.
+
 ## Next run: the ablation the two genome databases still need
 
 One command. It pulls, builds, refuses a dirty tree, runs fourteen arms per
