@@ -67,13 +67,13 @@ def generate_synthetic(spec: SyntheticSpec, out_dir: Path, master_seed: int = 20
     items = _draw_items(rng, spec)
     quantities = _draw_quantities(rng, spec, items.shape)
 
-    with seq_path.open("w") as handle:
+    with seq_path.open("w", newline="\n") as handle:
         for row_items, row_quantities in zip(items, quantities):
             handle.write(" ".join(f"{i}:{q:g}" for i, q in zip(row_items, row_quantities)))
             handle.write("\n")
 
     util_rng = _stream_for(util_path.name, master_seed)
-    with util_path.open("w") as handle:
+    with util_path.open("w", newline="\n") as handle:
         handle.write("# item unit_profit\n")
         for item in range(1, spec.alphabet_size + 1):
             handle.write(f"{item} {_draw_external(util_rng, spec.external_utility_skew):g}\n")
@@ -229,7 +229,7 @@ def assign_utilities_to_sequence_file(
 
     rng = _stream_for(seq_path.name, master_seed)
     levels = _item_levels(rng, alphabet, protocol)
-    with seq_path.open("w") as target:
+    with seq_path.open("w", newline="\n") as target:
         for line in lines:
             items = [int(t) for t in line]
             values = _draw_quantities_by_protocol(rng, items, protocol, levels)
@@ -237,7 +237,7 @@ def assign_utilities_to_sequence_file(
             target.write("\n")
 
     util_rng = _stream_for(util_path.name, master_seed)
-    with util_path.open("w") as handle:
+    with util_path.open("w", newline="\n") as handle:
         handle.write("# item unit_profit\n")
         for item in alphabet:
             handle.write(f"{item} {util_rng.integers(*EXTERNAL_UTILITY_RANGE)}\n")
@@ -276,7 +276,7 @@ def assign_utilities_to_character_file(
 
     rng = _stream_for(seq_path.name, master_seed)
     levels = _item_levels(rng, [item_of[c] for c in alphabet], protocol)
-    with seq_path.open("w") as target:
+    with seq_path.open("w", newline="\n") as target:
         for line in lines:
             items = [item_of[c] for c in line]
             values = _draw_quantities_by_protocol(rng, items, protocol, levels)
@@ -284,13 +284,13 @@ def assign_utilities_to_character_file(
             target.write("\n")
 
     util_rng = _stream_for(util_path.name, master_seed)
-    with util_path.open("w") as handle:
+    with util_path.open("w", newline="\n") as handle:
         handle.write("# item unit_profit\n")
         for c in alphabet:
             handle.write(f"{item_of[c]} {util_rng.integers(*external_range)}\n")
 
     map_path.write_text("# character item\n"
-                        + "".join(f"{c} {item_of[c]}\n" for c in alphabet))
+                        + "".join(f"{c} {item_of[c]}\n" for c in alphabet), newline="\n")
     _write_quantity_report(seq_path, protocol, master_seed)
     return seq_path, util_path
 
@@ -302,7 +302,7 @@ def _write_quantity_report(seq_path: Path, protocol: str, master_seed: int) -> N
               "within_item_sigma": WITHIN_ITEM_SIGMA if protocol == "item-dependent" else None,
               "internal_utility_range": list(INTERNAL_UTILITY_RANGE) if protocol == "flat" else None}
     report.update(quantity_structure(seq_path))
-    seq_path.with_suffix(".quantity.json").write_text(json.dumps(report, indent=2) + "\n")
+    seq_path.with_suffix(".quantity.json").write_text(json.dumps(report, indent=2) + "\n", newline="\n")
 
 
 def sha256_of(path: Path) -> str:
@@ -314,7 +314,7 @@ def sha256_of(path: Path) -> str:
 def write_manifest(files: list[Path], manifest_path: Path) -> None:
     """Checksum manifest pinning the exact bytes a published run consumed."""
     lines = [f"{sha256_of(f)}  {Path(f).name}" for f in sorted(files, key=lambda p: Path(p).name)]
-    Path(manifest_path).write_text("\n".join(lines) + "\n")
+    Path(manifest_path).write_text("\n".join(lines) + "\n", newline="\n")
 
 
 def verify_determinism(spec: SyntheticSpec, tmp_root: Path, master_seed: int = 20260807) -> None:
@@ -395,12 +395,12 @@ def generate_two_point(spec: TwoPointSpec, out_dir: Path) -> tuple[Path, Path, P
     spikes = rng.random(size=shape) < spec.spike_probability
     quantities = np.where(spikes, spec.spike_height, 1.0)
 
-    with seq_path.open("w") as handle:
+    with seq_path.open("w", newline="\n") as handle:
         for row_items, row_quantities in zip(items, quantities):
             handle.write(" ".join(f"{i}:{q:g}" for i, q in zip(row_items, row_quantities)))
             handle.write("\n")
 
-    with util_path.open("w") as handle:
+    with util_path.open("w", newline="\n") as handle:
         handle.write("# item unit_profit\n")
         for item in range(1, spec.alphabet_size + 1):
             handle.write(f"{item} 1\n")
@@ -420,7 +420,7 @@ def generate_two_point(spec: TwoPointSpec, out_dir: Path) -> tuple[Path, Path, P
             "generate_two_point(TwoPointSpec(**fields above), out_dir) reproduces "
             "these bytes; every field the draw depends on is recorded here."
         ),
-    }, indent=1) + "\n", encoding="utf-8")
+    }, indent=1) + "\n", encoding="utf-8", newline="\n")
     return seq_path, util_path, meta_path
 
 
