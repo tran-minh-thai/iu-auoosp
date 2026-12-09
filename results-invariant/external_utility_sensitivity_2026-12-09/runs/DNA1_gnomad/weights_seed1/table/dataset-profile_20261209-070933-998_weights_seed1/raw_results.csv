@@ -1,0 +1,2 @@
+run_id,scenario,dataset,gap_min,gap_max,span_min,span_max,candidate_sample,source,sequences,total_positions,avg_length,max_length,alphabet_size,quantity_mean,quantity_cv_pooled,local_roughness,roughness_span,occurrences_per_length2_candidate,occurrences_per_length3_candidate,machine_invariant
+dataset-profile_20261209-070933-998_weights_seed1,dataset-profile,DNA1_gnomad,0,2,2,8,400,<scratch>/var/DNA1_gnomad/weights_seed1/DNA1_gnomad,1,6000,6000.0,6000,4,30.761898666666713,0.016964687907508227,1.752205989182993E-4,8,1195.9,957.05,true

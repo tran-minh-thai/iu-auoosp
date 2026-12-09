@@ -1,0 +1,21 @@
+{
+  "run_id": "ranking-export_20261209-064846-536_original",
+  "scenario": "ranking-export",
+  "java_vendor": "Eclipse Adoptium",
+  "java_version": "25.0.4.1",
+  "jvm_args": "-Xmx8g",
+  "os_name": "Mac OS X",
+  "os_version": "27.2.1",
+  "os_arch": "aarch64",
+  "hostname": "ThaiTMs-MacBook-Pro.local",
+  "available_processors": 10,
+  "max_heap_bytes": 8589934592,
+  "gc_collectors": "G1 Young Generation, G1 Concurrent GC, G1 Old Generation",
+  "jit_tiered_compilation": "true",
+  "started_at": "2026-12-09T06:48:46.563844+07:00[Asia/Ho_Chi_Minh]",
+  "git_commit": "d6cae35851634550efb927344bc492782d650294",
+  "git_tree": "MODIFIED (3 files: third_party/maue/NOTICE.md, tools/external_utility_variants.py, tools/run_external_utility_sensitivity.sh; fingerprint 9d077057fb0bc93c)",
+  "dataset": "BMS1",
+  "sequence_file": "BMS1.seq",
+  "path_placeholders": 0
+}

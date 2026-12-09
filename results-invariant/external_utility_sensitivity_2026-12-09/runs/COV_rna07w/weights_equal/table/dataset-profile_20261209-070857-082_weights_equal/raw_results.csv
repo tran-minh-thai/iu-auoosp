@@ -1,0 +1,2 @@
+run_id,scenario,dataset,gap_min,gap_max,span_min,span_max,candidate_sample,source,sequences,total_positions,avg_length,max_length,alphabet_size,quantity_mean,quantity_cv_pooled,local_roughness,roughness_span,occurrences_per_length2_candidate,occurrences_per_length3_candidate,machine_invariant
+dataset-profile_20261209-070857-082_weights_equal,dataset-profile,COV_rna07w,0,2,2,8,400,<scratch>/var/COV_rna07w/weights_equal/COV_rna07w,1,3225,3225.0,3225,4,386.4995348837209,1.4352576491029787,0.6997404851955368,8,640.54,489.125,true

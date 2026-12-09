@@ -1,0 +1,2 @@
+run_id,scenario,dataset,gap_min,gap_max,span_min,span_max,candidate_sample,source,sequences,total_positions,avg_length,max_length,alphabet_size,quantity_mean,quantity_cv_pooled,local_roughness,roughness_span,occurrences_per_length2_candidate,occurrences_per_length3_candidate,machine_invariant
+dataset-profile_20261209-070202-964_original,dataset-profile,ONLINE_RETAIL_II_ALL,0,2,2,8,400,<repo>/datasets/ONLINE_RETAIL_II_ALL,4383,534979,122.05772302076204,7045,41431,2.650270384444997,0.8141232413775464,0.6721364571351923,8,18.4325,2.5,true

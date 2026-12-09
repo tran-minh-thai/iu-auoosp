@@ -1,0 +1,5 @@
+run_id,scenario,dataset,k,sequence_count,jaccard_topk,intersection_size,union_size,kendall_tau_b_score_over_union,score_pairs_concordant,score_pairs_discordant,score_pairs_tied_both,score_pairs_tied_with_quantities_only,score_pairs_tied_quantities_one_only,kendall_tau_b_rank_missing_shared,rank_pairs_tied_both,rank_pairs_tied_with_quantities_only,rank_pairs_tied_quantities_one_only,machine_invariant
+ranking-export_20261209-065549-600_recovered,ranking-export,FIFA,10,20450,1.0,10,10,0.9111111111111111,43,2,0,0,0,0.9111111111111111,0,0,0,true
+ranking-export_20261209-065549-600_recovered,ranking-export,FIFA,20,20450,0.9047619047619048,19,21,0.9523809523809523,205,5,0,0,0,0.9523809523809523,0,0,0,true
+ranking-export_20261209-065549-600_recovered,ranking-export,FIFA,50,20450,1.0,50,50,0.9673469387755103,1205,20,0,0,0,0.9673469387755103,0,0,0,true
+ranking-export_20261209-065549-600_recovered,ranking-export,FIFA,100,20450,1.0,100,100,0.9519191919191919,4831,119,0,0,0,0.9519191919191919,0,0,0,true

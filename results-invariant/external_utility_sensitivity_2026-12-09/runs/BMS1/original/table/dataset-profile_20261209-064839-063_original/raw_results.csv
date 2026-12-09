@@ -1,0 +1,2 @@
+run_id,scenario,dataset,gap_min,gap_max,span_min,span_max,candidate_sample,source,sequences,total_positions,avg_length,max_length,alphabet_size,quantity_mean,quantity_cv_pooled,local_roughness,roughness_span,occurrences_per_length2_candidate,occurrences_per_length3_candidate,machine_invariant
+dataset-profile_20261209-064839-063_original,dataset-profile,BMS1,0,2,2,8,400,<repo>/datasets/BMS1,59601,149638,2.5106625727756247,267,497,2.6503829241235515,0.8128986259512391,0.5490676300628966,8,121.9475,19.455,true

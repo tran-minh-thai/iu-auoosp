@@ -1,0 +1,2 @@
+run_id,scenario,dataset,gap_min,gap_max,span_min,span_max,candidate_sample,source,sequences,total_positions,avg_length,max_length,alphabet_size,quantity_mean,quantity_cv_pooled,local_roughness,roughness_span,occurrences_per_length2_candidate,occurrences_per_length3_candidate,machine_invariant
+dataset-profile_20261209-070327-719_recovered,dataset-profile,ONLINE_RETAIL_II_ALL,0,2,2,8,400,<scratch>/var/ONLINE_RETAIL_II_ALL/recovered/ONLINE_RETAIL_II_ALL,4383,534979,122.05772302076204,7045,41431,2.5576704880004635,0.8324460880840496,0.6816896255656563,8,18.4325,2.5,true

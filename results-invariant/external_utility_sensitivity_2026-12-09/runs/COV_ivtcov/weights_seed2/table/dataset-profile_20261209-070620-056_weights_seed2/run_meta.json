@@ -1,0 +1,23 @@
+{
+  "run_id": "dataset-profile_20261209-070620-056_weights_seed2",
+  "scenario": "dataset-profile",
+  "java_vendor": "Eclipse Adoptium",
+  "java_version": "25.0.4.1",
+  "jvm_args": "-Xmx8g",
+  "os_name": "Mac OS X",
+  "os_version": "27.2.1",
+  "os_arch": "aarch64",
+  "hostname": "ThaiTMs-MacBook-Pro.local",
+  "available_processors": 10,
+  "max_heap_bytes": 8589934592,
+  "gc_collectors": "G1 Young Generation, G1 Concurrent GC, G1 Old Generation",
+  "jit_tiered_compilation": "true",
+  "started_at": "2026-12-09T07:06:20.087325+07:00[Asia/Ho_Chi_Minh]",
+  "git_commit": "d6cae35851634550efb927344bc492782d650294",
+  "git_tree": "MODIFIED (4 files: third_party/maue/NOTICE.md, tools/external_utility_variants.py, tools/run_external_utility_sensitivity.sh, tools/summarize_external_utility_sensitivity.py; fingerprint 97a4b5397ff3ec1a)",
+  "candidate_sample": 400,
+  "seed": 20260808,
+  "constraints": "gap[0,2] span[2,8]",
+  "measures": "occurrences per length-2 and length-3 candidate; machine-invariant",
+  "path_placeholders": 0
+}

@@ -1,0 +1,2 @@
+run_id,scenario,dataset,gap_min,gap_max,span_min,span_max,candidate_sample,source,sequences,total_positions,avg_length,max_length,alphabet_size,quantity_mean,quantity_cv_pooled,local_roughness,roughness_span,occurrences_per_length2_candidate,occurrences_per_length3_candidate,machine_invariant
+dataset-profile_20261209-064913-416_original,dataset-profile,SIGN,0,2,2,8,400,<repo>/datasets/SIGN,730,37958,51.9972602739726,94,267,2.669871963749407,0.8096287976759373,0.6760620460612295,8,30.47,3.4325,true

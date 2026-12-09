@@ -1,0 +1,2 @@
+run_id,scenario,dataset,gap_min,gap_max,span_min,span_max,candidate_sample,source,sequences,total_positions,avg_length,max_length,alphabet_size,quantity_mean,quantity_cv_pooled,local_roughness,roughness_span,occurrences_per_length2_candidate,occurrences_per_length3_candidate,machine_invariant
+dataset-profile_20261209-070946-544_original,dataset-profile,RPL7A_geuv,0,2,2,8,400,<repo>/datasets/nettree/RPL7A_geuv,1,3000,3000.0,3000,4,598.0066666666667,2.300808242141158,0.09029145677935074,8,570.605,439.015,true

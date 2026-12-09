@@ -1,0 +1,2 @@
+run_id,scenario,dataset,gap_min,gap_max,span_min,span_max,candidate_sample,source,sequences,total_positions,avg_length,max_length,alphabet_size,quantity_mean,quantity_cv_pooled,local_roughness,roughness_span,occurrences_per_length2_candidate,occurrences_per_length3_candidate,machine_invariant
+dataset-profile_20261209-065537-535_recovered,dataset-profile,FIFA,0,2,2,8,400,<scratch>/var/FIFA/recovered/FIFA,20450,741092,36.23921760391198,100,2990,2.650364597108051,0.8141663155243484,0.6728202042324838,8,729.6475,335.28,true

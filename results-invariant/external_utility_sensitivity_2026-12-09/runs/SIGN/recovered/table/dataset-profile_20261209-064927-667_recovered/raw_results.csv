@@ -1,0 +1,2 @@
+run_id,scenario,dataset,gap_min,gap_max,span_min,span_max,candidate_sample,source,sequences,total_positions,avg_length,max_length,alphabet_size,quantity_mean,quantity_cv_pooled,local_roughness,roughness_span,occurrences_per_length2_candidate,occurrences_per_length3_candidate,machine_invariant
+dataset-profile_20261209-064927-667_recovered,dataset-profile,SIGN,0,2,2,8,400,<scratch>/var/SIGN/recovered/SIGN,730,37958,51.9972602739726,94,267,2.667738026239528,0.8100327619005635,0.6763613734962445,8,30.47,3.4325,true
