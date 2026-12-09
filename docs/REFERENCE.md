@@ -322,6 +322,19 @@ default of `0` leaves the count to the tiered rule in the constants table.
 </details>
 
 <details>
+<summary>RunMinerVersusExhaustive (run with java directly): 5 flags</summary>
+
+| flag | default |
+|---|---|
+| `--out` | `"results"` |
+| `--databases` | `150` |
+| `--seed` | `"20261208"` |
+| `--tie-mutation` | `"none"` |
+| `--sweep` | `"false"` |
+
+</details>
+
+<details>
 <summary>`non-overlap-baselines` (RunNonOverlapBaselines): 12 flags</summary>
 
 | flag | default |
@@ -382,7 +395,7 @@ default of `0` leaves the count to the tiered rule in the constants table.
 </details>
 
 <details>
-<summary>`regime-probe` (RunProbes): 16 flags</summary>
+<summary>`regime-probe` (RunProbes): 17 flags</summary>
 
 | flag | default |
 |---|---|
@@ -402,6 +415,7 @@ default of `0` leaves the count to the tiered rule in the constants table.
 | `--k` | `20` |
 | `--max-pattern-length` | `4` |
 | `--label` | `""` |
+| `--export-instances` | `""` |
 
 </details>
 
@@ -421,6 +435,25 @@ default of `0` leaves the count to the tiered rule in the constants table.
 | `--k` | `40` |
 | `--max-pattern-length` | `3` |
 | `--label` | `""` |
+
+</details>
+
+<details>
+<summary>`ranking-export` (RunRankingExport): 11 flags</summary>
+
+| flag | default |
+|---|---|
+| `--sequences` | `required` |
+| `--utilities` | `required` |
+| `--dataset` | `file name of --sequences` |
+| `--out` | `"results"` |
+| `--gap-min` | `0` |
+| `--gap-max` | `2` |
+| `--span-min` | `2` |
+| `--span-max` | `8` |
+| `--k-values` | `"10,20,50,100"` |
+| `--label` | `""` |
+| `--max-pattern-length` | `4` |
 
 </details>
 
@@ -542,6 +575,28 @@ default of `0` leaves the count to the tiered rule in the constants table.
 </details>
 
 <details>
+<summary>`selector-ladder` (RunSelectorLadder): 14 flags</summary>
+
+| flag | default |
+|---|---|
+| `--sequences` | `required` |
+| `--utilities` | `required` |
+| `--dataset` | `file name of --sequences` |
+| `--out` | `"results"` |
+| `--pool` | `500` |
+| `--thresholds` | `12` |
+| `--max-pattern-length` | `4` |
+| `--max-sequence-length` | `0` |
+| `--unbounded` | `"false"` |
+| `--gap-min` | `0` |
+| `--gap-max` | `2` |
+| `--span-min` | `2` |
+| `--span-max` | `8` |
+| `--label` | `""` |
+
+</details>
+
+<details>
 <summary>`support-ranking` (RunSupportRanking): 12 flags</summary>
 
 | flag | default |
@@ -607,6 +662,26 @@ default of `0` leaves the count to the tiered rule in the constants table.
 | `--label` | `""` |
 | `--warmup` | `3` |
 | `--repetitions` | `0` |
+
+</details>
+
+<details>
+<summary>`window-states` (RunWindowStates): 12 flags</summary>
+
+| flag | default |
+|---|---|
+| `--sequences` | `required` |
+| `--utilities` | `required` |
+| `--dataset` | `file name of --sequences` |
+| `--out` | `"results"` |
+| `--k` | `20` |
+| `--gap-max` | `2` |
+| `--work-budget` | `"2000000000"` |
+| `--span-max-values` | `"4,6,8,10,12,14,16,20,24,28"` |
+| `--max-pattern-length` | `4` |
+| `--length-values` | `"2,3,5,6"` |
+| `--length-axis-span` | `8` |
+| `--label` | `""` |
 
 </details>
 

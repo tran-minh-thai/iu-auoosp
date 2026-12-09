@@ -83,6 +83,9 @@ adaptive-selector      RunAdaptiveSelector      adaptive selector, three exact r
 external-baseline      RunExternalBaseline      comparison against an external baseline (TKUS)
 dataset-profile        RunDatasetTable          size, alphabet, quantity spread, roughness
 traversal-baseline     RunTraversalBaseline     queue-traversal baseline: time and memory vs k, span, size
+ranking-export         RunRankingExport         full-model versus quantities-one ranking, with tie counts
+selector-ladder        RunSelectorLadder        queue traversal, greedy and exact interval selectors against the window DP
+window-states          RunWindowStates          live and allocated window-DP states over span and pattern length
 "
 
 class_for () {

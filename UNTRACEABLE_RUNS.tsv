@@ -1,15 +1,15 @@
 run_id	tree	content_digest	has_timing	scenarios	reason
-SC43_20260814-133042	results-invariant	0d0a09cf499ed7b3	no	(none declared)	written before the runner recorded a commit or code digest
-SC43_20260814-133059	results-invariant	ba410fc082cada95	no	(none declared)	written before the runner recorded a commit or code digest
-SC43_20260814-133106	results-invariant	028b54ddf6dea559	no	(none declared)	written before the runner recorded a commit or code digest
-SC43_20260814-133118	results-invariant	5033adde53e5f132	no	(none declared)	written before the runner recorded a commit or code digest
-SC44_20260814-133635	results-invariant	8741dafb840183d1	no	(none declared)	written before the runner recorded a commit or code digest
-SC44_20260814-133725	results-invariant	017805076ea6a72b	no	(none declared)	written before the runner recorded a commit or code digest
-SC44_20260814-133731	results-invariant	bc9124bcafe59a88	no	(none declared)	written before the runner recorded a commit or code digest
-SC44_20260814-133736	results-invariant	ba2c00eba805484a	no	(none declared)	written before the runner recorded a commit or code digest
-SC47_20260815-074926	results-invariant	00592e0703b78120	no	(none declared)	written before the runner recorded a commit or code digest
-SC47_20260815-074931	results-invariant	e266649f3c7f9437	no	(none declared)	written before the runner recorded a commit or code digest
-j1_2026-08-24	results-invariant	bdbf5aee400a6929	no	(none declared)	written before the runner recorded a commit or code digest
+SC43_20260814-133042	results-invariant	f7c0bccb58df889e	no	(none declared)	written before the runner recorded a commit or code digest; digest re-declared 2026-12-09: the path redaction of 2026-09-25 changed run_meta.json after the first declaration
+SC43_20260814-133059	results-invariant	a15160f9d13c15ae	no	(none declared)	written before the runner recorded a commit or code digest; digest re-declared 2026-12-09: the path redaction of 2026-09-25 changed run_meta.json after the first declaration
+SC43_20260814-133106	results-invariant	e46b447d35171054	no	(none declared)	written before the runner recorded a commit or code digest; digest re-declared 2026-12-09: the path redaction of 2026-09-25 changed run_meta.json after the first declaration
+SC43_20260814-133118	results-invariant	acfeb89c01ff7a78	no	(none declared)	written before the runner recorded a commit or code digest; digest re-declared 2026-12-09: the path redaction of 2026-09-25 changed run_meta.json after the first declaration
+SC44_20260814-133635	results-invariant	77d0ac0871173e6d	no	(none declared)	written before the runner recorded a commit or code digest; digest re-declared 2026-12-09: the path redaction of 2026-09-25 changed run_meta.json after the first declaration
+SC44_20260814-133725	results-invariant	2f622462d8d757c9	no	(none declared)	written before the runner recorded a commit or code digest; digest re-declared 2026-12-09: the path redaction of 2026-09-25 changed run_meta.json after the first declaration
+SC44_20260814-133731	results-invariant	fb761a9b5e039405	no	(none declared)	written before the runner recorded a commit or code digest; digest re-declared 2026-12-09: the path redaction of 2026-09-25 changed run_meta.json after the first declaration
+SC44_20260814-133736	results-invariant	b6f2657337522e3f	no	(none declared)	written before the runner recorded a commit or code digest; digest re-declared 2026-12-09: the path redaction of 2026-09-25 changed run_meta.json after the first declaration
+SC47_20260815-074926	results-invariant	b8afd1f26f1979f4	no	(none declared)	written before the runner recorded a commit or code digest; digest re-declared 2026-12-09: the path redaction of 2026-09-25 changed run_meta.json after the first declaration
+SC47_20260815-074931	results-invariant	6802ea8fbc3d944d	no	(none declared)	written before the runner recorded a commit or code digest; digest re-declared 2026-12-09: the path redaction of 2026-09-25 changed run_meta.json after the first declaration
+j1_2026-08-24	results-invariant	aab5aa87a7752f1c	no	(none declared)	written before the runner recorded a commit or code digest; digest re-declared 2026-12-09: the path redaction of 2026-09-25 changed run_meta.json after the first declaration
 ladder_definition_2026-08-24	results-invariant	e4aae6048c9398be	no	(none declared)	written before the runner recorded a commit or code digest
 two_class_2026-08-24	results-invariant	bf866c66c134c409	no	(none declared)	written before the runner recorded a commit or code digest
 two_class_2026-08-24-corrected	results-invariant	c24ffb97a5b283fd	no	(none declared)	written before the runner recorded a commit or code digest

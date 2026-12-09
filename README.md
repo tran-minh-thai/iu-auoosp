@@ -66,6 +66,9 @@ clone with `-c core.autocrlf=input -c core.fileMode=false`.
 | `external-baseline` | `RunExternalBaseline` | comparison against an external baseline (TKUS) | `bash run.sh external-baseline <dataset>` |
 | `dataset-profile` | `RunDatasetTable` | size, alphabet, quantity spread, roughness | `bash run.sh dataset-profile <dataset>` |
 | `traversal-baseline` | `RunTraversalBaseline` | queue-traversal baseline: time and memory vs k, span, size | `bash run.sh traversal-baseline <dataset>` |
+| `ranking-export` | `RunRankingExport` | full-model versus quantities-one ranking, with tie counts | `bash run.sh ranking-export <dataset>` |
+| `selector-ladder` | `RunSelectorLadder` | queue traversal, greedy and exact interval selectors against the window DP | `bash run.sh selector-ladder <dataset>` |
+| `window-states` | `RunWindowStates` | live and allocated window-DP states over span and pattern length | `bash run.sh window-states <dataset>` |
 <!-- generated:experiments:end -->
 
 Each run writes `<results tree>/<run_id>/` with `raw_results.csv` (one row per configuration:

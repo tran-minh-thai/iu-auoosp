@@ -4,8 +4,8 @@
 
     python3 tools/summarize_window_states.py <window-states dir> [<measured traversal-baseline tree>]
 
-The first table is machine-invariant (counts of states). The second, printed only when a measured
-tree is given, copies time and memory of the exact-window-dp arm at the reference k (20) and the
+The state-count listing is machine-invariant. The measured listing, printed only when a measured
+tree is given, copies time and memory of the exact-window-dp arm at the reference k of 20 and the
 span values the measured runs contain; it is read from that tree and is valid only as the
 measurement machine recorded it.
 """
