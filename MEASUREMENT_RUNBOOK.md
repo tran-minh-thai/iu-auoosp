@@ -142,6 +142,26 @@ of work whose output would be unusable.
 The steps below are what it does, written out. Follow them by hand only when a
 session has to be repeated on its own.
 
+## Next run: time of the end-to-end ranking with the certificate
+
+One command. It pulls, builds, refuses a dirty tree, measures the four arms of
+`certified-ranking` (direct, certified-occurrence, certified-extrema, certified-item)
+on the eleven databases, one after another, smallest first, and publishes and pushes
+only if the check passes: one run per database, four rows each, a time in every row,
+and the same top-20 values as the direct arm in every row.
+
+```
+cd /c/iu-auoosp && git pull && bash run_certified_ranking.sh
+```
+
+The work counters of the same scenario are already published
+(`results-invariant/certified_ranking_2026-12-09`); this session adds only the time.
+The duration is not known: no timing exists yet, and the runner caps every arm of
+every database at 60 minutes. A database that already has a run in
+`/c/iuoo-certified-ranking` is skipped, so if the command is interrupted, running
+the same line again continues where it stopped. Run it alone, as with every session
+here.
+
 ## Next run: the ablation the two genome databases still need
 
 One command. It pulls, builds, refuses a dirty tree, runs fourteen arms per
