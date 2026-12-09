@@ -78,6 +78,25 @@ if [ -n "${dirty}" ]; then
   Real content changes: commit or stash them before measuring."
 fi
 
+say "DATA -- every database must be present before anything is measured"
+missing=""
+for db in ${DATABASES}; do
+  found=""
+  for c in "datasets/${db}.seq" datasets/*/"${db}.seq"; do
+    [ -f "${c}" ] && { found=1; break; }
+  done
+  [ -n "${found}" ] || missing="${missing} ${db}"
+done
+if [ -n "${missing}" ]; then
+  die "no data file for:${missing}
+  Nothing was measured. In this checkout run, once:
+    bash datasets/pull.sh
+    python -m pip install -r tools/requirements.txt
+    python tools/build_baby.py
+  then run this command again."
+fi
+echo "  all databases present" | tee -a "${LOG}"
+
 say "MEASURE -- ${ARMS} arms per database  ($(date '+%H:%M:%S'))"
 echo "  Estimated duration: not known. The counters give the work, not the time; the" | tee -a "${LOG}"
 echo "  runner caps every arm of every database at 60 minutes." | tee -a "${LOG}"

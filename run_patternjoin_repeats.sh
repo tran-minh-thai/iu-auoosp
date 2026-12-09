@@ -115,6 +115,25 @@ if [ -n "${dirty}" ]; then
   If the content really changed, commit or stash it before measuring."
 fi
 
+say "DATA -- every database must be present before anything is measured"
+missing=""
+for db in ${DATABASES}; do
+  found=""
+  for c in "datasets/${db}.seq" datasets/*/"${db}.seq"; do
+    [ -f "${c}" ] && { found=1; break; }
+  done
+  [ -n "${found}" ] || missing="${missing} ${db}"
+done
+if [ -n "${missing}" ]; then
+  die "no data file for:${missing}
+  Nothing was measured. In this checkout run, once:
+    bash datasets/pull.sh
+    python -m pip install -r tools/requirements.txt
+    python tools/build_baby.py
+  then run this command again."
+fi
+echo "  all databases present" | tee -a "${LOG}"
+
 say "MEASURE -- pattern-join arm, 5 repetitions  ($(date '+%H:%M:%S'))"
 echo "  Estimated duration: about 25 hours in all (BMS1 about 1.5, FIFA about 8, ONLINE_RETAIL_II_QTY" | tee -a "${LOG}"
 echo "  about 15). EXTRAPOLATED from the single repetition already published, not measured." | tee -a "${LOG}"
