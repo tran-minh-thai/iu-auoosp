@@ -113,7 +113,7 @@ paths and third-party material. Results written earlier record old commit ids in
 | `iuno-results/`, `results-invariant/`, `results-probe/` | the three results trees above |
 | `run.sh` | builds the code and runs one experiment on one dataset |
 | `run_all_experiments.sh` | runs a set of experiments over a set of databases on the measurement machine |
-| `run_traversal_baseline.sh`, `run_rna_ablation.sh`, `run_rpl7a_gate.sh`, `run_certified_ranking.sh`, `run_patternjoin_repeats.sh`, `run_followup.sh`, `run_pending_sessions.sh` | measurement sessions: pull, build, run, check and publish |
+| `run_traversal_baseline.sh`, `run_rna_ablation.sh`, `run_rpl7a_gate.sh`, `run_certified_ranking.sh`, `run_patternjoin_repeats.sh`, `run_span_scaling.sh`, `run_followup.sh`, `run_pending_sessions.sh` | measurement sessions: pull, build, run, check and publish |
 | `run_iuoo_ablation_all.bat` | Windows helper used for the ablation campaign |
 | `push_results.sh` | publishes a finished results directory under `iuno-results/` |
 | `MEASUREMENT_RUNBOOK.md` | the next measurement sessions and how to check them |

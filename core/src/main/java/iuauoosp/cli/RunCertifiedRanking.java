@@ -106,6 +106,10 @@ public final class RunCertifiedRanking {
         int top = parsed.getInt("top", 20);
         int maxPatternLength = parsed.getInt("max-pattern-length", 4);
         boolean injectFault = parsed.flag("inject-fault");
+        String armOrder = parsed.get("arm-order", "forward");
+        if (!armOrder.equals("forward") && !armOrder.equals("reverse")) {
+            throw new IllegalArgumentException("--arm-order must be forward or reverse, got " + armOrder);
+        }
         double budgetMillis = parsed.getInt("cell-budget-minutes", 60) * 60_000.0;
         if (top > poolK) {
             throw new IllegalArgumentException("--top " + top + " exceeds --pool-k " + poolK);
@@ -128,6 +132,7 @@ public final class RunCertifiedRanking {
         metadata.put("timing_recorded", measuring);
         metadata.put("candidate_rule", "top pool-k of the external-only ranking (quantities forced to one)");
         metadata.put("fault_injected", injectFault);
+        metadata.put("arm_order", armOrder);
         Path runDir = outputDir.resolve(metadata.runId());
         metadata.writeTo(runDir);
 
@@ -138,9 +143,18 @@ public final class RunCertifiedRanking {
         TimingProtocol protocol = new TimingProtocol(
                 parsed.getInt("warmup", 3), parsed.getInt("repetitions", 0), true);
         String[] arms = {"direct", "certified-occurrence", "certified-extrema", "certified-item", "certified-auto"};
-        Answer reference = null;
-        try (ResultWriter out = new ResultWriter(runDir.resolve("raw_results.csv"), metadata)) {
-            for (String arm : arms) {
+        if (armOrder.equals("reverse")) {
+            java.util.Collections.reverse(java.util.Arrays.asList(arms));
+        }
+        // Every arm is measured first and compared afterwards against the direct arm,
+        // wherever the direct arm sits in the order: the comparison must not depend on
+        // which arm ran first, and no extra untimed call is made to obtain the reference
+        // (it would warm the code for whichever arm comes next).
+        List<String> doneArms = new ArrayList<>();
+        List<Answer> answers = new ArrayList<>();
+        List<TimingProtocol.Measured<Answer>> timings0 = new ArrayList<>();
+        for (String arm : arms) {
+            {
                 java.util.function.Supplier<Answer> action = () -> run(arm, db, unit, dictionary,
                         constraints, poolK, top, maxPatternLength, injectFault);
                 Answer answer;
@@ -164,9 +178,17 @@ public final class RunCertifiedRanking {
                     }
                 }
                 answer = new Answer(answer.top(), filled, answer.work(), answer.phaseMillis());
-                if (reference == null) {
-                    reference = answer;
-                }
+                doneArms.add(arm);
+                answers.add(answer);
+                timings0.add(timing);
+            }
+        }
+        Answer reference = answers.get(doneArms.indexOf("direct"));
+        try (ResultWriter out = new ResultWriter(runDir.resolve("raw_results.csv"), metadata)) {
+            for (int position = 0; position < doneArms.size(); position++) {
+                String arm = doneArms.get(position);
+                Answer answer = answers.get(position);
+                TimingProtocol.Measured<Answer> timing = timings0.get(position);
                 boolean sameValues = sameValues(reference.values(), answer.values());
                 boolean sameSet = new java.util.HashSet<>(reference.top()).equals(new java.util.HashSet<>(answer.top()));
                 boolean sameOrder = reference.top().equals(answer.top());
@@ -174,6 +196,7 @@ public final class RunCertifiedRanking {
                 Map<String, Object> configuration = new LinkedHashMap<>();
                 configuration.put("dataset", datasetName);
                 configuration.put("arm", arm);
+                configuration.put("arm_position", position + 1);
                 configuration.put("pool_k", poolK);
                 configuration.put("top", top);
                 configuration.put("gap_min", constraints.gapMin());

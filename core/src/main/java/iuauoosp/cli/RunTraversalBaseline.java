@@ -116,6 +116,23 @@ public final class RunTraversalBaseline {
         Set<String> axes = new LinkedHashSet<>(List.of(parsed.get("axes", "k,span-max,size").split(",")));
         double budgetMillis = parsed.getInt("cell-budget-minutes", 60) * 60_000.0;
         long sampleMicros = parsed.getInt("memory-sample-us", 1000);
+        // --arms keeps a subset of the arms, in their fixed order. The exact selector must stay:
+        // every row compares its answer with the exact arm's.
+        List<String> wanted = List.of(parsed.get("arms", "exact-window-dp,queue-traversal").split(","));
+        List<Arm> arms = new ArrayList<>();
+        for (Arm arm : ARMS) {
+            if (wanted.contains(arm.name())) {
+                arms.add(arm);
+            }
+        }
+        for (String name : wanted) {
+            if (ARMS.stream().noneMatch(a -> a.name().equals(name))) {
+                throw new IllegalArgumentException("unknown arm '" + name + "'; use exact-window-dp, queue-traversal");
+            }
+        }
+        if (arms.stream().noneMatch(a -> a.name().equals("exact-window-dp"))) {
+            throw new IllegalArgumentException("--arms must include exact-window-dp, the reference of every row");
+        }
 
         String role = treeRole(outputDir);
         boolean declared = "1".equals(System.getenv("IUOO_DEDICATED_MACHINE"));
@@ -141,7 +158,7 @@ public final class RunTraversalBaseline {
         metadata.put("dataset", datasetName);
         metadata.put("sequence_file", sequenceFile.toAbsolutePath().toString());
         metadata.put("utility_file", utilityFile.toAbsolutePath().toString());
-        metadata.put("arms", "exact-window-dp, queue-traversal");
+        metadata.put("arms", String.join(", ", arms.stream().map(Arm::name).toList()));
         metadata.put("output_tree_role", role);
         metadata.put("timing_and_memory_recorded", measuring);
         metadata.put("timing_and_memory_reason", why);
@@ -173,7 +190,7 @@ public final class RunTraversalBaseline {
                 QDatabase db = truncate(prefix(full, point.sizeFraction()), point.positionsFraction());
                 Constraints constraints = new Constraints(gapMin, gapMax, spanMin, point.spanMax());
                 Map<String, Outcome> outcomes = new LinkedHashMap<>();
-                for (Arm arm : ARMS) {
+                for (Arm arm : arms) {
                     MinerConfig config = new MinerConfig();
                     config.constraints = constraints;
                     config.k = point.k();
@@ -184,7 +201,7 @@ public final class RunTraversalBaseline {
                             : once(db, config));
                 }
                 Outcome exact = outcomes.get("exact-window-dp");
-                for (Arm arm : ARMS) {
+                for (Arm arm : arms) {
                     Outcome o = outcomes.get(arm.name());
                     out.writeRow(configurationRow(point, constraints, maxPatternLength, arm),
                             datasetRow(datasetName, db, point),

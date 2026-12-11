@@ -142,6 +142,26 @@ of work whose output would be unusable.
 The steps below are what it does, written out. Follow them by hand only when a
 session has to be repeated on its own.
 
+## Next run: arm order of the certified ranking, then the miner at span 12 to 24
+
+One command, two sessions, each publishing on its own after its check passes:
+
+```
+cd ~/OneDrive/Documents/iu-auoosp && git pull && CERTIFIED_ARM_ORDER=reverse CERTIFIED_DATABASES="baby DNA1_gnomad RPL7A_geuv COV_rna07w COV_rna24w" bash run_certified_ranking.sh; bash run_span_scaling.sh
+```
+
+**Arm order (about 10 minutes).** The forward session measured direct first and certified-auto
+last. On RPL7A_geuv and COV_rna07w certified-auto ran the direct code path and still came out at
+0.931 and 0.905 of direct. Hypothesis written before this session: if the arm measured first is
+slowed by a cold JIT, then with the order reversed the same ratio on those two databases is above
+1 by a similar amount; if the forward deviation was noise, it is within a few percent of 1 in both
+orders. Output in `/c/iuoo-certified-ranking-5arms-reverse`; every row carries `arm_position`.
+
+**Span 12 to 24 (about 8 hours, extrapolated).** `run_span_scaling.sh`: exact selector only, span
+12, 16, 20, 24 on the six biological databases and baby, 12 and 16 on FIFA (FIFA at 20 is
+extrapolated to about 7.4 hours per call and is not measured). Cell budget 600 minutes. Hypothesis
+in the header of the script. Output in `/c/iuoo-span-scaling`.
+
 ## Next run: time of the end-to-end ranking with the certificate
 
 One command. It pulls, builds, refuses a dirty tree, measures the five arms of

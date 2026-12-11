@@ -22,7 +22,15 @@ set -u
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${ROOT}"
-OUT="${CERTIFIED_OUT:-/c/iuoo-certified-ranking-5arms}"
+# CERTIFIED_ARM_ORDER=reverse measures the arms in the opposite order (certified-auto
+# first, direct last), to test whether the arm measured first is slowed by a cold JIT.
+# Each order writes into its own directory, so the two sessions are never merged.
+ARM_ORDER="${CERTIFIED_ARM_ORDER:-forward}"
+case "${ARM_ORDER}" in
+  forward) OUT="${CERTIFIED_OUT:-/c/iuoo-certified-ranking-5arms}" ;;
+  reverse) OUT="${CERTIFIED_OUT:-/c/iuoo-certified-ranking-5arms-reverse}" ;;
+  *) echo "STOPPED: CERTIFIED_ARM_ORDER must be forward or reverse, got ${ARM_ORDER}" >&2; exit 2 ;;
+esac
 # Windows Python needs C:/..., not the /c/... that Git Bash hands the shell; see
 # run_rna_ablation.sh for the case where a check found nothing because of this.
 OUT_NATIVE="$(cygpath -m "${OUT}" 2>/dev/null || echo "${OUT}")"
@@ -109,7 +117,7 @@ for db in ${DATABASES}; do
   fi
   printf '  %s  %s\n' "$(date '+%H:%M:%S')" "${db}" | tee -a "${LOG}"
   env IUOO_RESULTS_DIR="${OUT}" IUOO_DEDICATED_MACHINE=1 \
-      bash run.sh certified-ranking "${db}" >>"${LOG}" 2>&1
+      bash run.sh certified-ranking "${db}" --arm-order "${ARM_ORDER}" >>"${LOG}" 2>&1
   code=$?
   [ "${code}" -eq 0 ] || echo "  ${db}: exited ${code}; the check below says what landed." | tee -a "${LOG}"
 done
@@ -140,7 +148,7 @@ for name in want:
     meta = json.load(open(os.path.join(os.path.dirname(path), 'run_meta.json'), encoding='utf-8-sig'))
     timed = sum(1 for r in rows if r.get('time_mean_ms', '') != '')
     same = sum(1 for r in rows if r.get('same_top_values_as_direct') == 'true')
-    ok = len(rows) == arms and timed == arms and same == arms and meta.get('timing_recorded') is True
+    ok = len(rows) == arms and timed == arms and same == arms and meta.get('timing_recorded') is True and meta.get('arm_order', 'forward') == '${ARM_ORDER}'
     print(f'{name:22s} {\"ok  \" if ok else \"FAIL\"}  rows={len(rows)}/{arms}  timed={timed}  same_top_values={same}')
     if meta.get('timing_recorded') is not True:
         print(f'{\"\":22s}       timing_recorded is {meta.get(\"timing_recorded\")!r}: no measurement machine seen')
