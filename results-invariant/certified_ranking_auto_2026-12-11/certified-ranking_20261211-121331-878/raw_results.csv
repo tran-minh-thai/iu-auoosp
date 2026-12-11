@@ -1,0 +1,6 @@
+run_id,scenario,dataset,arm,pool_k,top,gap_min,gap_max,span_min,span_max,max_pattern_length,alphabet_size,sequence_count,occurrences_enumerated,occurrences_solved,weighted_solves_patterns,cardinality_solves_patterns,patterns_evaluated_exactly,pairs_in_cut,pairs_undecided,auto_probe_pairs,auto_probe_pairs_decided,auto_choice,same_top_values_as_direct,same_top_set_as_direct,same_top_order_as_direct
+certified-ranking_20261211-121331-878,certified-ranking,ONLINE_RETAIL_II_QTY,direct,100,20,0,2,2,8,4,4631,5767,16425,16425,100,0,100,0,0,0,0,n/a,true,true,true
+certified-ranking_20261211-121331-878,certified-ranking,ONLINE_RETAIL_II_QTY,certified-occurrence,100,20,0,2,2,8,4,4631,5767,32798,32798,87,10536,87,1790,1002,0,0,n/a,true,true,true
+certified-ranking_20261211-121331-878,certified-ranking,ONLINE_RETAIL_II_QTY,certified-extrema,100,20,0,2,2,8,4,4631,5767,32798,16373,87,0,87,1790,1462,0,0,n/a,true,true,true
+certified-ranking_20261211-121331-878,certified-ranking,ONLINE_RETAIL_II_QTY,certified-item,100,20,0,2,2,8,4,4631,5767,16425,16425,100,0,100,1790,1647,0,0,n/a,true,true,true
+certified-ranking_20261211-121331-878,certified-ranking,ONLINE_RETAIL_II_QTY,certified-auto,100,20,0,2,2,8,4,4631,5767,16425,16425,100,0,100,0,0,35,3,direct,true,true,true

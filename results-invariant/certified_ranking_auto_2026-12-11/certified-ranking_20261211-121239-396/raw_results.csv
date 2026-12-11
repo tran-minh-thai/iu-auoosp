@@ -1,0 +1,6 @@
+run_id,scenario,dataset,arm,pool_k,top,gap_min,gap_max,span_min,span_max,max_pattern_length,alphabet_size,sequence_count,occurrences_enumerated,occurrences_solved,weighted_solves_patterns,cardinality_solves_patterns,patterns_evaluated_exactly,pairs_in_cut,pairs_undecided,auto_probe_pairs,auto_probe_pairs_decided,auto_choice,same_top_values_as_direct,same_top_set_as_direct,same_top_order_as_direct
+certified-ranking_20261211-121239-396,certified-ranking,COV_ivtcov,direct,100,20,0,2,2,8,4,4,1,485688,485688,100,0,100,0,0,0,0,n/a,true,true,true
+certified-ranking_20261211-121239-396,certified-ranking,COV_ivtcov,certified-occurrence,100,20,0,2,2,8,4,4,1,971376,971376,100,100,100,1790,1432,0,0,n/a,true,true,true
+certified-ranking_20261211-121239-396,certified-ranking,COV_ivtcov,certified-extrema,100,20,0,2,2,8,4,4,1,971376,485688,100,0,100,1790,1790,0,0,n/a,true,true,true
+certified-ranking_20261211-121239-396,certified-ranking,COV_ivtcov,certified-item,100,20,0,2,2,8,4,4,1,485688,485688,100,0,100,1790,1790,0,0,n/a,true,true,true
+certified-ranking_20261211-121239-396,certified-ranking,COV_ivtcov,certified-auto,100,20,0,2,2,8,4,4,1,485688,485688,100,0,100,0,0,35,0,direct,true,true,true

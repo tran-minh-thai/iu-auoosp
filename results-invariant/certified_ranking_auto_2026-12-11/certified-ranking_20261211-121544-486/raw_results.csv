@@ -1,0 +1,6 @@
+run_id,scenario,dataset,arm,pool_k,top,gap_min,gap_max,span_min,span_max,max_pattern_length,sequence_count,alphabet_size,occurrences_enumerated,occurrences_solved,weighted_solves_patterns,cardinality_solves_patterns,patterns_evaluated_exactly,pairs_in_cut,pairs_undecided,auto_probe_pairs,auto_probe_pairs_decided,auto_choice,same_top_values_as_direct,same_top_set_as_direct,same_top_order_as_direct
+certified-ranking_20261211-121544-486,certified-ranking,FIFA,direct,100,20,0,2,2,8,4,20450,2990,187465,187465,100,0,100,0,0,0,0,n/a,true,true,true
+certified-ranking_20261211-121544-486,certified-ranking,FIFA,certified-occurrence,100,20,0,2,2,8,4,20450,2990,233656,233656,15,171266,15,1790,11,0,0,n/a,true,true,true
+certified-ranking_20261211-121544-486,certified-ranking,FIFA,certified-extrema,100,20,0,2,2,8,4,20450,2990,374930,187465,100,0,100,1790,1790,0,0,n/a,true,true,true
+certified-ranking_20261211-121544-486,certified-ranking,FIFA,certified-item,100,20,0,2,2,8,4,20450,2990,187465,187465,100,0,100,1790,1790,0,0,n/a,true,true,true
+certified-ranking_20261211-121544-486,certified-ranking,FIFA,certified-auto,100,20,0,2,2,8,4,20450,2990,187465,187465,100,0,100,0,0,35,0,direct,true,true,true
