@@ -22,13 +22,26 @@ set -u
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${ROOT}"
-# CERTIFIED_ARM_ORDER=reverse measures the arms in the opposite order (certified-auto
-# first, direct last), to test whether the arm measured first is slowed by a cold JIT.
-# Each order writes into its own directory, so the two sessions are never merged.
+# SCHEDULE. The arms are measured interleaved: every round runs each arm once and the
+# order rotates from round to round (TimingProtocol.measureInterleaved). Measured one
+# after another, the arm measured first came out 1.7% to 7.7% slower than the same code
+# measured last (iuno-results/20261211-084034-92fe36b against 20261211-112950-d4cc103).
+# CERTIFIED_SCHEDULE=sequential restores that earlier protocol, only to reproduce it.
+#
+# CERTIFIED_ARM_ORDER=reverse starts the rotation from the opposite end. Under the
+# interleaved schedule both orders must give the same ratios within noise; running both
+# on a few databases is the check that the schedule removed the position effect.
+# Each order and schedule writes into its own directory, so sessions are never merged.
 ARM_ORDER="${CERTIFIED_ARM_ORDER:-forward}"
+SCHEDULE="${CERTIFIED_SCHEDULE:-interleaved}"
+case "${SCHEDULE}" in
+  interleaved) SCHED_FLAG=""; SCHED_META="interleaved-rotating"; SUFFIX="-interleaved" ;;
+  sequential)  SCHED_FLAG="--sequential"; SCHED_META="sequential"; SUFFIX="" ;;
+  *) echo "STOPPED: CERTIFIED_SCHEDULE must be interleaved or sequential, got ${SCHEDULE}" >&2; exit 2 ;;
+esac
 case "${ARM_ORDER}" in
-  forward) OUT="${CERTIFIED_OUT:-/c/iuoo-certified-ranking-5arms}" ;;
-  reverse) OUT="${CERTIFIED_OUT:-/c/iuoo-certified-ranking-5arms-reverse}" ;;
+  forward) OUT="${CERTIFIED_OUT:-/c/iuoo-certified-ranking-5arms${SUFFIX}}" ;;
+  reverse) OUT="${CERTIFIED_OUT:-/c/iuoo-certified-ranking-5arms${SUFFIX}-reverse}" ;;
   *) echo "STOPPED: CERTIFIED_ARM_ORDER must be forward or reverse, got ${ARM_ORDER}" >&2; exit 2 ;;
 esac
 # Windows Python needs C:/..., not the /c/... that Git Bash hands the shell; see
@@ -117,7 +130,7 @@ for db in ${DATABASES}; do
   fi
   printf '  %s  %s\n' "$(date '+%H:%M:%S')" "${db}" | tee -a "${LOG}"
   env IUOO_RESULTS_DIR="${OUT}" IUOO_DEDICATED_MACHINE=1 \
-      bash run.sh certified-ranking "${db}" --arm-order "${ARM_ORDER}" >>"${LOG}" 2>&1
+      bash run.sh certified-ranking "${db}" --arm-order "${ARM_ORDER}" ${SCHED_FLAG} >>"${LOG}" 2>&1
   code=$?
   [ "${code}" -eq 0 ] || echo "  ${db}: exited ${code}; the check below says what landed." | tee -a "${LOG}"
 done
@@ -148,7 +161,7 @@ for name in want:
     meta = json.load(open(os.path.join(os.path.dirname(path), 'run_meta.json'), encoding='utf-8-sig'))
     timed = sum(1 for r in rows if r.get('time_mean_ms', '') != '')
     same = sum(1 for r in rows if r.get('same_top_values_as_direct') == 'true')
-    ok = len(rows) == arms and timed == arms and same == arms and meta.get('timing_recorded') is True and meta.get('arm_order', 'forward') == '${ARM_ORDER}'
+    ok = len(rows) == arms and timed == arms and same == arms and meta.get('timing_recorded') is True and meta.get('arm_order', 'forward') == '${ARM_ORDER}' and meta.get('timing_schedule', 'sequential') == '${SCHED_META}'
     print(f'{name:22s} {\"ok  \" if ok else \"FAIL\"}  rows={len(rows)}/{arms}  timed={timed}  same_top_values={same}')
     if meta.get('timing_recorded') is not True:
         print(f'{\"\":22s}       timing_recorded is {meta.get(\"timing_recorded\")!r}: no measurement machine seen')

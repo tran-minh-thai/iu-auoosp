@@ -107,6 +107,7 @@ public final class RunCertifiedRanking {
         int maxPatternLength = parsed.getInt("max-pattern-length", 4);
         boolean injectFault = parsed.flag("inject-fault");
         String armOrder = parsed.get("arm-order", "forward");
+        boolean sequential = parsed.flag("sequential");
         if (!armOrder.equals("forward") && !armOrder.equals("reverse")) {
             throw new IllegalArgumentException("--arm-order must be forward or reverse, got " + armOrder);
         }
@@ -133,6 +134,7 @@ public final class RunCertifiedRanking {
         metadata.put("candidate_rule", "top pool-k of the external-only ranking (quantities forced to one)");
         metadata.put("fault_injected", injectFault);
         metadata.put("arm_order", armOrder);
+        metadata.put("timing_schedule", sequential ? "sequential" : "interleaved-rotating");
         Path runDir = outputDir.resolve(metadata.runId());
         metadata.writeTo(runDir);
 
@@ -153,13 +155,29 @@ public final class RunCertifiedRanking {
         List<String> doneArms = new ArrayList<>();
         List<Answer> answers = new ArrayList<>();
         List<TimingProtocol.Measured<Answer>> timings0 = new ArrayList<>();
+        List<java.util.function.Supplier<Answer>> actions = new ArrayList<>();
         for (String arm : arms) {
+            actions.add(() -> run(arm, db, unit, dictionary,
+                    constraints, poolK, top, maxPatternLength, injectFault));
+        }
+        // Interleaved by default: the arms are compared with one another, and measured one
+        // after another the arm measured first came out up to 7.7% slower than the same code
+        // measured last. --sequential restores the earlier protocol, to reproduce old runs.
+        List<TimingProtocol.Measured<Answer>> interleaved = null;
+        List<List<Integer>> positions = new ArrayList<>();
+        if (measuring && !sequential) {
+            interleaved = protocol.measureInterleaved(actions, Answer::checksum, budgetMillis, positions);
+        }
+        for (int a = 0; a < arms.length; a++) {
+            String arm = arms[a];
             {
-                java.util.function.Supplier<Answer> action = () -> run(arm, db, unit, dictionary,
-                        constraints, poolK, top, maxPatternLength, injectFault);
+                java.util.function.Supplier<Answer> action = actions.get(a);
                 Answer answer;
                 TimingProtocol.Measured<Answer> timing = null;
-                if (measuring) {
+                if (interleaved != null) {
+                    timing = interleaved.get(a);
+                    answer = timing.value();
+                } else if (measuring) {
                     timing = protocol.measure(action, Answer::checksum, budgetMillis);
                     answer = timing.value();
                 } else {
@@ -221,6 +239,14 @@ public final class RunCertifiedRanking {
                 Map<String, Object> timings = new LinkedHashMap<>();
                 if (measuring && timing != null) {
                     timings.putAll(timing.asRow("time"));
+                    timings.put("time_interleaved", interleaved != null);
+                    if (interleaved != null) {
+                        List<Integer> p = positions.get(position);
+                        timings.put("time_mean_position",
+                                Math.round(p.stream().mapToInt(Integer::intValue).average().orElse(Double.NaN) * 1000.0) / 1000.0);
+                        timings.put("time_positions_each",
+                                String.join(";", p.stream().map(String::valueOf).toList()));
+                    }
                     for (int i = 0; i < PHASES.length; i++) {
                         timings.put("phase_" + PHASES[i] + "_ms_last_run", answer.phaseMillis()[i]);
                     }

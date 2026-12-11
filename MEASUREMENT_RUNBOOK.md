@@ -142,7 +142,24 @@ of work whose output would be unusable.
 The steps below are what it does, written out. Follow them by hand only when a
 session has to be repeated on its own.
 
-## Next run: arm order of the certified ranking, then the miner at span 12 to 24
+## Next run: certified ranking under the interleaved schedule
+
+One command; each session checks and publishes on its own:
+
+```
+cd ~/OneDrive/Documents/iu-auoosp && git pull && CERTIFIED_ARM_ORDER=reverse CERTIFIED_DATABASES="baby DNA1_gnomad RPL7A_geuv COV_rna07w COV_rna24w" bash run_certified_ranking.sh; bash run_certified_ranking.sh
+```
+
+The arms are now measured interleaved (every round runs each arm once, the order rotates).
+The sequential sessions showed the arm measured first 1.7% to 7.7% slower than the same code
+measured last. First session, about 10 minutes: five small databases, rotation started from the
+reverse end. Second session, about 130 minutes: all eleven databases, forward. Hypothesis written
+before these sessions: on the five databases measured in both orders, every ratio to direct agrees
+between the two orders within the noise of the arms (about 3%), and certified-auto over direct is
+within 3% of 1 wherever it runs the direct path. Output in `/c/iuoo-certified-ranking-5arms-interleaved`
+and `/c/iuoo-certified-ranking-5arms-interleaved-reverse`.
+
+## Done (2026-12-11): arm order of the certified ranking, then the miner at span 12 to 24
 
 One command, two sessions, each publishing on its own after its check passes:
 

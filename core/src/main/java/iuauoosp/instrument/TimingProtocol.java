@@ -229,6 +229,125 @@ public final class TimingProtocol {
                 lastWarmupNanos / 1e6, collectGarbageBetweenRepetitions, overTime);
     }
 
+    /**
+     * Measures several actions that are compared with one another, interleaved: every
+     * warm-up round and every repetition round runs each action once, and the order
+     * inside a round rotates by one position from round to round.
+     *
+     * <p>Why. Measured one after another, each with its own warm-ups, the action
+     * measured FIRST in the process came out 1.7% to 7.7% slower than the same code
+     * measured last (certified-ranking scenario, arm order forward against reverse, on
+     * five databases of 0.3 to 1.8 s per call). Three warm-up calls per action did not
+     * remove it, so the cause is the age of the process, not the action's own warm-up.
+     * Interleaving gives every action the same process age: each sits in each position
+     * equally often when the number of rounds is a multiple of the number of actions,
+     * and nearly so otherwise.
+     *
+     * <p>Repetitions. One count for all actions, the largest of the tiers their last
+     * warm-ups call for, so no action gets fewer repetitions than the sequential
+     * protocol would give it. With an override, the override.
+     *
+     * <p>Budget. Per action, on that action's own accumulated wall time, checked after
+     * every call from the first warm-up on. An action over its budget leaves the
+     * rotation and is returned with {@link Measured#overTime()} set and the timings it
+     * produced; the others continue.
+     *
+     * @param positionsOut when not null, receives for each action the 1-based position
+     *                     it held in each repetition round, in round order
+     */
+    public <T> List<Measured<T>> measureInterleaved(List<Supplier<T>> actions,
+                                                    Function<T, String> identity,
+                                                    double budgetMillisPerAction,
+                                                    List<List<Integer>> positionsOut) {
+        int n = actions.size();
+        if (n == 0) {
+            throw new IllegalArgumentException("at least one action is required");
+        }
+        List<T> values = new ArrayList<>(java.util.Collections.nCopies(n, null));
+        double[] spentMillis = new double[n];
+        double[] lastWarmupMillis = new double[n];
+        boolean[] overTime = new boolean[n];
+        String[] reference = new String[n];
+        List<List<Double>> timings = new ArrayList<>();
+        List<List<Integer>> positions = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            timings.add(new ArrayList<>());
+            positions.add(new ArrayList<>());
+        }
+        int round = 0;
+        for (int w = 0; w < warmupRuns; w++, round++) {
+            for (int slot = 0; slot < n; slot++) {
+                int i = (slot + round) % n;
+                if (overTime[i]) {
+                    continue;
+                }
+                long t0 = System.nanoTime();
+                values.set(i, actions.get(i).get());
+                double ms = (System.nanoTime() - t0) / 1e6;
+                lastWarmupMillis[i] = ms;
+                spentMillis[i] += ms;
+                if (budgetMillisPerAction > 0 && spentMillis[i] > budgetMillisPerAction) {
+                    // As in measure(): the warm-up is the only timing there is, a LOWER bound.
+                    overTime[i] = true;
+                    timings.get(i).add(ms);
+                }
+            }
+        }
+        int repetitions = repetitionsOverride;
+        if (repetitions <= 0) {
+            repetitions = 0;
+            for (int i = 0; i < n; i++) {
+                if (!overTime[i]) {
+                    repetitions = Math.max(repetitions, repetitionsFor(lastWarmupMillis[i] / 1e3));
+                }
+            }
+        }
+        for (int rep = 0; rep < repetitions; rep++, round++) {
+            int position = 0;
+            for (int slot = 0; slot < n; slot++) {
+                int i = (slot + round) % n;
+                if (overTime[i]) {
+                    continue;
+                }
+                position++;
+                if (collectGarbageBetweenRepetitions) {
+                    System.gc();
+                }
+                long t0 = System.nanoTime();
+                T value = actions.get(i).get();
+                double ms = (System.nanoTime() - t0) / 1e6;
+                values.set(i, value);
+                timings.get(i).add(ms);
+                positions.get(i).add(position);
+                spentMillis[i] += ms;
+                String fingerprint = identity.apply(value);
+                if (reference[i] == null) {
+                    reference[i] = fingerprint;
+                } else if (!reference[i].equals(fingerprint)) {
+                    throw new IllegalStateException(
+                            "The result of action " + i + " changed between repetitions ("
+                                    + reference[i] + " then " + fingerprint + "). The run is "
+                                    + "not deterministic, so its timings measure two different "
+                                    + "computations and cannot be reported.");
+                }
+                if (budgetMillisPerAction > 0 && spentMillis[i] > budgetMillisPerAction
+                        && rep + 1 < repetitions) {
+                    overTime[i] = true;
+                }
+            }
+        }
+        List<Measured<T>> out = new ArrayList<>(n);
+        for (int i = 0; i < n; i++) {
+            double[] millis = timings.get(i).stream().mapToDouble(Double::doubleValue).toArray();
+            out.add(new Measured<>(values.get(i), millis, warmupRuns, lastWarmupMillis[i],
+                    collectGarbageBetweenRepetitions, overTime[i]));
+            if (positionsOut != null) {
+                positionsOut.add(positions.get(i));
+            }
+        }
+        return out;
+    }
+
     private static double spent(long startedNanos) {
         return (System.nanoTime() - startedNanos) / 1e6;
     }
