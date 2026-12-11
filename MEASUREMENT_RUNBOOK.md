@@ -144,10 +144,11 @@ session has to be repeated on its own.
 
 ## Next run: time of the end-to-end ranking with the certificate
 
-One command. It pulls, builds, refuses a dirty tree, measures the four arms of
-`certified-ranking` (direct, certified-occurrence, certified-extrema, certified-item)
+One command. It pulls, builds, refuses a dirty tree, measures the five arms of
+`certified-ranking` (direct, certified-occurrence, certified-extrema, certified-item,
+certified-auto)
 on the eleven databases, one after another, smallest first, and publishes and pushes
-only if the check passes: one run per database, four rows each, a time in every row,
+only if the check passes: one run per database, five rows each, a time in every row,
 and the same top-20 values as the direct arm in every row.
 
 ```

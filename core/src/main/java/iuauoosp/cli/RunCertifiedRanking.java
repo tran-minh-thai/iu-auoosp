@@ -43,6 +43,9 @@ import java.util.Map;
  *       no selection solved for the bracket.</li>
  *   <li><b>certified-item</b>: the same, but with the item-level bracket that reads each sequence
  *       once and enumerates no occurrence for a candidate whose pairs are all decided.</li>
+ *   <li><b>certified-auto</b>: brackets a small fixed probe of candidates, counts how many of the
+ *       probe pairs the brackets decide, and runs certified-item when that share reaches
+ *       {@link #AUTO_MIN_DECIDED_SHARE}, direct otherwise. Both branches are exact.</li>
  * </ul>
  *
  * <p>A certified arm must return the direct arm's top set and order; the run stops otherwise.
@@ -64,6 +67,10 @@ public final class RunCertifiedRanking {
         long pairsTotal;
         long pairsUndecided;
         long patternsEvaluated;
+        long probePairs;
+        long probeDecided;
+        /** -1 not the auto arm, 0 auto chose direct, 1 auto chose the certificate. */
+        int autoChoice = -1;
     }
 
     /** What an arm returns: the top patterns in order with their exact values. */
@@ -72,6 +79,17 @@ public final class RunCertifiedRanking {
             return top.toString();
         }
     }
+
+    /**
+     * Share of probe pairs the item brackets must decide for the auto arm to use the certificate.
+     * Over the eleven databases of the first measurement the share of decided pairs in the whole
+     * cut was 0 on eight, 0.08 on one and 0.89 on one (nothing between), so any value in (0.08,
+     * 0.89) separates them; 0.25 is the one chosen before the auto arm was ever run.
+     */
+    static final double AUTO_MIN_DECIDED_SHARE = 0.25;
+    /** Probe: this many top-ranked candidates, and this many others spread over the rest of the pool. */
+    static final int AUTO_PROBE_TOP = 5;
+    static final int AUTO_PROBE_OTHERS = 5;
 
     private static final String[] PHASES = {"candidates", "enumerate_and_bracket", "weighted_solve", "sort"};
 
@@ -105,7 +123,7 @@ public final class RunCertifiedRanking {
         metadata.put("dataset", datasetName);
         metadata.put("sequence_file", sequenceFile.toAbsolutePath().toString());
         metadata.put("utility_file", utilityFile.toAbsolutePath().toString());
-        metadata.put("arms", "direct, certified-occurrence, certified-extrema, certified-item");
+        metadata.put("arms", "direct, certified-occurrence, certified-extrema, certified-item, certified-auto");
         metadata.put("output_tree_role", role);
         metadata.put("timing_recorded", measuring);
         metadata.put("candidate_rule", "top pool-k of the external-only ranking (quantities forced to one)");
@@ -119,7 +137,7 @@ public final class RunCertifiedRanking {
 
         TimingProtocol protocol = new TimingProtocol(
                 parsed.getInt("warmup", 3), parsed.getInt("repetitions", 0), true);
-        String[] arms = {"direct", "certified-occurrence", "certified-extrema", "certified-item"};
+        String[] arms = {"direct", "certified-occurrence", "certified-extrema", "certified-item", "certified-auto"};
         Answer reference = null;
         try (ResultWriter out = new ResultWriter(runDir.resolve("raw_results.csv"), metadata)) {
             for (String arm : arms) {
@@ -171,6 +189,9 @@ public final class RunCertifiedRanking {
                 counters.put("patterns_evaluated_exactly", w.patternsEvaluated);
                 counters.put("pairs_in_cut", w.pairsTotal);
                 counters.put("pairs_undecided", w.pairsUndecided);
+                counters.put("auto_probe_pairs", w.probePairs);
+                counters.put("auto_probe_pairs_decided", w.probeDecided);
+                counters.put("auto_choice", w.autoChoice < 0 ? "n/a" : (w.autoChoice == 1 ? "certified-item" : "direct"));
                 counters.put("same_top_values_as_direct", sameValues);
                 counters.put("same_top_set_as_direct", sameSet);
                 counters.put("same_top_order_as_direct", sameOrder);
@@ -233,11 +254,21 @@ public final class RunCertifiedRanking {
         long t1 = System.nanoTime();
         phase[0] = (t1 - t0) / 1e6;
 
+        String effective = arm;
+        double[][] probed = new double[n][];
+        if (arm.equals("certified-auto")) {
+            effective = autoProbe(db, constraints, candidates, t, probed, work);
+            work.autoChoice = effective.equals("direct") ? 0 : 1;
+            long tp = System.nanoTime();
+            phase[1] = (tp - t1) / 1e6;
+            t1 = tp;
+        }
+
         double[] exact = new double[n];
         boolean[] evaluated = new boolean[n];
         long t2;
 
-        if (arm.equals("direct")) {
+        if (effective.equals("direct")) {
             for (int i = 0; i < n; i++) {
                 exact[i] = weighted(db, dictionary, constraints, candidates.get(i), work);
                 evaluated[i] = true;
@@ -249,15 +280,15 @@ public final class RunCertifiedRanking {
             double[] lo = new double[n];
             double[] hi = new double[n];
             for (int i = 0; i < n; i++) {
-                double[] bracket = arm.equals("certified-item")
-                        ? itemBracket(db, constraints, candidates.get(i))
+                double[] bracket = effective.equals("certified-item")
+                        ? (probed[i] != null ? probed[i] : itemBracket(db, constraints, candidates.get(i)))
                         : occurrenceBracket(db, dictionary, constraints, candidates.get(i), work,
                                 !arm.equals("certified-extrema"));
                 lo[i] = bracket[0];
                 hi[i] = bracket[1];
             }
             long t1b = System.nanoTime();
-            phase[1] = (t1b - t1) / 1e6;
+            phase[1] += (t1b - t1) / 1e6;
             // Pairs with a member of the flat top: undecided pairs force both to be solved exactly.
             boolean[] need = new boolean[n];
             for (int i = 0; i < t; i++) {
@@ -403,6 +434,51 @@ public final class RunCertifiedRanking {
         double mu = muWeighted / cardinality;
         double delta = deltaWeighted / cardinality;
         return new double[] {Math.max(omegaMin, mu - delta), Math.min(omegaMax, mu + delta)};
+    }
+
+    /**
+     * Cheap probe for the auto arm: bracket a few top-ranked and a few other candidates with the
+     * item-level bracket, test every probe pair the way the certificate does, and choose. Brackets
+     * computed here are stored in {@code probed} so the certified branch does not recompute them.
+     */
+    private static String autoProbe(QDatabase db, Constraints constraints, List<Candidate> candidates,
+                                    int t, double[][] probed, Work work) {
+        int n = candidates.size();
+        List<Integer> topIdx = new ArrayList<>();
+        for (int i = 0; i < Math.min(AUTO_PROBE_TOP, t); i++) {
+            topIdx.add(i);
+        }
+        List<Integer> otherIdx = new ArrayList<>();
+        int rest = n - t;
+        for (int m = 0; m < AUTO_PROBE_OTHERS && rest > 0; m++) {
+            int j = t + (int) ((m + 0.5) * rest / AUTO_PROBE_OTHERS);
+            if (j < n && !otherIdx.contains(j)) {
+                otherIdx.add(j);
+            }
+        }
+        List<Integer> all = new ArrayList<>(topIdx);
+        all.addAll(otherIdx);
+        for (int i : all) {
+            probed[i] = itemBracket(db, constraints, candidates.get(i));
+        }
+        for (int a = 0; a < topIdx.size(); a++) {
+            int i = topIdx.get(a);
+            List<Integer> partners = new ArrayList<>(otherIdx);
+            for (int b = a + 1; b < topIdx.size(); b++) {
+                partners.add(topIdx.get(b));
+            }
+            for (int j : partners) {
+                work.probePairs++;
+                boolean decided = probed[i][0] * candidates.get(i).flat() > probed[j][1] * candidates.get(j).flat();
+                if (decided) {
+                    work.probeDecided++;
+                }
+            }
+        }
+        boolean certify = work.probePairs > 0
+                && (double) work.probeDecided / work.probePairs >= Double.parseDouble(
+                        System.getProperty("iuoo.auto_min_decided", Double.toString(AUTO_MIN_DECIDED_SHARE)));
+        return certify ? "certified-item" : "direct";
     }
 
     /** Item-level bracket: one scan per sequence, no occurrence enumerated. */

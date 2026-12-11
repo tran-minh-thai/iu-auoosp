@@ -6,7 +6,7 @@
 #   bash run_certified_ranking.sh
 #
 # WHAT RUNS. Scenario certified-ranking, runner RunCertifiedRanking, once per database:
-# four arms (direct, certified-occurrence, certified-extrema, certified-item) that must
+# five arms (direct, certified-occurrence, certified-extrema, certified-item, certified-auto) that must
 # return the same top-20 weighted values, each under the timing protocol. The work
 # counters are already published under results-invariant/certified_ranking_2026-12-09;
 # this session adds only what a counter cannot give, the time.
@@ -39,7 +39,7 @@ fi
 LOG="${ROOT}/run-certified-ranking-$(date +%Y%m%d-%H%M%S).log"
 
 DATABASES="${CERTIFIED_DATABASES:-baby DNA1_gnomad RPL7A_geuv COV_rna07w COV_rna24w COV_ivtcov BMS1 SIGN ONLINE_RETAIL_II_QTY ONLINE_RETAIL_II_ALL FIFA}"
-ARMS=4
+ARMS=5
 
 say () { printf '\n=== %s ===\n' "$*" | tee -a "${LOG}"; }
 die () {
@@ -115,7 +115,7 @@ for db in ${DATABASES}; do
 done
 printf '  done in %d min\n' "$(( (SECONDS - started) / 60 ))" | tee -a "${LOG}"
 
-say "CHECK -- one run per database, four arms, times present, same top-20 values"
+say "CHECK -- one run per database, five arms, times present, same top-20 values"
 "${PY}" -c "
 import csv, glob, json, os, sys
 
