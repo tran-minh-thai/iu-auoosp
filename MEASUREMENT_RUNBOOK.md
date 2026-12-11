@@ -159,7 +159,7 @@ The work counters of the same scenario are already published
 (`results-invariant/certified_ranking_2026-12-09`); this session adds only the time.
 The duration is not known: no timing exists yet, and the runner caps every arm of
 every database at 60 minutes. A database that already has a run in
-`/c/iuoo-certified-ranking` is skipped, so if the command is interrupted, running
+`/c/iuoo-certified-ranking-5arms` is skipped, so if the command is interrupted, running
 the same line again continues where it stopped. Run it alone, as with every session
 here.
 

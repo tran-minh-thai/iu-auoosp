@@ -22,7 +22,7 @@ set -u
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${ROOT}"
-OUT="${CERTIFIED_OUT:-/c/iuoo-certified-ranking}"
+OUT="${CERTIFIED_OUT:-/c/iuoo-certified-ranking-5arms}"
 # Windows Python needs C:/..., not the /c/... that Git Bash hands the shell; see
 # run_rna_ablation.sh for the case where a check found nothing because of this.
 OUT_NATIVE="$(cygpath -m "${OUT}" 2>/dev/null || echo "${OUT}")"
