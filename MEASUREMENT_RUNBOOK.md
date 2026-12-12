@@ -142,7 +142,20 @@ of work whose output would be unusable.
 The steps below are what it does, written out. Follow them by hand only when a
 session has to be repeated on its own.
 
-## Next run: spread across processes on the five short databases
+## Next run: the rest of the spread across processes (about 50 hours)
+
+```
+cd ~/OneDrive/Documents/iu-auoosp && git pull && bash run_process_spread_rest.sh
+```
+
+Four stages, each published as soon as it passes its check: SIGN and COV_ivtcov (ablation and
+certified ranking, 5 processes, ~4 h); certified ranking on BMS1, FIFA, ONLINE_RETAIL_II_QTY,
+ONLINE_RETAIL_II_ALL (5 processes, ~9 h); ablation without pattern join on those four databases,
+one process per stage, three stages (~12 h each). All times extrapolated. Pasting it again after
+an interruption continues and does not publish a stage twice. Read all stages together with
+`python3 tools/process_spread.py <tree> <tree> ...`.
+
+## Done (2026-12-12): spread across processes on the five short databases
 
 ```
 cd ~/OneDrive/Documents/iu-auoosp && git pull && bash run_process_spread.sh

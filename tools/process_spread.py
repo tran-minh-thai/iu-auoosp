@@ -13,7 +13,9 @@ For every ratio cell (database, arm) it prints:
   - their quotient: above 1 means the in-process interval understates the error.
 Then, for certified-item over direct, the 5-arm runs against the 2-arm runs.
 
-    python3 tools/process_spread.py <tree>
+    python3 tools/process_spread.py <tree> [<tree> ...]
+
+Several trees are read together: run_process_spread_rest.sh publishes each stage as its own tree.
 """
 import csv
 import glob
@@ -37,10 +39,11 @@ def each(row, key):
     return [float(x) for x in row[key].split(";")]
 
 
-def load(tree):
+def load(*trees):
     """{(kind, db): {process: [(arm, log_ratio, se)]}}."""
     cells = {}
-    for meta_path in glob.glob(os.path.join(tree, "*", "run_meta.json")):
+    paths = [p for tree in trees for p in glob.glob(os.path.join(tree, "*", "run_meta.json"))]
+    for meta_path in paths:
         run_dir = os.path.dirname(meta_path)
         m = re.search(r"_p(\d+)(sub)?$", os.path.basename(run_dir))
         if not m:
@@ -58,16 +61,18 @@ def load(tree):
             direct = next(r for r in rows if r["arm"] == "direct")
             out = [(r["arm"],) + log_ratio(each(r, "time_ms_each"), each(direct, "time_ms_each"))
                    for r in rows if r["arm"] != "direct"]
-        cells.setdefault((kind, db), {})[process] = out
+        if process in cells.setdefault((kind, db), {}):
+            raise SystemExit(f"two runs of process p{process} for {kind} {db}: {run_dir}")
+        cells[(kind, db)][process] = out
     return cells
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) < 2:
         raise SystemExit(__doc__)
-    cells = load(sys.argv[1])
+    cells = load(*sys.argv[1:])
     if not cells:
-        raise SystemExit(f"no labelled run (p1, p2, ...) under {sys.argv[1]}")
+        raise SystemExit(f"no labelled run (p1, p2, ...) under {' '.join(sys.argv[1:])}")
     quotients = []
     for (kind, db) in sorted(cells):
         per = cells[(kind, db)]
