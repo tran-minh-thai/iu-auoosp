@@ -142,7 +142,19 @@ of work whose output would be unusable.
 The steps below are what it does, written out. Follow them by hand only when a
 session has to be repeated on its own.
 
-## Next run: ablation paired with its reference, then the certified ranking with the early-stopping probe
+## Next run: spread across processes on the five short databases
+
+```
+cd ~/OneDrive/Documents/iu-auoosp && git pull && bash run_process_spread.sh
+```
+
+About 90 minutes (extrapolated). Five fresh JVMs per database (RPL7A_geuv, COV_rna07w, baby,
+DNA1_gnomad, COV_rna24w), each running the paired ablation, the five-arm certified ranking and a
+two-arm certified ranking (direct and certified-item only). Hypotheses in the header of the script.
+Read with `python3 tools/process_spread.py <tree>`. Pasting it again after an interruption
+continues; it does not repeat finished runs.
+
+## Done (2026-12-12): ablation paired with its reference, then the certified ranking with the early-stopping probe
 
 One command; each session checks and publishes on its own:
 

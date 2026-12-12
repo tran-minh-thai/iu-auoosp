@@ -147,6 +147,23 @@ public final class RunCertifiedRanking {
         TimingProtocol protocol = new TimingProtocol(
                 parsed.getInt("warmup", 3), parsed.getInt("repetitions", 0), true);
         String[] arms = {"direct", "certified-occurrence", "certified-extrema", "certified-item", "certified-auto"};
+        // --arms keeps a subset, in the fixed order. The direct arm must stay: every row is
+        // compared with it. A subset is how to test whether the other arms in the process
+        // change the compiled code, and so the time, of the arms being compared.
+        String armsWanted = parsed.get("arms", "");
+        if (!armsWanted.isBlank()) {
+            List<String> wanted = List.of(armsWanted.split(","));
+            for (String w : wanted) {
+                if (!java.util.Arrays.asList(arms).contains(w)) {
+                    throw new IllegalArgumentException("unknown arm '" + w + "'; known: " + String.join(", ", arms));
+                }
+            }
+            if (!wanted.contains("direct")) {
+                throw new IllegalArgumentException("--arms must include direct, the reference of every row");
+            }
+            arms = java.util.Arrays.stream(arms).filter(wanted::contains).toArray(String[]::new);
+        }
+        metadata.put("arms", String.join(",", arms));
         if (armOrder.equals("reverse")) {
             java.util.Collections.reverse(java.util.Arrays.asList(arms));
         }
