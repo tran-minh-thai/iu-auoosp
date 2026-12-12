@@ -69,6 +69,8 @@ public final class RunCertifiedRanking {
         long patternsEvaluated;
         long probePairs;
         long probeDecided;
+        long probeBrackets;
+        long probeUndecided;
         /** -1 not the auto arm, 0 auto chose direct, 1 auto chose the certificate. */
         int autoChoice = -1;
     }
@@ -232,6 +234,8 @@ public final class RunCertifiedRanking {
                 counters.put("pairs_undecided", w.pairsUndecided);
                 counters.put("auto_probe_pairs", w.probePairs);
                 counters.put("auto_probe_pairs_decided", w.probeDecided);
+                counters.put("auto_probe_pairs_undecided", w.probeUndecided);
+                counters.put("auto_probe_brackets", w.probeBrackets);
                 counters.put("auto_choice", w.autoChoice < 0 ? "n/a" : (w.autoChoice == 1 ? "certified-item" : "direct"));
                 counters.put("same_top_values_as_direct", sameValues);
                 counters.put("same_top_set_as_direct", sameSet);
@@ -489,6 +493,14 @@ public final class RunCertifiedRanking {
      * Cheap probe for the auto arm: bracket a few top-ranked and a few other candidates with the
      * item-level bracket, test every probe pair the way the certificate does, and choose. Brackets
      * computed here are stored in {@code probed} so the certified branch does not recompute them.
+     *
+     * <p>Early stop. The brackets are computed one at a time, top candidates first in rank order,
+     * and the probe stops as soon as the choice can no longer change: when the pairs already
+     * decided reach the threshold, or when the pairs already known to be undecided leave too few
+     * to reach it. A pair (i, j) is known undecided before both brackets exist when i is bracketed
+     * with a zero lower end (nothing is above zero times flat) or j is bracketed with an infinite
+     * upper end. The choice is therefore always the one the full probe makes; the early stop only
+     * saves brackets. {@code -Diuoo.auto_full_probe=true} computes every bracket, to check that.
      */
     private static String autoProbe(QDatabase db, Constraints constraints, List<Candidate> candidates,
                                     int t, double[][] probed, Work work) {
@@ -505,29 +517,64 @@ public final class RunCertifiedRanking {
                 otherIdx.add(j);
             }
         }
-        List<Integer> all = new ArrayList<>(topIdx);
-        all.addAll(otherIdx);
-        for (int i : all) {
-            probed[i] = itemBracket(db, constraints, candidates.get(i));
-        }
+        // The probe pairs, exactly as before: every top candidate against every other probed
+        // candidate, and the top candidates against each other.
+        List<int[]> pairs = new ArrayList<>();
         for (int a = 0; a < topIdx.size(); a++) {
-            int i = topIdx.get(a);
-            List<Integer> partners = new ArrayList<>(otherIdx);
-            for (int b = a + 1; b < topIdx.size(); b++) {
-                partners.add(topIdx.get(b));
+            for (int j : otherIdx) {
+                pairs.add(new int[] {topIdx.get(a), j});
             }
-            for (int j : partners) {
-                work.probePairs++;
-                boolean decided = probed[i][0] * candidates.get(i).flat() > probed[j][1] * candidates.get(j).flat();
-                if (decided) {
-                    work.probeDecided++;
+            for (int b = a + 1; b < topIdx.size(); b++) {
+                pairs.add(new int[] {topIdx.get(a), topIdx.get(b)});
+            }
+        }
+        int total = pairs.size();
+        work.probePairs = total;
+        if (total == 0) {
+            return "direct";
+        }
+        double share = Double.parseDouble(
+                System.getProperty("iuoo.auto_min_decided", Double.toString(AUTO_MIN_DECIDED_SHARE)));
+        boolean full = Boolean.parseBoolean(System.getProperty("iuoo.auto_full_probe", "false"));
+        List<Integer> order = new ArrayList<>(topIdx);
+        order.addAll(otherIdx);
+        int[] state = new int[total];   // 0 open, 1 decided, 2 undecided
+        int decided = 0;
+        int undecided = 0;
+        for (int i : order) {
+            probed[i] = itemBracket(db, constraints, candidates.get(i));
+            work.probeBrackets++;
+            for (int p = 0; p < total; p++) {
+                if (state[p] != 0) {
+                    continue;
+                }
+                int a = pairs.get(p)[0];
+                int b = pairs.get(p)[1];
+                double[] lo = probed[a];
+                double[] hi = probed[b];
+                if (lo != null && hi != null) {
+                    boolean d = lo[0] * candidates.get(a).flat() > hi[1] * candidates.get(b).flat();
+                    state[p] = d ? 1 : 2;
+                } else if ((lo != null && !(lo[0] * candidates.get(a).flat() > 0))
+                        || (hi != null && Double.isInfinite(hi[1]))) {
+                    state[p] = 2;
+                }
+                if (state[p] == 1) {
+                    decided++;
+                } else if (state[p] == 2) {
+                    undecided++;
+                }
+            }
+            if (!full) {
+                if ((double) decided / total >= share
+                        || (double) (total - undecided) / total < share) {
+                    break;
                 }
             }
         }
-        boolean certify = work.probePairs > 0
-                && (double) work.probeDecided / work.probePairs >= Double.parseDouble(
-                        System.getProperty("iuoo.auto_min_decided", Double.toString(AUTO_MIN_DECIDED_SHARE)));
-        return certify ? "certified-item" : "direct";
+        work.probeDecided = decided;
+        work.probeUndecided = undecided;
+        return (double) decided / total >= share ? "certified-item" : "direct";
     }
 
     /** Item-level bracket: one scan per sequence, no occurrence enumerated. */

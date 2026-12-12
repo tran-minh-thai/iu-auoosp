@@ -124,6 +124,8 @@ public final class RunAblation {
         metadata.put("utility_file", utilityFile.toAbsolutePath().toString());
         metadata.put("warmup_runs", parsed.getInt("warmup", 3));
         metadata.put("alphabet_size", db.characteristics().alphabetSize());
+        boolean paired = !parsed.flag("sequential-reference");
+        metadata.put("timing_schedule", paired ? "paired-interleaved-reference" : "single-reference-first");
         Path runDir = outputDir.resolve(metadata.runId());
         metadata.writeTo(runDir);
 
@@ -223,9 +225,31 @@ public final class RunAblation {
                 arm.apply().accept(armConfig);
 
                 Counters[] armCounters = new Counters[1];
-                TimingProtocol.Measured<TopKHeap> measured = protocol.measure(
-                        () -> run(db, armConfig, armCounters), TopKHeap::checksum,
-                        armBudgetMillis);
+                TimingProtocol.Measured<TopKHeap> measured;
+                // Paired by default: the arm is measured interleaved with a fresh measurement
+                // of the reference, the order rotating between rounds, and its ratio is taken
+                // against that paired reference. Against the single reference measured first
+                // in the process, the arm measured first was found 1.7% to 7.7% slower than the
+                // same code measured last (certified-ranking scenario); the single reference
+                // carried that bias into every ratio of the row. --sequential-reference restores
+                // the earlier protocol, only to reproduce old runs.
+                TimingProtocol.Measured<TopKHeap> rowReference = referenceMeasured;
+                if (paired) {
+                    Counters[] pairedReferenceCounters = new Counters[1];
+                    List<TimingProtocol.Measured<TopKHeap>> both = protocol.measureInterleaved(
+                            List.of(() -> run(db, reference, pairedReferenceCounters),
+                                    () -> run(db, armConfig, armCounters)),
+                            TopKHeap::checksum, armBudgetMillis, null);
+                    rowReference = both.get(0);
+                    measured = both.get(1);
+                    if (!referenceChecksum.equals(rowReference.value().checksum())) {
+                        throw new IllegalStateException("the paired reference returned a different top-k set");
+                    }
+                } else {
+                    measured = protocol.measure(
+                            () -> run(db, armConfig, armCounters), TopKHeap::checksum,
+                            armBudgetMillis);
+                }
 
                 // The defining assertion of the table. A flag that moves the
                 // result is a different method, and no timing comparison between
@@ -241,8 +265,8 @@ public final class RunAblation {
 
                 // Ratio is arm over reference: how much the search costs without
                 // the feature, so above one means the feature pays.
-                double ratio = measured.meanMillis() / referenceMeasured.meanMillis();
-                var separation = measured.separationFrom(referenceMeasured);
+                double ratio = measured.meanMillis() / rowReference.meanMillis();
+                var separation = measured.separationFrom(rowReference);
                 boolean separated = separation == iuauoosp.instrument.TimingProtocol.Separation.SEPARATED;
 
                 // Printed as three values, not a boolean: "below resolution" and
@@ -312,7 +336,8 @@ public final class RunAblation {
                 }
 
                 Map<String, Object> timings = new LinkedHashMap<>(measured.asRow("arm"));
-                timings.putAll(referenceMeasured.asRow("reference"));
+                timings.putAll(rowReference.asRow("reference"));
+                timings.put("reference_paired", paired);
 
                 out.writeRow(configuration, Map.of(
                                 "sequence_count", db.size(),

@@ -142,7 +142,24 @@ of work whose output would be unusable.
 The steps below are what it does, written out. Follow them by hand only when a
 session has to be repeated on its own.
 
-## Next run: certified ranking under the interleaved schedule
+## Next run: ablation paired with its reference, then the certified ranking with the early-stopping probe
+
+One command; each session checks and publishes on its own:
+
+```
+cd ~/OneDrive/Documents/iu-auoosp && git pull && bash run_ablation_paired.sh; CERTIFIED_OUT=/c/iuoo-certified-ranking-earlystop bash run_certified_ranking.sh
+```
+
+**Ablation, about 1 hour (extrapolated).** `run_ablation_paired.sh`: the fourteen arms on RPL7A_geuv,
+COV_rna07w, baby, DNA1_gnomad, COV_rna24w, SIGN and COV_ivtcov, each arm measured interleaved with a
+fresh measurement of the reference. Hypothesis in the header of the script.
+
+**Certified ranking, about 130 minutes.** The auto arm's probe now stops as soon as its choice is fixed.
+Hypothesis written before this session: certified-auto makes the same choice as before on all eleven
+databases, and where it runs the direct path its ratio to direct is within 2% of 1 on every database
+(it was 1.044 on baby with the full probe).
+
+## Done (2026-12-11): certified ranking under the interleaved schedule
 
 One command; each session checks and publishes on its own:
 
