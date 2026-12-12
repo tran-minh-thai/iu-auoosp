@@ -1,0 +1,126 @@
+run_id=ablation_20261212-120231-946
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -        170.2±4.2    1.00x          -          335          335
+bound=none              off        162.7±7.0    1,00x  below-res          335          335
+bound=candidate1       down        164.7±8.8    1,03x  below-res          335          335
+posdict                 off        173.0±7.5    1,08x  below-res          335          335
+raise                   off        159.6±7.2    1,01x  below-res          335          335
+patternjoin             off        474.7±5.6    2,96x        SEP          335          335
+incdp                   off        160.4±7.7    1,01x  below-res          336          336
+matching2                on       292.3±14.0    1,83x        SEP          335          335
+reachable-extensions    off        158.9±7.4    1,00x  below-res          335          335
+lemmaA=endpoints       weaker        163.3±8.5    1,03x  below-res          336          336
+feasibility-test         on        163.9±5.6    1,03x  below-res          335          335
+parent-link              on        159.8±9.0    1,01x  below-res          335          335
+index-intersection      off        163.2±8.9    1,03x  below-res          335          335
+bitset-lemmaA           off        181.8±9.9    1,15x        SEP          335          335
+primitive-table         off        159.8±6.4    1,01x  below-res          335          335
+raw_results=C:\iuoo-ablation-paired\ablation_20261212-120231-946\raw_results.csv
+run_id=ablation_20261212-120330-065
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -        173.8±6.6    1.00x          -          309          309
+bound=none              off        163.5±6.0    0,98x  below-res          309          309
+bound=candidate1       down        166.3±9.1    1,00x  below-res          309          309
+posdict                 off        169.5±6.1    1,03x  below-res          309          309
+raise                   off        164.1±5.7    1,00x  below-res          309          309
+patternjoin             off        530.8±3.9    3,21x        SEP          309          309
+incdp                   off        168.1±5.5    1,02x  below-res          336          336
+matching2                on       365.4±12.7    2,21x        SEP          309          309
+reachable-extensions    off        158.4±5.0    0,96x  below-res          309          309
+lemmaA=endpoints       weaker        161.4±6.0    0,96x  below-res          310          310
+feasibility-test         on        163.7±4.9    0,99x  below-res          309          309
+parent-link              on        167.1±5.7    1,00x  below-res          309          309
+index-intersection      off        164.7±6.1    0,99x  below-res          309          309
+bitset-lemmaA           off        189.2±7.5    1,11x        SEP          309          309
+primitive-table         off        166.0±6.1    1,00x  below-res          309          309
+raw_results=C:\iuoo-ablation-paired\ablation_20261212-120330-065\raw_results.csv
+run_id=ablation_20261212-120430-387
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -       365.6±13.1    1.00x          -          131        33504
+bound=none              off        446.1±3.3    1,27x        SEP          141        35597
+bound=candidate1       down        379.9±3.1    1,08x  below-res          139        35230
+posdict                 off       385.3±10.0    1,11x  below-res          131        33504
+raise                   off        346.2±6.9    0,96x  below-res          131        33504
+patternjoin             off        421.7±6.4    1,21x        SEP          131        33504
+incdp                   off        377.6±4.7    1,06x  below-res          170        42942
+matching2                on       374.7±11.3    1,07x  below-res          131        33504
+reachable-extensions    off       340.5±14.5    0,97x  below-res          131        33504
+lemmaA=endpoints       weaker        364.3±8.0    1,05x  below-res          135        34714
+feasibility-test         on        344.1±5.1    0,96x  below-res          131        33504
+parent-link              on        357.5±8.7    1,00x  below-res          131        33504
+index-intersection      off       354.2±11.1    0,99x  below-res          131        33504
+bitset-lemmaA           off        400.0±7.2    1,11x  below-res          131        33504
+primitive-table         off        366.9±6.6    1,03x  below-res          131        33504
+raw_results=C:\iuoo-ablation-paired\ablation_20261212-120430-387\raw_results.csv
+run_id=ablation_20261212-120611-800
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -       246.4±21.7    1.00x          -          164          164
+bound=none              off       304.7±30.1    1,12x    not-sep          173          173
+bound=candidate1       down       247.6±15.4    0,98x  below-res          167          167
+posdict                 off       253.7±18.6    1,01x  below-res          164          164
+raise                   off       264.3±29.7    0,87x    not-sep          164          164
+patternjoin             off      1712.3±80.2    6,30x        SEP          164          164
+incdp                   off       307.7±18.1    1,19x        SEP          209          209
+matching2                on       832.1±53.9    3,36x        SEP          164          164
+reachable-extensions    off        232.5±9.6    0,96x  below-res          164          164
+lemmaA=endpoints       weaker       246.6±12.6    1,02x  below-res          170          170
+feasibility-test         on       252.5±20.1    1,05x  below-res          164          164
+parent-link              on        235.5±6.0    1,01x  below-res          164          164
+index-intersection      off        234.2±7.7    0,96x  below-res          164          164
+bitset-lemmaA           off        283.6±8.7    1,18x        SEP          164          164
+primitive-table         off        232.8±6.5    0,97x  below-res          164          164
+raw_results=C:\iuoo-ablation-paired\ablation_20261212-120611-800\raw_results.csv
+run_id=ablation_20261212-120747-762
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -       641.5±47.9    1.00x          -          331          331
+bound=none              off       555.9±31.3    0,99x  below-res          331          331
+bound=candidate1       down       569.4±65.8    1,06x  below-res          331          331
+posdict                 off       554.1±17.1    1,01x  below-res          331          331
+raise                   off       568.8±49.5    0,97x  below-res          331          331
+patternjoin             off      3990.2±71.1    7,11x        SEP          331          331
+incdp                   off       545.9±25.9    1,01x  below-res          336          336
+matching2                on      2168.4±10.0    4,22x        SEP          331          331
+reachable-extensions    off       499.5±13.6    0,99x  below-res          331          331
+lemmaA=endpoints       weaker        507.9±6.7    0,99x  below-res          331          331
+feasibility-test         on       515.3±13.1    1,02x  below-res          331          331
+parent-link              on        520.8±5.7    1,00x  below-res          331          331
+index-intersection      off       525.1±15.7    1,01x  below-res          331          331
+bitset-lemmaA           off        595.5±5.8    1,15x        SEP          331          331
+primitive-table         off        522.5±3.5    1,00x  below-res          331          331
+raw_results=C:\iuoo-ablation-paired\ablation_20261212-120747-762\raw_results.csv
+run_id=ablation_20261212-121049-333
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -      2382.5±14.4    1.00x          -          252        11287
+bound=none              off      6918.8±14.4    2,89x        SEP          252        11287
+bound=candidate1       down       2654.4±6.8    1,12x        SEP          252        11287
+posdict                 off       2256.8±7.4    0,93x  below-res          252        11287
+raise                   off      2423.1±10.2    1,00x  below-res          252        11287
+patternjoin             off    66079.1±136.0   27,25x        SEP          252        11287
+incdp                   off      2314.1±29.2    0,96x  below-res         7214        77435
+matching2                on      2418.9±15.3    1,00x  below-res          252        11287
+reachable-extensions    off      5982.8±50.0    2,48x        SEP          252        11287
+lemmaA=endpoints       weaker      2411.3±11.6    1,00x  below-res          252        11287
+feasibility-test         on      2425.3±14.9    1,00x  below-res          252        11287
+parent-link              on      2405.6±20.8    1,00x  below-res          252        11287
+index-intersection      off      3721.2±22.2    1,53x        SEP          252        11287
+bitset-lemmaA           off      2436.2±25.2    1,01x  below-res          252        11287
+primitive-table         off      2594.3±21.3    1,06x  below-res          252        11287
+raw_results=C:\iuoo-ablation-paired\ablation_20261212-121049-333\raw_results.csv
+run_id=ablation_20261212-123009-979
+flag                    dir          wall ms    ratio separation   candidates selectorCalls
+(reference)               -      1480.1±16.0    1.00x          -          242          242
+bound=none              off       1458.9±8.2    1,00x  below-res          248          248
+bound=candidate1       down       1453.3±5.9    1,00x  below-res          248          248
+posdict                 off       1509.1±2.9    1,04x  below-res          242          242
+raise                   off      1448.6±11.2    1,00x  below-res          242          242
+patternjoin             off     38642.5±76.7   26,50x        SEP          242          242
+incdp                   off      1561.9±10.9    1,08x  below-res          285          285
+matching2                on     19843.7±21.5   13,63x        SEP          242          242
+reachable-extensions    off       1416.7±3.6    0,97x  below-res          242          242
+lemmaA=endpoints       weaker       1453.5±3.0    1,00x  below-res          245          245
+feasibility-test         on       1453.4±3.0    1,00x  below-res          242          242
+parent-link              on       1480.2±5.5    1,00x  below-res          242          242
+index-intersection      off       1477.5±4.7    1,00x  below-res          242          242
+bitset-lemmaA           off       1683.2±5.3    1,13x        SEP          242          242
+primitive-table         off       1482.0±6.7    1,00x  below-res          242          242
+raw_results=C:\iuoo-ablation-paired\ablation_20261212-123009-979\raw_results.csv
