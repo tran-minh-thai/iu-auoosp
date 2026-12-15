@@ -142,7 +142,20 @@ of work whose output would be unusable.
 The steps below are what it does, written out. Follow them by hand only when a
 session has to be repeated on its own.
 
-## Next run: the ablation with a seed per process on the seven shorter databases (about 4 hours)
+## Next run: uncertainty of the measured quantities on the three large databases (about 45 hours)
+
+```
+cd ~/OneDrive/Documents/iu-auoosp && git pull && bash run_quantity_uncertainty_heavy.sh
+```
+
+No timing is recorded: every output is a count or a rank statistic, so start it only when no timed
+session is running or queued, and start nothing timed beside it. Three stages, one per database,
+each published when it passes its check: ONLINE_RETAIL_II_ALL (~5 h), ONLINE_RETAIL_II_QTY (~15 h),
+FIFA (~25 h); times extrapolated from the development machine. The check requires 200 draws in each
+of the eight cells, zero scaling violations, and the same unperturbed values in every cell. Pasting it again after an interruption continues from the unfinished run and does not
+publish a stage twice. Report back the log the last line names.
+
+## Done (2026-12-15): the ablation with a seed per process on the seven shorter databases (about 4 hours)
 
 ```
 cd ~/OneDrive/Documents/iu-auoosp && git pull && bash run_ablation_seeded.sh

@@ -1,26 +1,26 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# Propagation of the uncertainty of the measured quantities, and the sequence bootstrap of the
-# quantities-versus-one ranking comparison, on the three large databases.
+# Propagation of the uncertainty of the measured quantities on the three large databases.
 #
 #   bash run_quantity_uncertainty_heavy.sh
 #
 # WHAT. Per database: the grid of RunQuantityUncertainty (relative standard deviation 1%, 5%, 10%,
 # 20%; truncated normal and uniform; 200 draws per cell; the exact top-100 mined again on every
-# perturbed database), then 200 bootstrap resamples of the sequences with the comparison of both
-# models mined again on each. The eight light databases ran the same grid on the development
-# machine; these three are too long for it.
+# perturbed database). The eight light databases ran the same grid on the development machine;
+# these three are too long for it. The sequence bootstrap of the ranking comparison is NOT run
+# here: on the light databases its resamples sit 0.03 to 0.10 below the point value, so its
+# percentile interval does not contain the point, and it is not worth machine hours as it stands.
 #
 # NO TIME COLUMNS. Every output is a count, a Jaccard index or a rank correlation, and any machine
 # gives the same values: the measurement machine is used for its free hours, not for its clock.
 # Run it only when no timed session is running or queued.
 #
 # THREE STAGES, one per database, each published as soon as it passes its check:
-#   ONLINE_RETAIL_II_ALL  ~6 h      ONLINE_RETAIL_II_QTY  ~19 h      FIFA  ~31 h
+#   ONLINE_RETAIL_II_ALL  ~5 h      ONLINE_RETAIL_II_QTY  ~15 h      FIFA  ~25 h
 # Times EXTRAPOLATED from a probe on the development machine (one mining of each database), not
 # measured here. The order is shortest first, so a fault shows within hours.
 #
-# Each (database, cell) and each bootstrap chunk is its own run. Every cell keeps the seed it has
+# Each (database, cell) is its own run. Every cell keeps the seed it has
 # in the full grid (--cells), so the split draws exactly what one run would.
 #
 # Running it again continues: a finished run is skipped, an unfinished one is removed and run
@@ -58,12 +58,7 @@ LOG="${ROOT}/run-quantity-uncertainty-$(date +%Y%m%d-%H%M%S).log"
 DATABASES="${QU_DATABASES:-ONLINE_RETAIL_II_ALL ONLINE_RETAIL_II_QTY FIFA}"
 CELLS="0.01:normal 0.01:uniform 0.05:normal 0.05:uniform 0.10:normal 0.10:uniform 0.20:normal 0.20:uniform"
 DRAWS="${QU_DRAWS:-200}"
-# Bootstrap resamples in four chunks, so an interruption loses at most one chunk. Chunk b000
-# holds resample 0, the original database, which must reproduce the stored point values.
-CHUNKS="0:50 51:100 101:150 151:200"
 CP="${ROOT}/core/target/classes"
-# Stored point values of the quantities-versus-one comparison, read by the check of resample 0.
-EXPORT="${ROOT}/results-invariant/ranking_export_2026-12-08/databases"
 
 say () { printf '\n=== %s ===\n' "$*" | tee -a "${LOG}"; }
 # Every stop prints the tail of the log, not a pointer to it. Four separate
@@ -173,10 +168,9 @@ run_unit () {  # run_unit <stage dir> <db> <scenario> <label> <expected rows> <f
 }
 
 check_db () {  # check_db <stage dir> <db>
-  "${PY}" - "$(cygpath -m "$1" 2>/dev/null || echo "$1")" "$2" "${DRAWS}" \
-      "$(cygpath -m "${EXPORT}" 2>/dev/null || echo "${EXPORT}")" <<'PYEOF' 2>&1 | tee -a "${LOG}"
+  "${PY}" - "$(cygpath -m "$1" 2>/dev/null || echo "$1")" "$2" "${DRAWS}" <<'PYEOF' 2>&1 | tee -a "${LOG}"
 import csv, glob, json, os, sys
-d, db, draws, export = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
+d, db, draws = sys.argv[1], sys.argv[2], int(sys.argv[3])
 bad = 0
 def runs(scen, label):
     out = []
@@ -196,23 +190,19 @@ for cell in "0.01:normal 0.01:uniform 0.05:normal 0.05:uniform 0.10:normal 0.10:
           and all(x["scaling_violations"] == "0" and x["certified_flips"] == "0" for x in rs))
     print(f"  {db:22s} {label:7s}: " + ("ok" if ok else f"FAIL runs={len(r)} rows={len(rs)}/{draws}"))
     bad += 0 if ok else 1
-for chunk in "0:50 51:100 101:150 151:200".split():
-    a, b = map(int, chunk.split(":"))
-    label = f"b{a:03d}"
-    r = runs("ranking-bootstrap", label)
-    rs = rows(os.path.join(r[0], "bootstrap.csv")) if len(r) == 1 else []
-    ok = len(r) == 1 and [int(x["resample"]) for x in rs] == list(range(a, b + 1))
-    if ok and a == 0:
-        ref = {int(x["k"]): x for p in glob.glob(os.path.join(export, db, "*", "raw_results.csv")) for x in rows(p)}
-        cmp = [(k, rs[0][f"jaccard_k{k}"], ref[k]["jaccard_topk"], rs[0][f"kendall_tau_b_k{k}"],
-                ref[k]["kendall_tau_b_score_over_union"]) for k in (10, 20, 50, 100) if k in ref]
-        same = len(cmp) == 4 and all(abs(float(j) - float(rj)) < 1e-12 and abs(float(t) - float(rt)) < 1e-12
-                                     for _, j, rj, t, rt in cmp)
-        print(f"  {db:22s} resample 0 against the stored comparison: {len(cmp)}/4 k compared, "
-              + ("equal" if same else "DIFFERENT"))
-        ok = same
-    print(f"  {db:22s} {label:7s}: " + ("ok" if ok else f"FAIL runs={len(r)} rows={len(rs)}/{b - a + 1}"))
-    bad += 0 if ok else 1
+# The unperturbed AU of the fixed patterns comes from the same mining in every cell, so it must be
+# identical across the eight runs; a difference means two cells ran on different data or code.
+base = {}
+for mp in glob.glob(os.path.join(d, "quantity-uncertainty_*", "run_meta.json")):
+    if json.load(open(mp, encoding="utf-8")).get("dataset") != db:
+        continue
+    with open(os.path.join(os.path.dirname(mp), "au_draws.csv"), encoding="utf-8-sig") as f:
+        base[os.path.basename(os.path.dirname(mp))] = sorted(
+            {(x["rank"], x["pattern"], x["au_unperturbed"]) for x in csv.DictReader(f)})
+same = len(base) == 8 and len({tuple(v) for v in base.values()}) == 1 and len(next(iter(base.values()))) > 0
+print(f"  {db:22s} unperturbed AU of the fixed patterns: {len(base)} runs, "
+      + ("identical" if same else "DIFFERENT or missing"))
+bad += 0 if same else 1
 print("stage complete" if bad == 0 else f"{bad} missing or failed")
 sys.exit(1 if bad else 0)
 PYEOF
@@ -224,18 +214,11 @@ for db in ${DATABASES}; do
   mkdir -p "${dir}"
   say "STAGE ${db}  ($(date '+%H:%M:%S'))"
   if [ -e "${dir}/.published" ]; then echo "  already published, skipped" | tee -a "${LOG}"; continue; fi
-  run_unit "${dir}" "${db}" ranking-bootstrap b000 51 bootstrap.csv --bootstrap 50 --bootstrap-from 0
   for cell in ${CELLS}; do
     u="${cell%%:*}"; fam="${cell##*:}"
     label="c${u//./}${fam:0:1}"
     run_unit "${dir}" "${db}" quantity-uncertainty "${label}" "${DRAWS}" draws.csv \
         --draws "${DRAWS}" --cells "${cell}"
-  done
-  for chunk in ${CHUNKS}; do
-    a="${chunk%%:*}"; b="${chunk##*:}"
-    [ "${a}" = 0 ] && continue
-    run_unit "${dir}" "${db}" ranking-bootstrap "$(printf 'b%03d' "${a}")" $((b - a + 1)) bootstrap.csv \
-        --bootstrap "${b}" --bootstrap-from "${a}"
   done
   say "CHECK ${db}"
   check_db "${dir}" "${db}" || die "stage ${db} does not meet its condition, so it is NOT published.
