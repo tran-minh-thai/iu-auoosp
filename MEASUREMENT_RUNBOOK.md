@@ -142,7 +142,18 @@ of work whose output would be unusable.
 The steps below are what it does, written out. Follow them by hand only when a
 session has to be repeated on its own.
 
-## Next run: the rest of the spread across processes (about 50 hours)
+## Next run: the ablation with a seed per process on the seven shorter databases (about 4 hours)
+
+```
+cd ~/OneDrive/Documents/iu-auoosp && git pull && bash run_ablation_seeded.sh
+```
+
+Two stages, each published when it passes its check: the five short databases (~1.5 h), then SIGN
+and COV_ivtcov (~2.7 h); times extrapolated. Each process shuffles the order of the arms and the slot
+of each pair with its own seed (`--order-seed`). Hypotheses in the header of the script. Pasting it
+again continues.
+
+## Done (2026-12-15): the rest of the spread across processes (about 50 hours)
 
 ```
 cd ~/OneDrive/Documents/iu-auoosp && git pull && bash run_process_spread_rest.sh

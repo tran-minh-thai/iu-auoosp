@@ -125,6 +125,12 @@ public final class RunAblation {
         metadata.put("warmup_runs", parsed.getInt("warmup", 3));
         metadata.put("alphabet_size", db.characteristics().alphabetSize());
         boolean paired = !parsed.flag("sequential-reference");
+        String pairOrder = parsed.get("pair-order", "reference-first");
+        if (!pairOrder.equals("reference-first") && !pairOrder.equals("arm-first")) {
+            throw new IllegalArgumentException("--pair-order must be reference-first or arm-first, not '" + pairOrder + "'");
+        }
+        boolean armFirst = pairOrder.equals("arm-first");
+        metadata.put("pair_order", pairOrder);
         metadata.put("timing_schedule", paired ? "paired-interleaved-reference" : "single-reference-first");
         Path runDir = outputDir.resolve(metadata.runId());
         metadata.writeTo(runDir);
@@ -178,6 +184,19 @@ public final class RunAblation {
                 }
             }
         }
+        // --order-seed s shuffles the order of the arms and draws, per arm, which side of the
+        // pair takes the first slot. Every process otherwise runs the same deterministic
+        // sequence, so whatever that sequence does to the compiled code is the same in every
+        // process and repeating processes cannot average it out: two arms identical to the
+        // reference read 1.7% to 3.7% away from 1 with an interval across five processes that
+        // excluded 1. With a different seed per process, the sequence effect becomes part of
+        // the spread across processes, which the interval then covers.
+        long orderSeed = Long.parseLong(parsed.get("order-seed", "-1"));
+        java.util.Random orderRandom = orderSeed >= 0 ? new java.util.Random(orderSeed) : null;
+        if (orderRandom != null) {
+            java.util.Collections.shuffle(selected, orderRandom);
+        }
+        metadata.put("order_seed", orderSeed);
         metadata.put("arms_measured", String.join(",",
                 selected.stream().map(Arm::flag).toList()));
         metadata.put("arms_skipped", String.join(",", skipped));
@@ -217,6 +236,7 @@ public final class RunAblation {
 
         try (ResultWriter out = new ResultWriter(runDir.resolve("raw_results.csv"), metadata)) {
             for (Arm arm : selected) {
+                boolean armFirstHere = orderRandom != null ? orderRandom.nextBoolean() : armFirst;
                 armOrder++;
                 // Marked before the arm runs, so the column says when this arm
                 // STARTED relative to the reference, not how long it took.
@@ -236,12 +256,20 @@ public final class RunAblation {
                 TimingProtocol.Measured<TopKHeap> rowReference = referenceMeasured;
                 if (paired) {
                     Counters[] pairedReferenceCounters = new Counters[1];
-                    List<TimingProtocol.Measured<TopKHeap>> both = protocol.measureInterleaved(
-                            List.of(() -> run(db, reference, pairedReferenceCounters),
-                                    () -> run(db, armConfig, armCounters)),
-                            TopKHeap::checksum, armBudgetMillis, null);
-                    rowReference = both.get(0);
-                    measured = both.get(1);
+                    java.util.function.Supplier<TopKHeap> referenceAction =
+                            () -> run(db, reference, pairedReferenceCounters);
+                    java.util.function.Supplier<TopKHeap> armAction =
+                            () -> run(db, armConfig, armCounters);
+                    // --pair-order arm-first puts the arm in the first slot of the rotation.
+                    // It exists to test whether the slot, rather than the configuration,
+                    // explains a ratio away from 1 on two identical configurations.
+                    List<TimingProtocol.Measured<TopKHeap>> both = armFirstHere
+                            ? protocol.measureInterleaved(List.of(armAction, referenceAction),
+                                    TopKHeap::checksum, armBudgetMillis, null)
+                            : protocol.measureInterleaved(List.of(referenceAction, armAction),
+                                    TopKHeap::checksum, armBudgetMillis, null);
+                    rowReference = both.get(armFirstHere ? 1 : 0);
+                    measured = both.get(armFirstHere ? 0 : 1);
                     if (!referenceChecksum.equals(rowReference.value().checksum())) {
                         throw new IllegalStateException("the paired reference returned a different top-k set");
                     }
@@ -295,6 +323,7 @@ public final class RunAblation {
                 // text under a name that takes a number, instead of a wrong value
                 // that still looks plausible.
                 configuration.put("arm_order", armOrder);
+                configuration.put("arm_first_slot", paired && armFirstHere);
                 configuration.put("arm_elapsed_since_run_start_ms", armStartMillis);
                 configuration.put("k", reference.k);
                 configuration.put("gap_min", constraints.gapMin());
