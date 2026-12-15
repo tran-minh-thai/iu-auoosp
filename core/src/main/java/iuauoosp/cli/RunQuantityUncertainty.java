@@ -80,10 +80,33 @@ public final class RunQuantityUncertainty {
         int auSet = parsed.getInt("au-set", 50);
         long seed = Long.parseLong(parsed.get("seed", "20261215"));
         int kMax = ks.stream().mapToInt(Integer::intValue).max().orElseThrow();
+        // --cells restricts the run to some (rel-sd, family) cells of the grid while every cell keeps
+        // the seed it has in the full grid, so a grid split over several runs draws exactly what one
+        // run would. Format: 0.05:normal,0.10:uniform; every entry must name a cell of the grid.
+        List<String> cells = new ArrayList<>();
+        String cellArg = parsed.get("cells", "");
+        if (!cellArg.isBlank()) {
+            for (String c : cellArg.split(",")) {
+                String[] parts = c.trim().split(":");
+                if (parts.length != 2) {
+                    throw new IllegalArgumentException("--cells entry is not rel-sd:family: " + c);
+                }
+                int ri = indexOf(rels, Double.parseDouble(parts[0]));
+                int fi = families.stream().map(String::trim).toList().indexOf(parts[1]);
+                if (ri < 0 || fi < 0) {
+                    throw new IllegalArgumentException("--cells entry is not a cell of the grid: " + c);
+                }
+                cells.add(ri + ":" + fi);
+            }
+        }
 
         QDatabase db = DatabaseLoader.load(dataset, sequenceFile, utilityFile);
         if (parsed.getInt("bootstrap", 0) > 0) {
-            bootstrap(db, dataset, outputDir, constraints, maxLength, ks, parsed.getInt("bootstrap", 0), seed,
+            int from = parsed.getInt("bootstrap-from", 0);
+            if (from < 0 || from > parsed.getInt("bootstrap", 0)) {
+                throw new IllegalArgumentException("--bootstrap-from must lie in [0, --bootstrap]");
+            }
+            bootstrap(db, dataset, outputDir, constraints, maxLength, ks, from, parsed.getInt("bootstrap", 0), seed,
                     parsed.get("label", ""));
             return;
         }
@@ -97,6 +120,7 @@ public final class RunQuantityUncertainty {
         metadata.put("sequence_file", sequenceFile.getFileName().toString());
         metadata.put("rel_sd", rels.toString());
         metadata.put("families", families.toString());
+        metadata.put("cells", cellArg.isBlank() ? "all" : cellArg);
         metadata.put("draws", draws);
         metadata.put("seed", seed);
         metadata.put("seed_scheme", "SplittableRandom(seed + 1_000_003*rel_index + 7_919*family_index + draw)");
@@ -124,6 +148,9 @@ public final class RunQuantityUncertainty {
             auOut.println("dataset,rel_sd,family,draw,rank,pattern,au_unperturbed,au_perturbed");
             for (int ri = 0; ri < rels.size(); ri++) {
                 for (int fi = 0; fi < families.size(); fi++) {
+                    if (!cells.isEmpty() && !cells.contains(ri + ":" + fi)) {
+                        continue;
+                    }
                     double u = rels.get(ri);
                     String family = families.get(fi).trim();
                     for (int d = 0; d < draws; d++) {
@@ -190,10 +217,11 @@ public final class RunQuantityUncertainty {
      * must reproduce the stored point values.
      */
     static void bootstrap(QDatabase db, String dataset, Path outputDir, Constraints constraints, int maxLength,
-                          List<Integer> ks, int resamples, long seed, String label) throws Exception {
+                          List<Integer> ks, int from, int resamples, long seed, String label) throws Exception {
         int kMax = ks.stream().mapToInt(Integer::intValue).max().orElseThrow();
         RunMetadata metadata = RunMetadata.create("ranking-bootstrap", label);
         metadata.put("dataset", dataset);
+        metadata.put("resample_first", from);
         metadata.put("resamples", resamples);
         metadata.put("seed", seed);
         metadata.put("seed_scheme", "resample b draws sequences with SplittableRandom(seed + b); b = 0 is the original");
@@ -206,7 +234,7 @@ public final class RunQuantityUncertainty {
                 head.append(",jaccard_k").append(k).append(",kendall_tau_b_k").append(k);
             }
             out.println(head);
-            for (int b = 0; b <= resamples; b++) {
+            for (int b = from; b <= resamples; b++) {
                 QDatabase sample = db;
                 if (b > 0) {
                     SplittableRandom rnd = new SplittableRandom(seed + b);
@@ -246,6 +274,16 @@ public final class RunQuantityUncertainty {
             }
         }
         System.out.println("run_dir=" + runDir);
+    }
+
+    /** Position of a value in a list of doubles, compared exactly as parsed; -1 when absent. */
+    static int indexOf(List<Double> values, double v) {
+        for (int i = 0; i < values.size(); i++) {
+            if (Double.compare(values.get(i), v) == 0) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     /** The first k entries of a scored ranking, keeping its miner so other patterns can be scored. */
