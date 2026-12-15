@@ -1,0 +1,12 @@
+Scaling property of AU under bounded relative error of the quantities (counts only).
+Code: commit d648a60, clean tree.
+Command: java -cp core/target/classes iuauoosp.cli.RunQuantityUncertainty --property-test --databases 1000 [--inject-fault]
+Random databases: RunMinerVersusExhaustive.randomDatabase, three settings in turn (see propertyTest in the code), seed 20261215.
+Each database: one factor per position, uniform in [1-delta, 1+delta], delta uniform in (0, 0.5].
+Checked: for every pattern of the union of both exact top-k lists, AU'/AU lies in the realised factor range;
+for every ordered pair with AU(P) > (r_hi/r_lo) AU(P'), the order is kept.
+
+property test: 1000 databases, 8341 patterns checked, 0 AU ratios outside the factor range (0 databases), 11197 certified pairs, 0 flipped
+exit 0
+property test (fault injected): 1000 databases, 9545 patterns checked, 4336 AU ratios outside the factor range (924 databases), 17452 certified pairs, 4010 flipped
+exit 0 (0 = the injected fault, one position scaled by 5 outside the recorded range, was caught)

@@ -1,0 +1,9 @@
+DNA1_gnomad u=0.01 normal: 200 draws
+DNA1_gnomad u=0.01 uniform: 200 draws
+DNA1_gnomad u=0.05 normal: 200 draws
+DNA1_gnomad u=0.05 uniform: 200 draws
+DNA1_gnomad u=0.10 normal: 200 draws
+DNA1_gnomad u=0.10 uniform: 200 draws
+DNA1_gnomad u=0.20 normal: 200 draws
+DNA1_gnomad u=0.20 uniform: 200 draws
+run_dir=results-invariant/uncertainty_2026-12-15/quantity_uncertainty/quantity-uncertainty_20261215-221527-532_DNA1_gnomad
