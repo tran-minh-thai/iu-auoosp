@@ -102,7 +102,10 @@ def main():
           f"median {statistics.median([q for q, *_ in finite]):.2f}, "
           f"above 1 in {sum(q > 1 for q, *_ in finite)}, above 2 in {sum(q > 2 for q, *_ in finite)}")
     print("\ncertified-item over direct, 5-arm runs against 2-arm runs (geometric mean over processes):")
-    for db in sorted({d for k, d in cells if k.startswith("certified")}):
+    pairs = sorted({d for k, d in cells if k == "certified-2arms"})
+    if not pairs:
+        print("  none: these trees hold no 2-arm run")
+    for db in pairs:
         row = []
         for kind in ("certified-5arms", "certified-2arms"):
             per = cells.get((kind, db), {})
