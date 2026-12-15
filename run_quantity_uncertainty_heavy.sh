@@ -143,6 +143,17 @@ fi
 echo "  all databases present" | tee -a "${LOG}"
 
 
+publish_stage () {  # publish_stage <stage dir>
+  local dir="$1"
+  if [ -e "${dir}/.published" ]; then echo "  $(basename "${dir}"): already published" | tee -a "${LOG}"; return; fi
+  bash push_results.sh "${dir}" >>"${LOG}" 2>&1 || die "publishing $(basename "${dir}") failed. See ${LOG}"
+  git fetch -q origin >>"${LOG}" 2>&1 || die "results committed but could not reach the remote to confirm."
+  [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main 2>/dev/null || echo none)" ] \
+    || die "the results of $(basename "${dir}") are committed but NOT on the remote. Run: git push origin HEAD"
+  date '+%Y-%m-%d %H:%M:%S' > "${dir}/.published"
+  echo "  $(basename "${dir}") pushed: $(git log --oneline -1)" | tee -a "${LOG}"
+}
+
 # rows_in <run dir> <file>: data rows of a csv, 0 when it is missing.
 rows_in () { if [ -f "$1/$2" ]; then echo $(( $(wc -l < "$1/$2") - 1 )); else echo 0; fi; }
 # find_run <stage dir> <scenario> <label>: the run directories of one label (normally one).
