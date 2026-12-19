@@ -165,3 +165,25 @@ The genome sequences under `datasets/nettree/` (COV, DNA1 to DNA3, SARS2, VIRUS1
 databases built on them) were converted from the sequence files in HANP-Miner's `DataSet` folder
 at commit `e39c27e`. They are segments of public reference genomes; COV is the SARS-CoV-2
 reference NC_045512.2. Their quantities come from the public depth tracks in `datasets/coverage/`.
+
+The three sequences behind the measured databases of the paper were compared, character by character after
+upper-casing, with the reference retrieved from the UCSC REST API (`getData/sequence`) on 2026-12-19, and are
+identical (1-based, inclusive coordinates):
+
+| file | reference segment |
+|---|---|
+| `datasets/nettree/COV.seq` (COV, COV-7h, COV-24h) | wuhCor1 `NC_045512v2:1-29903`, i.e. NC_045512.2 |
+| `datasets/nettree/DNA1.seq` (DNA1) | hg38 `chr9:105520547-105526546` |
+| `datasets/nettree/RPL7A_geuv.seq` (RPL7A) | hg19 `chr9:136215150-136218149` |
+
+Sources and terms of the depth tracks, as read on 2026-12-19:
+
+- `kimIvtCov` (UCSC wuhCor1): Kim et al., Cell 181(4):914-921, 2020. `mRNA-seq_7hr_1` and `mRNA-seq_24hr_1`
+  (UCSC wuhCor1, Weizmann Institute tracks): Finkel et al., Nature 2020, "The coding capacity of SARS-CoV-2".
+  UCSC states that its data are freely available for any use, asks users to credit the data contributor, and
+  notes that the data are meant for research purposes.
+- `gnomad3MeanCoverage` (UCSC hg38): gnomAD v3, Genome Aggregation Database Consortium; released under the
+  ODC Open Database License (ODbL). The extract in `datasets/coverage/gnomad3MeanCoverage.chr9.depth` is
+  distributed under the same licence, with this attribution.
+- RPL7A depth: Geuvadis RNA-seq of 1000 Genomes sample HG00096 (EMBL-EBI, E-GEUV-1), computed with
+  `datasets/coverage/fetch_bam_depth.sh`; EMBL-EBI places no restriction beyond those of the data owners.
