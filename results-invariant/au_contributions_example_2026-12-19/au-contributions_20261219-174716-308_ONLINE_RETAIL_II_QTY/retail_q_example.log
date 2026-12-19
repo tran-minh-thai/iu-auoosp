@@ -1,17 +1,61 @@
-command: python tools/retail_q_example.py --source <online_retail_II.xlsx> --sequences datasets/ONLINE_RETAIL_II_QTY.seq --contributions results-invariant/au_contributions_example_2026-12-19/au-contributions_20261219-174716-308_ONLINE_RETAIL_II_QTY --ranking results-invariant/ranking_export_2026-12-08 --ranks 1-10
+command: python tools/retail_q_example.py --source <online_retail_II.xlsx> --sequences datasets/ONLINE_RETAIL_II_QTY.seq --utilities datasets/ONLINE_RETAIL_II_QTY.util --contributions results-invariant/au_contributions_example_2026-12-19/au-contributions_20261219-174716-308_ONLINE_RETAIL_II_QTY --ranking results-invariant/ranking_export_2026-12-08 --ranks 1-50
 source: online_retail_II.xlsx (UCI dataset 502) sha256 bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980
-tool: tools/retail_q_example.py sha256 63996566c3b81a880bace5352b8283496e6e4b2754cd6067e9266da802d7b01a, commit d5f85f4
+tool: tools/retail_q_example.py sha256 f7ec00e3e112b2579a034252122aa42e5b7197900d9170d93fdccc92f207838a, commit d3cd762
 python: 3.13.16 pandas 3.1.2
-contributions run: au-contributions_20261219-174716-308_ONLINE_RETAIL_II_QTY commit af829d5 tree clean
+fault check: with the cancellation table emptied the same run reports 0/805438 reversed positions and 0/50 patterns
 
 rebuild: 5767/5767 sequences identical
-rank  1 21492727       AU 84235.62 occ   1 seq   1 q 1..80995 share 1.0000 in-one-invoice 0/1 invoices 2 cancelled-pos 1/2 flat-rank None perm-absent 0/20
-rank  2 21512727       AU 84235.43 occ   1 seq   1 q 1..80995 share 1.0000 in-one-invoice 0/1 invoices 2 cancelled-pos 1/2 flat-rank None perm-absent 0/20
-rank  3 214921512727   AU 56157.50 occ   1 seq   1 q 1..80995 share 1.0000 in-one-invoice 0/1 invoices 2 cancelled-pos 1/3 flat-rank None perm-absent 13/20
-rank  4 2202325        AU 46388.12 occ   1 seq   1 q 1..74215 share 0.9999 in-one-invoice 0/1 invoices 2 cancelled-pos 1/2 flat-rank None perm-absent 19/20
-rank  5 12132325       AU 46388.12 occ   1 seq   1 q 1..74215 share 0.9999 in-one-invoice 0/1 invoices 2 cancelled-pos 1/2 flat-rank None perm-absent 16/20
-rank  6 15632325       AU 46388.12 occ   1 seq   1 q 1..74215 share 0.9999 in-one-invoice 0/1 invoices 2 cancelled-pos 1/2 flat-rank None perm-absent 16/20
-rank  7 13981397       AU 30969.97 occ 153 seq 105 q 1..1008 share 0.0643 in-one-invoice 151/153 invoices 150 cancelled-pos 3/306 flat-rank None perm-absent 12/20
-rank  8 186315632325   AU 30928.06 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/3 flat-rank None perm-absent 20/20
-rank  9 22012132325    AU 30927.91 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/3 flat-rank None perm-absent 20/20
-rank 10 15632202325    AU 30927.91 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/3 flat-rank None perm-absent 20/20
+positions reversed by a later cancellation: 9903/805438, utility share 0.0457
+largest line: invoice 581483 item 23843 quantity 80995 reversed True share 0.0086
+largest line: invoice 541431 item 23166 quantity 74215 reversed True share 0.0047
+patterns with more than half their utility on reversed lines: 39/50 ranks [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 50]
+rank  1 21492727       AU 84235.62 occ   1 seq   1 q 1..80995 share 1.0000 in-one-invoice 0/1 invoices 2 cancelled-pos 1/2 rev-share 1.0000 flat-rank None perm-absent 0/20
+rank  2 21512727       AU 84235.43 occ   1 seq   1 q 1..80995 share 1.0000 in-one-invoice 0/1 invoices 2 cancelled-pos 1/2 rev-share 1.0000 flat-rank None perm-absent 0/20
+rank  3 214921512727   AU 56157.50 occ   1 seq   1 q 1..80995 share 1.0000 in-one-invoice 0/1 invoices 2 cancelled-pos 1/3 rev-share 1.0000 flat-rank None perm-absent 13/20
+rank  4 2202325        AU 46388.12 occ   1 seq   1 q 1..74215 share 0.9999 in-one-invoice 0/1 invoices 2 cancelled-pos 1/2 rev-share 0.9999 flat-rank None perm-absent 19/20
+rank  5 12132325       AU 46388.12 occ   1 seq   1 q 1..74215 share 0.9999 in-one-invoice 0/1 invoices 2 cancelled-pos 1/2 rev-share 0.9999 flat-rank None perm-absent 16/20
+rank  6 15632325       AU 46388.12 occ   1 seq   1 q 1..74215 share 0.9999 in-one-invoice 0/1 invoices 2 cancelled-pos 1/2 rev-share 0.9999 flat-rank None perm-absent 16/20
+rank  7 13981397       AU 30969.97 occ 153 seq 105 q 1..1008 share 0.0643 in-one-invoice 151/153 invoices 150 cancelled-pos 3/306 rev-share 0.0005 flat-rank None perm-absent 12/20
+rank  8 186315632325   AU 30928.06 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/3 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank  9 22012132325    AU 30927.91 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/3 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 10 15632202325    AU 30927.91 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/3 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 11 156312132325   AU 30927.91 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/3 rev-share 0.9998 flat-rank None perm-absent 19/20
+rank 12 31062202325    AU 30927.91 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/3 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 13 310612132325   AU 30927.91 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/3 rev-share 0.9998 flat-rank None perm-absent 19/20
+rank 14 310615632325   AU 30927.91 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/3 rev-share 0.9998 flat-rank None perm-absent 17/20
+rank 15 31072202325    AU 30927.91 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/3 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 16 310715632325   AU 30927.91 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/3 rev-share 0.9998 flat-rank None perm-absent 19/20
+rank 17 10364081       AU 29640.13 occ 561 seq 328 q 1..1010 share 0.0503 in-one-invoice 542/561 invoices 566 cancelled-pos 12/1122 rev-share 0.0584 flat-rank 12 perm-absent 3/20
+rank 18 1398931        AU 28972.65 occ  15 seq   8 q 1..1008 share 0.1030 in-one-invoice 14/15 invoices 14 cancelled-pos 0/30 rev-share 0.0000 flat-rank None perm-absent 0/20
+rank 19 9313363        AU 25183.77 occ  16 seq   8 q 1..600 share 0.1185 in-one-invoice 11/16 invoices 16 cancelled-pos 1/32 rev-share 0.0003 flat-rank None perm-absent 4/20
+rank 20 1397931        AU 25162.67 occ  11 seq   4 q 1..1008 share 0.1186 in-one-invoice 11/11 invoices 9 cancelled-pos 0/22 rev-share 0.0000 flat-rank None perm-absent 6/20
+rank 21 40614059       AU 24694.80 occ 352 seq 194 q 1..400 share 0.0158 in-one-invoice 341/352 invoices 359 cancelled-pos 8/704 rev-share 0.0285 flat-rank None perm-absent 0/20
+rank 22 15794059       AU 24669.45 occ 410 seq 238 q 1..1200 share 0.0474 in-one-invoice 399/410 invoices 414 cancelled-pos 20/820 rev-share 0.0692 flat-rank None perm-absent 6/20
+rank 23 40594060       AU 23556.00 occ 309 seq 166 q 1..1200 share 0.0497 in-one-invoice 289/309 invoices 328 cancelled-pos 11/618 rev-share 0.0415 flat-rank None perm-absent 1/20
+rank 24 186315632202325 AU 23197.92 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 25 1863156312132325 AU 23197.92 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 26 186331062202325 AU 23197.92 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 27 1863310612132325 AU 23197.92 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 28 1863310615632325 AU 23197.92 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 29 186331072202325 AU 23197.92 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 30 1863310715632325 AU 23197.92 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 31 3105186315632325 AU 23197.92 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 32 156322012132325 AU 23197.81 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 33 310531062202325 AU 23197.81 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 34 3105310612132325 AU 23197.81 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 35 3105310615632325 AU 23197.81 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 19/20
+rank 36 310531072202325 AU 23197.81 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 37 3105310715632325 AU 23197.81 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 38 310622012132325 AU 23197.81 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 39 310615632202325 AU 23197.81 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 40 3106156312132325 AU 23197.81 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 41 310722012132325 AU 23197.81 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 42 310715632202325 AU 23197.81 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 43 3107156312132325 AU 23197.81 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 44 310731062202325 AU 23197.81 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 45 3107310612132325 AU 23197.81 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 20/20
+rank 46 3107310615632325 AU 23197.81 occ   1 seq   1 q 1..74215 share 0.9998 in-one-invoice 0/1 invoices 2 cancelled-pos 1/4 rev-share 0.9998 flat-rank None perm-absent 19/20
+rank 47 40594061       AU 23073.38 occ 350 seq 191 q 1..1000 share 0.0423 in-one-invoice 330/350 invoices 358 cancelled-pos 17/700 rev-share 0.0790 flat-rank None perm-absent 0/20
+rank 48 13989313363    AU 23010.80 occ   7 seq   1 q 48..1008 share 0.0865 in-one-invoice 3/7 invoices 7 cancelled-pos 0/21 rev-share 0.0000 flat-rank None perm-absent 15/20
+rank 49 13981397931    AU 21645.23 occ   7 seq   2 q 1..1008 share 0.0919 in-one-invoice 7/7 invoices 5 cancelled-pos 0/21 rev-share 0.0000 flat-rank None perm-absent 20/20
+rank 50 3463109        AU 20272.68 occ   3 seq   1 q 1920..9360 share 0.5887 in-one-invoice 3/3 invoices 3 cancelled-pos 1/6 rev-share 0.5887 flat-rank None perm-absent 8/20
