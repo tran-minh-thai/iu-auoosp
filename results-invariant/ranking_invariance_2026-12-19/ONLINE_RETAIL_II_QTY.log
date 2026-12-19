@@ -1,0 +1,14 @@
+run_id=ranking-invariance_20261219-134509-385_ONLINE_RETAIL_II_QTY
+dataset=ONLINE_RETAIL_II_QTY  pool=50 patterns
+  rho (single-occurrence extrema) = 50591.8468   omega in [1.0000 , 50591.8468]
+  ratio actually attained         = 2824.7849   in [17.9100 , 50591.8468]   17.9x tighter
+  identity   AU_flat = U*N/m : holds on all 50 patterns
+  sandwich   omega_min*AU_flat <= AU <= omega_max*AU_flat : holds on all 50 patterns
+  pairwise invariance    : decided 134/1225 pairs (10.9%), violations 0
+  global-ratio invariance: decided 0/1225 pairs (0.0%), violations 0
+  a priori bracket |mean - mu| <= delta : holds on all 50 patterns
+  a priori ratio estimate =  2918.1681  -> decided 0/1225 pairs (0.0%), violations 0
+    [diagnostic] median estimate/actual = Infinity   median bracket width / mu = 1.000
+  item-level bound (linear scan) : bracket holds on all 50 patterns   rho_item=∞ -> decided 0/1225 pairs, violations 0
+  [diagnostic] with the attained ratio: decided 0/1225 pairs (0.0%), violations 0
+raw_results=<repo>/results-invariant/ranking_invariance_2026-12-19/ranking-invariance_20261219-134509-385_ONLINE_RETAIL_II_QTY/raw_results.csv

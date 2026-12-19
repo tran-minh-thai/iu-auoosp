@@ -1,0 +1,15 @@
+run_id=ranking-invariance_20261219-134535-054_FIFA
+dataset=FIFA  pool=50 patterns
+  rho (single-occurrence extrema) =  10.0000   omega in [1.0000 , 10.0000]
+  ratio actually attained         =   1.0703   in [2.5780 , 2.7592]   9.3x tighter
+  identity   AU_flat = U*N/m : holds on all 50 patterns
+  sandwich   omega_min*AU_flat <= AU <= omega_max*AU_flat : holds on all 50 patterns
+  pairwise invariance    : decided 0/1225 pairs (0.0%), violations 0
+  global-ratio invariance: decided 0/1225 pairs (0.0%), violations 0
+  a priori bracket |mean - mu| <= delta : holds on all 50 patterns
+  a priori ratio estimate =     1.0716  -> decided 1060/1225 pairs (86.5%), violations 0
+    [diagnostic] median estimate/actual = Infinity   median bracket width / mu = 3.385
+  item-level bound (linear scan) : bracket holds on all 50 patterns   rho_item=∞ -> decided 0/1225 pairs, violations 0
+  [diagnostic] with the attained ratio: decided 1061/1225 pairs (86.6%), violations 0
+  WARNING: the statement decided no pair on this dataset. '0 violations' here means UNVERIFIED, not PASSED.
+raw_results=<repo>/results-invariant/ranking_invariance_2026-12-19/ranking-invariance_20261219-134535-054_FIFA/raw_results.csv

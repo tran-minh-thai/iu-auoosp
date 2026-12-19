@@ -1,0 +1,23 @@
+{
+  "run_id": "ranking-invariance_20261219-134443-657_RPL7A_geuv",
+  "scenario": "ranking-invariance",
+  "java_vendor": "Eclipse Adoptium",
+  "java_version": "25.0.4.1",
+  "jvm_args": "-Xmx8g",
+  "os_name": "Mac OS X",
+  "os_version": "27.2.1",
+  "os_arch": "aarch64",
+  "hostname": "ThaiTMs-MacBook-Pro.local",
+  "available_processors": 10,
+  "max_heap_bytes": 8589934592,
+  "gc_collectors": "G1 Young Generation, G1 Concurrent GC, G1 Old Generation",
+  "jit_tiered_compilation": "true",
+  "started_at": "2026-12-19T13:44:43.669706+07:00[Asia/Ho_Chi_Minh]",
+  "git_commit": "dbc98e01ad8108b7603dec69d00c0988d3d0d1be",
+  "git_tree": "MODIFIED (1 files: results-invariant/ranking_invariance_2026-12-19/; fingerprint 107fd0afc366331b)",
+  "dataset": "RPL7A_geuv",
+  "sequence_file": "<repo>/datasets/nettree/RPL7A_geuv.seq",
+  "proposition": "ranking invariance: sandwich, realised ratio, pairwise and global forms",
+  "measures": "exact utilities and counts recomputed from definitions; machine-invariant",
+  "path_placeholders": 1
+}

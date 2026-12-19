@@ -1,0 +1,15 @@
+run_id=ranking-invariance_20261219-134442-593_COV_rna24w
+dataset=COV_rna24w  pool=50 patterns
+  rho (single-occurrence extrema) = 35981.5000   omega in [1.0000 , 35981.5000]
+  ratio actually attained         =   2.1673   in [936.3237 , 2029.2928]   16602.0x tighter
+  identity   AU_flat = U*N/m : holds on all 50 patterns
+  sandwich   omega_min*AU_flat <= AU <= omega_max*AU_flat : holds on all 50 patterns
+  pairwise invariance    : decided 0/1225 pairs (0.0%), violations 0
+  global-ratio invariance: decided 0/1225 pairs (0.0%), violations 0
+  a priori bracket |mean - mu| <= delta : holds on all 50 patterns
+  a priori ratio estimate =   Infinity  -> decided 0/1225 pairs (0.0%), violations 0
+    [diagnostic] median estimate/actual = 7.6   median bracket width / mu = 28.521
+  item-level bound (linear scan) : bracket holds on all 50 patterns   rho_item=∞ -> decided 0/1225 pairs, violations 0
+  [diagnostic] with the attained ratio: decided 161/1225 pairs (13.1%), violations 0
+  WARNING: the statement decided no pair on this dataset. '0 violations' here means UNVERIFIED, not PASSED.
+raw_results=<repo>/results-invariant/ranking_invariance_2026-12-19/ranking-invariance_20261219-134442-593_COV_rna24w/raw_results.csv
