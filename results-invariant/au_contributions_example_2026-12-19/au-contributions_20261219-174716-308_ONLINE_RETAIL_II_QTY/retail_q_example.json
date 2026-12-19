@@ -1,0 +1,936 @@
+{
+ "sequences_rebuilt": 5767,
+ "sequences_identical": 5767,
+ "patterns": [
+  {
+   "rank": 1,
+   "pattern": "21492727",
+   "au": 84235.625,
+   "items_by_first_position": [
+    {
+     "item": 2149,
+     "stock_code": "22980",
+     "description": "PANTRY SCRUBBING BRUSH"
+    },
+    {
+     "item": 2727,
+     "stock_code": "23843",
+     "description": "PAPER CRAFT , LITTLE BIRDIE"
+    }
+   ],
+   "rank_with_internal_utility_top100": "1",
+   "rank_quantities_one_top100": null,
+   "selected_occurrences": 1,
+   "positions": 2,
+   "sequences": 1,
+   "quantity_min": 1.0,
+   "quantity_max": 80995.0,
+   "quantity_median": 40498.0,
+   "largest_share": 0.999990206044058,
+   "occurrences_within_one_invoice": 0,
+   "distinct_invoices": 2,
+   "positions_with_later_exact_cancellation": 1,
+   "permutation_ranks_top100": {
+    "perm00": [
+     "1"
+    ],
+    "perm01": [
+     "1"
+    ],
+    "perm02": [
+     "1"
+    ],
+    "perm03": [
+     "1"
+    ],
+    "perm04": [
+     "1"
+    ],
+    "perm05": [
+     "1"
+    ],
+    "perm06": [
+     "1"
+    ],
+    "perm07": [
+     "1"
+    ],
+    "perm08": [
+     "1"
+    ],
+    "perm09": [
+     "1"
+    ],
+    "perm10": [
+     "1"
+    ],
+    "perm11": [
+     "1"
+    ],
+    "perm12": [
+     "1"
+    ],
+    "perm13": [
+     "1"
+    ],
+    "perm14": [
+     "1"
+    ],
+    "perm15": [
+     "1"
+    ],
+    "perm16": [
+     "1"
+    ],
+    "perm17": [
+     "1"
+    ],
+    "perm18": [
+     "1"
+    ],
+    "perm19": [
+     "1"
+    ]
+   }
+  },
+  {
+   "rank": 2,
+   "pattern": "21512727",
+   "au": 84235.425,
+   "items_by_first_position": [
+    {
+     "item": 2151,
+     "stock_code": "22982",
+     "description": "PANTRY PASTRY BRUSH"
+    },
+    {
+     "item": 2727,
+     "stock_code": "23843",
+     "description": "PAPER CRAFT , LITTLE BIRDIE"
+    }
+   ],
+   "rank_with_internal_utility_top100": "2",
+   "rank_quantities_one_top100": null,
+   "selected_occurrences": 1,
+   "positions": 2,
+   "sequences": 1,
+   "quantity_min": 1.0,
+   "quantity_max": 80995.0,
+   "quantity_median": 40498.0,
+   "largest_share": 0.999992580318791,
+   "occurrences_within_one_invoice": 0,
+   "distinct_invoices": 2,
+   "positions_with_later_exact_cancellation": 1,
+   "permutation_ranks_top100": {
+    "perm00": [
+     "2"
+    ],
+    "perm01": [
+     "2"
+    ],
+    "perm02": [
+     "2"
+    ],
+    "perm03": [
+     "2"
+    ],
+    "perm04": [
+     "2"
+    ],
+    "perm05": [
+     "2"
+    ],
+    "perm06": [
+     "2"
+    ],
+    "perm07": [
+     "2"
+    ],
+    "perm08": [
+     "2"
+    ],
+    "perm09": [
+     "2"
+    ],
+    "perm10": [
+     "2"
+    ],
+    "perm11": [
+     "2"
+    ],
+    "perm12": [
+     "2"
+    ],
+    "perm13": [
+     "2"
+    ],
+    "perm14": [
+     "2"
+    ],
+    "perm15": [
+     "2"
+    ],
+    "perm16": [
+     "2"
+    ],
+    "perm17": [
+     "2"
+    ],
+    "perm18": [
+     "2"
+    ],
+    "perm19": [
+     "2"
+    ]
+   }
+  },
+  {
+   "rank": 3,
+   "pattern": "214921512727",
+   "au": 56157.5,
+   "items_by_first_position": [
+    {
+     "item": 2149,
+     "stock_code": "22980",
+     "description": "PANTRY SCRUBBING BRUSH"
+    },
+    {
+     "item": 2727,
+     "stock_code": "23843",
+     "description": "PAPER CRAFT , LITTLE BIRDIE"
+    },
+    {
+     "item": 2151,
+     "stock_code": "22982",
+     "description": "PANTRY PASTRY BRUSH"
+    }
+   ],
+   "rank_with_internal_utility_top100": "3",
+   "rank_quantities_one_top100": null,
+   "selected_occurrences": 1,
+   "positions": 3,
+   "sequences": 1,
+   "quantity_min": 1.0,
+   "quantity_max": 80995.0,
+   "quantity_median": 1.0,
+   "largest_share": 0.9999827865081838,
+   "occurrences_within_one_invoice": 0,
+   "distinct_invoices": 2,
+   "positions_with_later_exact_cancellation": 1,
+   "permutation_ranks_top100": {
+    "perm00": [
+     null
+    ],
+    "perm01": [
+     "3"
+    ],
+    "perm02": [
+     "3"
+    ],
+    "perm03": [
+     null
+    ],
+    "perm04": [
+     "3"
+    ],
+    "perm05": [
+     null
+    ],
+    "perm06": [
+     null
+    ],
+    "perm07": [
+     "3"
+    ],
+    "perm08": [
+     null
+    ],
+    "perm09": [
+     "3"
+    ],
+    "perm10": [
+     "3"
+    ],
+    "perm11": [
+     null
+    ],
+    "perm12": [
+     null
+    ],
+    "perm13": [
+     null
+    ],
+    "perm14": [
+     null
+    ],
+    "perm15": [
+     null
+    ],
+    "perm16": [
+     "3"
+    ],
+    "perm17": [
+     null
+    ],
+    "perm18": [
+     null
+    ],
+    "perm19": [
+     null
+    ]
+   }
+  },
+  {
+   "rank": 4,
+   "pattern": "2202325",
+   "au": 46388.12,
+   "items_by_first_position": [
+    {
+     "item": 220,
+     "stock_code": "20685",
+     "description": "DOORMAT RED RETROSPOT"
+    },
+    {
+     "item": 2325,
+     "stock_code": "23166",
+     "description": "MEDIUM CERAMIC TOP STORAGE JAR"
+    }
+   ],
+   "rank_with_internal_utility_top100": "4",
+   "rank_quantities_one_top100": null,
+   "selected_occurrences": 1,
+   "positions": 2,
+   "sequences": 1,
+   "quantity_min": 1.0,
+   "quantity_max": 74215.0,
+   "quantity_median": 37108.0,
+   "largest_share": 0.9999192681229591,
+   "occurrences_within_one_invoice": 0,
+   "distinct_invoices": 2,
+   "positions_with_later_exact_cancellation": 1,
+   "permutation_ranks_top100": {
+    "perm00": [
+     null
+    ],
+    "perm01": [
+     null
+    ],
+    "perm02": [
+     null
+    ],
+    "perm03": [
+     null
+    ],
+    "perm04": [
+     null
+    ],
+    "perm05": [
+     null
+    ],
+    "perm06": [
+     null
+    ],
+    "perm07": [
+     "6"
+    ],
+    "perm08": [
+     null
+    ],
+    "perm09": [
+     null
+    ],
+    "perm10": [
+     null
+    ],
+    "perm11": [
+     null
+    ],
+    "perm12": [
+     null
+    ],
+    "perm13": [
+     null
+    ],
+    "perm14": [
+     null
+    ],
+    "perm15": [
+     null
+    ],
+    "perm16": [
+     null
+    ],
+    "perm17": [
+     null
+    ],
+    "perm18": [
+     null
+    ],
+    "perm19": [
+     null
+    ]
+   }
+  },
+  {
+   "rank": 5,
+   "pattern": "12132325",
+   "au": 46388.12,
+   "items_by_first_position": [
+    {
+     "item": 1213,
+     "stock_code": "21955",
+     "description": "DOORMAT UNION JACK GUNS AND ROSES"
+    },
+    {
+     "item": 2325,
+     "stock_code": "23166",
+     "description": "MEDIUM CERAMIC TOP STORAGE JAR"
+    }
+   ],
+   "rank_with_internal_utility_top100": "5",
+   "rank_quantities_one_top100": null,
+   "selected_occurrences": 1,
+   "positions": 2,
+   "sequences": 1,
+   "quantity_min": 1.0,
+   "quantity_max": 74215.0,
+   "quantity_median": 37108.0,
+   "largest_share": 0.9999192681229591,
+   "occurrences_within_one_invoice": 0,
+   "distinct_invoices": 2,
+   "positions_with_later_exact_cancellation": 1,
+   "permutation_ranks_top100": {
+    "perm00": [
+     null
+    ],
+    "perm01": [
+     "4"
+    ],
+    "perm02": [
+     null
+    ],
+    "perm03": [
+     "6"
+    ],
+    "perm04": [
+     null
+    ],
+    "perm05": [
+     null
+    ],
+    "perm06": [
+     null
+    ],
+    "perm07": [
+     null
+    ],
+    "perm08": [
+     null
+    ],
+    "perm09": [
+     null
+    ],
+    "perm10": [
+     "5"
+    ],
+    "perm11": [
+     null
+    ],
+    "perm12": [
+     null
+    ],
+    "perm13": [
+     "5"
+    ],
+    "perm14": [
+     null
+    ],
+    "perm15": [
+     null
+    ],
+    "perm16": [
+     null
+    ],
+    "perm17": [
+     null
+    ],
+    "perm18": [
+     null
+    ],
+    "perm19": [
+     null
+    ]
+   }
+  },
+  {
+   "rank": 6,
+   "pattern": "15632325",
+   "au": 46388.12,
+   "items_by_first_position": [
+    {
+     "item": 1563,
+     "stock_code": "22366",
+     "description": "DOORMAT AIRMAIL "
+    },
+    {
+     "item": 2325,
+     "stock_code": "23166",
+     "description": "MEDIUM CERAMIC TOP STORAGE JAR"
+    }
+   ],
+   "rank_with_internal_utility_top100": "6",
+   "rank_quantities_one_top100": null,
+   "selected_occurrences": 1,
+   "positions": 2,
+   "sequences": 1,
+   "quantity_min": 1.0,
+   "quantity_max": 74215.0,
+   "quantity_median": 37108.0,
+   "largest_share": 0.9999192681229591,
+   "occurrences_within_one_invoice": 0,
+   "distinct_invoices": 2,
+   "positions_with_later_exact_cancellation": 1,
+   "permutation_ranks_top100": {
+    "perm00": [
+     "4"
+    ],
+    "perm01": [
+     null
+    ],
+    "perm02": [
+     null
+    ],
+    "perm03": [
+     null
+    ],
+    "perm04": [
+     null
+    ],
+    "perm05": [
+     "5"
+    ],
+    "perm06": [
+     null
+    ],
+    "perm07": [
+     null
+    ],
+    "perm08": [
+     null
+    ],
+    "perm09": [
+     null
+    ],
+    "perm10": [
+     null
+    ],
+    "perm11": [
+     "5"
+    ],
+    "perm12": [
+     null
+    ],
+    "perm13": [
+     null
+    ],
+    "perm14": [
+     null
+    ],
+    "perm15": [
+     null
+    ],
+    "perm16": [
+     null
+    ],
+    "perm17": [
+     null
+    ],
+    "perm18": [
+     null
+    ],
+    "perm19": [
+     "5"
+    ]
+   }
+  },
+  {
+   "rank": 7,
+   "pattern": "13981397",
+   "au": 30969.974999999995,
+   "items_by_first_position": [
+    {
+     "item": 1398,
+     "stock_code": "22189",
+     "description": "CREAM HEART CARD HOLDER"
+    },
+    {
+     "item": 1397,
+     "stock_code": "22188",
+     "description": "BLACK HEART CARD HOLDER"
+    }
+   ],
+   "rank_with_internal_utility_top100": "7",
+   "rank_quantities_one_top100": null,
+   "selected_occurrences": 153,
+   "positions": 306,
+   "sequences": 105,
+   "quantity_min": 1.0,
+   "quantity_max": 1008.0,
+   "quantity_median": 4.0,
+   "largest_share": 0.0642816146929405,
+   "occurrences_within_one_invoice": 151,
+   "distinct_invoices": 150,
+   "positions_with_later_exact_cancellation": 3,
+   "permutation_ranks_top100": {
+    "perm00": [
+     null
+    ],
+    "perm01": [
+     null
+    ],
+    "perm02": [
+     "59"
+    ],
+    "perm03": [
+     "78"
+    ],
+    "perm04": [
+     null
+    ],
+    "perm05": [
+     "49"
+    ],
+    "perm06": [
+     null
+    ],
+    "perm07": [
+     null
+    ],
+    "perm08": [
+     null
+    ],
+    "perm09": [
+     "57"
+    ],
+    "perm10": [
+     null
+    ],
+    "perm11": [
+     "95"
+    ],
+    "perm12": [
+     "43"
+    ],
+    "perm13": [
+     "58"
+    ],
+    "perm14": [
+     null
+    ],
+    "perm15": [
+     null
+    ],
+    "perm16": [
+     null
+    ],
+    "perm17": [
+     "55"
+    ],
+    "perm18": [
+     null
+    ],
+    "perm19": [
+     null
+    ]
+   }
+  },
+  {
+   "rank": 8,
+   "pattern": "186315632325",
+   "au": 30928.063333333335,
+   "items_by_first_position": [
+    {
+     "item": 1863,
+     "stock_code": "22688",
+     "description": "DOORMAT PEACE ON EARTH BLUE"
+    },
+    {
+     "item": 1563,
+     "stock_code": "22366",
+     "description": "DOORMAT AIRMAIL "
+    },
+    {
+     "item": 2325,
+     "stock_code": "23166",
+     "description": "MEDIUM CERAMIC TOP STORAGE JAR"
+    }
+   ],
+   "rank_with_internal_utility_top100": "8",
+   "rank_quantities_one_top100": null,
+   "selected_occurrences": 1,
+   "positions": 3,
+   "sequences": 1,
+   "quantity_min": 1.0,
+   "quantity_max": 74215.0,
+   "quantity_median": 1.0,
+   "largest_share": 0.9998335923393845,
+   "occurrences_within_one_invoice": 0,
+   "distinct_invoices": 2,
+   "positions_with_later_exact_cancellation": 1,
+   "permutation_ranks_top100": {
+    "perm00": [
+     null
+    ],
+    "perm01": [
+     null
+    ],
+    "perm02": [
+     null
+    ],
+    "perm03": [
+     null
+    ],
+    "perm04": [
+     null
+    ],
+    "perm05": [
+     null
+    ],
+    "perm06": [
+     null
+    ],
+    "perm07": [
+     null
+    ],
+    "perm08": [
+     null
+    ],
+    "perm09": [
+     null
+    ],
+    "perm10": [
+     null
+    ],
+    "perm11": [
+     null
+    ],
+    "perm12": [
+     null
+    ],
+    "perm13": [
+     null
+    ],
+    "perm14": [
+     null
+    ],
+    "perm15": [
+     null
+    ],
+    "perm16": [
+     null
+    ],
+    "perm17": [
+     null
+    ],
+    "perm18": [
+     null
+    ],
+    "perm19": [
+     null
+    ]
+   }
+  },
+  {
+   "rank": 9,
+   "pattern": "22012132325",
+   "au": 30927.91,
+   "items_by_first_position": [
+    {
+     "item": 220,
+     "stock_code": "20685",
+     "description": "DOORMAT RED RETROSPOT"
+    },
+    {
+     "item": 2325,
+     "stock_code": "23166",
+     "description": "MEDIUM CERAMIC TOP STORAGE JAR"
+    },
+    {
+     "item": 1213,
+     "stock_code": "21955",
+     "description": "DOORMAT UNION JACK GUNS AND ROSES"
+    }
+   ],
+   "rank_with_internal_utility_top100": "9",
+   "rank_quantities_one_top100": null,
+   "selected_occurrences": 1,
+   "positions": 3,
+   "sequences": 1,
+   "quantity_min": 1.0,
+   "quantity_max": 74215.0,
+   "quantity_median": 1.0,
+   "largest_share": 0.9998385492801378,
+   "occurrences_within_one_invoice": 0,
+   "distinct_invoices": 2,
+   "positions_with_later_exact_cancellation": 1,
+   "permutation_ranks_top100": {
+    "perm00": [
+     null
+    ],
+    "perm01": [
+     null
+    ],
+    "perm02": [
+     null
+    ],
+    "perm03": [
+     null
+    ],
+    "perm04": [
+     null
+    ],
+    "perm05": [
+     null
+    ],
+    "perm06": [
+     null
+    ],
+    "perm07": [
+     null
+    ],
+    "perm08": [
+     null
+    ],
+    "perm09": [
+     null
+    ],
+    "perm10": [
+     null
+    ],
+    "perm11": [
+     null
+    ],
+    "perm12": [
+     null
+    ],
+    "perm13": [
+     null
+    ],
+    "perm14": [
+     null
+    ],
+    "perm15": [
+     null
+    ],
+    "perm16": [
+     null
+    ],
+    "perm17": [
+     null
+    ],
+    "perm18": [
+     null
+    ],
+    "perm19": [
+     null
+    ]
+   }
+  },
+  {
+   "rank": 10,
+   "pattern": "15632202325",
+   "au": 30927.91,
+   "items_by_first_position": [
+    {
+     "item": 1563,
+     "stock_code": "22366",
+     "description": "DOORMAT AIRMAIL "
+    },
+    {
+     "item": 220,
+     "stock_code": "20685",
+     "description": "DOORMAT RED RETROSPOT"
+    },
+    {
+     "item": 2325,
+     "stock_code": "23166",
+     "description": "MEDIUM CERAMIC TOP STORAGE JAR"
+    }
+   ],
+   "rank_with_internal_utility_top100": "10",
+   "rank_quantities_one_top100": null,
+   "selected_occurrences": 1,
+   "positions": 3,
+   "sequences": 1,
+   "quantity_min": 1.0,
+   "quantity_max": 74215.0,
+   "quantity_median": 1.0,
+   "largest_share": 0.9998385492801378,
+   "occurrences_within_one_invoice": 0,
+   "distinct_invoices": 2,
+   "positions_with_later_exact_cancellation": 1,
+   "permutation_ranks_top100": {
+    "perm00": [
+     null
+    ],
+    "perm01": [
+     null
+    ],
+    "perm02": [
+     null
+    ],
+    "perm03": [
+     null
+    ],
+    "perm04": [
+     null
+    ],
+    "perm05": [
+     null
+    ],
+    "perm06": [
+     null
+    ],
+    "perm07": [
+     null
+    ],
+    "perm08": [
+     null
+    ],
+    "perm09": [
+     null
+    ],
+    "perm10": [
+     null
+    ],
+    "perm11": [
+     null
+    ],
+    "perm12": [
+     null
+    ],
+    "perm13": [
+     null
+    ],
+    "perm14": [
+     null
+    ],
+    "perm15": [
+     null
+    ],
+    "perm16": [
+     null
+    ],
+    "perm17": [
+     null
+    ],
+    "perm18": [
+     null
+    ],
+    "perm19": [
+     null
+    ]
+   }
+  }
+ ]
+}
