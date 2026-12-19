@@ -103,7 +103,7 @@ public final class RunQuantityUncertainty {
         QDatabase db = DatabaseLoader.load(dataset, sequenceFile, utilityFile);
         if (parsed.flag("contributions")) {
             contributions(db, dataset, outputDir, constraints, maxLength, kMax, auSet,
-                    parsed.get("label", ""), parsed.flag("inject-fault"));
+                    parsed.get("label", ""), parsed.flag("inject-fault"), parsed.flag("dump-positions"));
             return;
         }
         if (parsed.getInt("bootstrap", 0) > 0) {
@@ -295,7 +295,8 @@ public final class RunQuantityUncertainty {
      * the contributions are those of the set the program returns, not unique).
      */
     static void contributions(QDatabase db, String dataset, Path outputDir, Constraints constraints,
-                              int maxLength, int kMax, int auSet, String label, boolean fault)
+                              int maxLength, int kMax, int auSet, String label, boolean fault,
+                              boolean dumpPositions)
             throws Exception {
         MinerConfig config = new MinerConfig();
         config.constraints = constraints;
@@ -318,6 +319,13 @@ public final class RunQuantityUncertainty {
         iuauoosp.select.WmnosWindowDP selector =
                 new iuauoosp.select.WmnosWindowDP(constraints).withReconstruction();
         int refused = 0;
+        // With --dump-positions, every position of every selected occurrence is also written, so an
+        // example pattern can be traced back to the source rows (sequence, position, quantity, w).
+        PrintWriter positionsOut = dumpPositions
+                ? new PrintWriter(Files.newBufferedWriter(runDir.resolve("positions.csv"))) : null;
+        if (positionsOut != null) {
+            positionsOut.println("rank,sequence_index,sequence_id,occurrence,position,item,quantity,w");
+        }
         try (PrintWriter out = new PrintWriter(Files.newBufferedWriter(runDir.resolve("contributions.csv")))) {
             out.println("dataset,rank,pattern,au,sum_w,sum_w2,positions_used,sequences_used,n_eff,"
                     + "largest_share,au_relative_mismatch");
@@ -328,7 +336,9 @@ public final class RunQuantityUncertainty {
                 double largest = 0;
                 long used = 0;
                 int sequencesUsed = 0;
+                int sequenceIndex = -1;
                 for (QSequence s : db.sequences()) {
+                    sequenceIndex++;
                     List<iuauoosp.model.Occurrence> occurrences = enumerator.enumerate(pattern, s);
                     if (occurrences.isEmpty()) {
                         continue;
@@ -346,6 +356,10 @@ public final class RunQuantityUncertainty {
                                         + s.sequenceId() + " for " + pattern);
                             }
                             double w = s.quantityAt(p) * db.externalUtility(s.itemAt(p));
+                            if (positionsOut != null) {
+                                positionsOut.printf("%d,%d,%s,%d,%d,%d,%s,%s%n", r + 1, sequenceIndex,
+                                        s.sequenceId(), index, p, s.itemAt(p), s.quantityAt(p), w);
+                            }
                             if (fault && r == 0 && used == 0) {
                                 w *= 2; // fault injection: one contribution doubled
                             }
@@ -364,6 +378,10 @@ public final class RunQuantityUncertainty {
                 out.printf("%s,%d,%s,%s,%s,%s,%d,%d,%s,%s,%s%n", dataset, r + 1,
                         pattern.toString().replace(",", ";").replace(" ", ""), au, sumW, sumW2, used,
                         sequencesUsed, sumW * sumW / sumW2, largest / sumW, mismatch);
+            }
+        } finally {
+            if (positionsOut != null) {
+                positionsOut.close();
             }
         }
         System.out.println("run_dir=" + runDir);
