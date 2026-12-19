@@ -101,6 +101,11 @@ public final class RunQuantityUncertainty {
         }
 
         QDatabase db = DatabaseLoader.load(dataset, sequenceFile, utilityFile);
+        if (parsed.flag("contributions")) {
+            contributions(db, dataset, outputDir, constraints, maxLength, kMax, auSet,
+                    parsed.get("label", ""), parsed.flag("inject-fault"));
+            return;
+        }
         if (parsed.getInt("bootstrap", 0) > 0) {
             int from = parsed.getInt("bootstrap-from", 0);
             if (from < 0 || from > parsed.getInt("bootstrap", 0)) {
@@ -274,6 +279,100 @@ public final class RunQuantityUncertainty {
             }
         }
         System.out.println("run_dir=" + runDir);
+    }
+
+    /**
+     * Per-position contributions to AU for the fixed patterns of the propagation grid (the
+     * unperturbed top-auSet of the same mining). For each pattern and sequence, the occurrence set
+     * the exact window program selects is rebuilt with reconstruction, and every position it uses
+     * contributes w = q * external utility. A position is used at most once (one-off condition), so
+     * AU * |P| = sum of w; the run refuses when that sum differs from the miner's own AU.
+     *
+     * <p>First-order prediction under independent multiplicative noise of standard deviation s on
+     * every position, with the selected set unchanged: SD(AU'/AU) = s * sqrt(sum w^2) / sum w =
+     * s / sqrt(n_eff), n_eff = (sum w)^2 / sum w^2. The columns give sum w, sum w^2, n_eff, the
+     * largest share of one position, and whether some sequence admits a second optimal set (then
+     * the contributions are those of the set the program returns, not unique).
+     */
+    static void contributions(QDatabase db, String dataset, Path outputDir, Constraints constraints,
+                              int maxLength, int kMax, int auSet, String label, boolean fault)
+            throws Exception {
+        MinerConfig config = new MinerConfig();
+        config.constraints = constraints;
+        config.k = kMax;
+        config.maxPatternLength = maxLength;
+        RankingComparison.Scored ref = RankingComparison.mine(db, config);
+        List<Pattern> fixed = ref.ranking().subList(0, Math.min(auSet, ref.ranking().size()));
+
+        RunMetadata metadata = RunMetadata.create("au-contributions", label);
+        metadata.put("dataset", dataset);
+        metadata.put("au_set", auSet);
+        metadata.put("k", kMax);
+        metadata.put("selector", "window-dp with reconstruction");
+        Path runDir = outputDir.resolve(metadata.runId());
+        metadata.writeTo(runDir);
+
+        iuauoosp.index.PositionDictionary dictionary = iuauoosp.index.PositionDictionary.build(db);
+        iuauoosp.occurrence.OccurrenceEnumerator enumerator = new iuauoosp.occurrence.OccurrenceEnumerator(
+                dictionary, constraints, true, new iuauoosp.instrument.Counters());
+        iuauoosp.select.WmnosWindowDP selector =
+                new iuauoosp.select.WmnosWindowDP(constraints).withReconstruction();
+        int refused = 0;
+        try (PrintWriter out = new PrintWriter(Files.newBufferedWriter(runDir.resolve("contributions.csv")))) {
+            out.println("dataset,rank,pattern,au,sum_w,sum_w2,positions_used,sequences_used,n_eff,"
+                    + "largest_share,au_relative_mismatch");
+            for (int r = 0; r < fixed.size(); r++) {
+                Pattern pattern = fixed.get(r);
+                double sumW = 0;
+                double sumW2 = 0;
+                double largest = 0;
+                long used = 0;
+                int sequencesUsed = 0;
+                for (QSequence s : db.sequences()) {
+                    List<iuauoosp.model.Occurrence> occurrences = enumerator.enumerate(pattern, s);
+                    if (occurrences.isEmpty()) {
+                        continue;
+                    }
+                    iuauoosp.select.SelectionResult result = selector.select(occurrences, false);
+                    if (result.selectedCount() == 0) {
+                        continue;
+                    }
+                    sequencesUsed++;
+                    Set<Integer> seen = new java.util.HashSet<>();
+                    for (int index : result.selectedIndices()) {
+                        for (int p : occurrences.get(index).positions()) {
+                            if (!seen.add(p)) {
+                                throw new IllegalStateException("position " + p + " used twice in sequence "
+                                        + s.sequenceId() + " for " + pattern);
+                            }
+                            double w = s.quantityAt(p) * db.externalUtility(s.itemAt(p));
+                            if (fault && r == 0 && used == 0) {
+                                w *= 2; // fault injection: one contribution doubled
+                            }
+                            sumW += w;
+                            sumW2 += w * w;
+                            largest = Math.max(largest, w);
+                            used++;
+                        }
+                    }
+                }
+                double au = ref.scoreOf(pattern);
+                double mismatch = Math.abs(sumW / pattern.length() - au) / Math.max(Math.abs(au), 1e-300);
+                if (mismatch > 1e-9) {
+                    refused++;
+                }
+                out.printf("%s,%d,%s,%s,%s,%s,%d,%d,%s,%s,%s%n", dataset, r + 1,
+                        pattern.toString().replace(",", ";").replace(" ", ""), au, sumW, sumW2, used,
+                        sequencesUsed, sumW * sumW / sumW2, largest / sumW, mismatch);
+            }
+        }
+        System.out.println("run_dir=" + runDir);
+        if (refused > 0) {
+            System.out.println("REFUSED: " + refused + " of " + fixed.size()
+                    + " patterns have contributions that do not sum to the miner's AU");
+            System.exit(1);
+        }
+        System.out.println(fixed.size() + " patterns, contributions sum to the miner's AU for all");
     }
 
     /** Position of a value in a list of doubles, compared exactly as parsed; -1 when absent. */
