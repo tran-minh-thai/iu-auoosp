@@ -18,3 +18,14 @@ Command:
 
 bootstrap.csv covers the eight light databases only (the bootstrap was not run on the three large
 ones); read the limits in results-invariant/uncertainty_2026-12-15/README.txt before quoting it.
+
+detail/ (2026-12-19): certified pairs per cell with the realised and theoretical range ratio, bias and
+spread of AU'/AU - 1, the n_eff prediction per level and every combination outside [0.85, 1.15], and
+tied pairs of the fixed set. Read from the stored draws, nothing mined again:
+  python3 tools/summarize_uncertainty_detail.py --grid results-invariant/uncertainty_2026-12-15 \
+      iuno-results/20261216-084049-1c98f29 iuno-results/20261217-091138-48f6e81 \
+      iuno-results/20261218-232731-36c1a49 --contributions results-invariant/au_contributions_2026-12-19 \
+      --out results-invariant/uncertainty_all_2026-12-19/detail
+  python3 tools/summarize_uncertainty_detail.py --self-test   (6 cases)
+The certified count is recomputed from au_unperturbed, r_lo and r_hi and equals the stored count in
+all 17600 draws; summed over the draws it is 9,648,729.
