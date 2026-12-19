@@ -68,6 +68,9 @@ def main(argv):
     ps.add_argument("--contributions", required=True)
     ps.add_argument("--ranking", required=True)
     ps.add_argument("--ranks", default="1-10")
+    ps.add_argument("--utilities", help="the .util file of the database; adds the share of utility on purchase "
+                                        "lines that a later cancellation of the same customer, item and quantity "
+                                        "reverses")
     a = ps.parse_args(argv[1:])
     lo, _, hi = a.ranks.partition("-")
     wanted = [str(r) for r in range(int(lo), int(hi or lo) + 1)]
@@ -94,12 +97,42 @@ def main(argv):
         permutations.setdefault(path.split(os.sep)[-3], []).append(path)
 
     report = {"sequences_rebuilt": len(mine), "sequences_identical": same, "patterns": []}
+    # A purchase line counts as reversed when the same customer has a cancellation line of the same
+    # item and the same quantity at or after the purchase time. Retail-Q keeps such lines: the build
+    # drops cancellation rows without netting them against the purchases they cancel.
+    reversed_rows = set()
+    for index, (customer, group) in enumerate(rows):
+        for position, row in enumerate(group.itertuples()):
+            if any(t >= row.InvoiceDate for t in cancelled.get((customer, row.StockCode, float(row.Quantity)), [])):
+                reversed_rows.add((index, position))
+    positions_total = sum(len(g) for _, g in rows)
+    report["positions_total"] = positions_total
+    report["positions_reversed"] = len(reversed_rows)
+    if a.utilities:
+        unit = {}
+        for line in open(a.utilities, encoding="utf-8"):
+            if line.strip() and not line.startswith("#"):
+                item, value = line.split()[:2]
+                unit[int(item)] = float(value)
+        weight = {}
+        for index, (_, group) in enumerate(rows):
+            for position, row in enumerate(group.itertuples()):
+                weight[(index, position)] = float(row.Quantity) * unit[codes[str(row.StockCode)]]
+        total = sum(weight.values())
+        largest = sorted(weight, key=weight.get, reverse=True)[:2]
+        report["utility_share_reversed"] = sum(weight[k] for k in reversed_rows) / total
+        report["largest_two_lines"] = [{
+            "sequence_index": k[0], "position": k[1], "invoice": str(rows[k[0]][1].iloc[k[1]].Invoice),
+            "stock_code": str(rows[k[0]][1].iloc[k[1]].StockCode), "quantity": float(rows[k[0]][1].iloc[k[1]].Quantity),
+            "reversed": k in reversed_rows, "utility_share": weight[k] / total} for k in largest]
     for rank in wanted:
         c = contributions[rank]
         occurrences = collections.defaultdict(list)
         for p in positions[rank]:
             occurrences[(int(p["sequence_index"]), p["occurrence"])].append(p)
         invoices, within, cancelled_positions = set(), 0, 0
+        w_reversed = sum(float(p["w"]) for p in positions[rank]
+                         if (int(p["sequence_index"]), int(p["position"])) in reversed_rows)
         for (index, _), ps_ in occurrences.items():
             customer, group = rows[index]
             source_rows = [group.iloc[int(p["position"])] for p in ps_]
@@ -129,18 +162,27 @@ def main(argv):
             "quantity_median": statistics.median(quantities), "largest_share": max(w) / sum(w),
             "occurrences_within_one_invoice": within, "distinct_invoices": len(invoices),
             "positions_with_later_exact_cancellation": cancelled_positions,
+            "share_of_utility_on_reversed_lines": w_reversed / sum(w),
             "permutation_ranks_top100": perm,
         })
     with open(os.path.join(a.contributions, "retail_q_example.json"), "w", encoding="utf-8") as fh:
         json.dump(report, fh, indent=1, default=str)
     print(f"rebuild: {same}/{len(repo)} sequences identical")
+    print(f"positions reversed by a later cancellation: {len(reversed_rows)}/{positions_total}"
+          + (f", utility share {report['utility_share_reversed']:.4f}" if a.utilities else ""))
+    for line in report.get("largest_two_lines", []):
+        print(f"largest line: invoice {line['invoice']} item {line['stock_code']} quantity {line['quantity']:g} "
+              f"reversed {line['reversed']} share {line['utility_share']:.4f}")
+    resting = [p["rank"] for p in report["patterns"] if p["share_of_utility_on_reversed_lines"] > 0.5]
+    print(f"patterns with more than half their utility on reversed lines: {len(resting)}/{len(report['patterns'])} "
+          f"ranks {resting}")
     for p in report["patterns"]:
         absent = sum(1 for v in p["permutation_ranks_top100"].values() if v == [None])
         print(f"rank {p['rank']:>2} {p['pattern']:<14} AU {p['au']:.2f} occ {p['selected_occurrences']:>3} "
               f"seq {p['sequences']:>3} q {p['quantity_min']:g}..{p['quantity_max']:g} share {p['largest_share']:.4f} "
               f"in-one-invoice {p['occurrences_within_one_invoice']}/{p['selected_occurrences']} "
               f"invoices {p['distinct_invoices']} cancelled-pos {p['positions_with_later_exact_cancellation']}/"
-              f"{p['positions']} flat-rank {p['rank_quantities_one_top100']} "
+              f"{p['positions']} rev-share {p['share_of_utility_on_reversed_lines']:.4f} flat-rank {p['rank_quantities_one_top100']} "
               f"perm-absent {absent}/{len(p['permutation_ranks_top100'])}")
     return 0
 
