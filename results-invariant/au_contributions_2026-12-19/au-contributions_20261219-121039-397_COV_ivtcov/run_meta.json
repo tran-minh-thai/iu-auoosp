@@ -1,0 +1,23 @@
+{
+  "run_id": "au-contributions_20261219-121039-397_COV_ivtcov",
+  "scenario": "au-contributions",
+  "java_vendor": "Eclipse Adoptium",
+  "java_version": "25.0.4.1",
+  "jvm_args": "-Xmx8g",
+  "os_name": "Mac OS X",
+  "os_version": "27.2.1",
+  "os_arch": "aarch64",
+  "hostname": "ThaiTMs-MacBook-Pro.local",
+  "available_processors": 10,
+  "max_heap_bytes": 8589934592,
+  "gc_collectors": "G1 Young Generation, G1 Concurrent GC, G1 Old Generation",
+  "jit_tiered_compilation": "true",
+  "started_at": "2026-12-19T12:10:39.410367+07:00[Asia/Ho_Chi_Minh]",
+  "git_commit": "8683ceb0e5bc847723496459e1e570d72e92344d",
+  "git_tree": "MODIFIED (1 files: results-invariant/au_contributions_2026-12-19/; fingerprint 1b7d7ea3310cbf5b)",
+  "dataset": "COV_ivtcov",
+  "au_set": 50,
+  "k": 100,
+  "selector": "window-dp with reconstruction",
+  "path_placeholders": 0
+}
